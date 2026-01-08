@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "global_promos",
+  "info": {
+    "singularName": "global-promo",
+    "pluralName": "global-promos",
+    "displayName": "GlobalPromo"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "active": {
+      "type": "boolean"
+    },
+    "promoImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    },
+    "backgroundColor": {
+      "type": "string"
+    },
+    "showOfferDuration": {
+      "type": "boolean"
+    },
+    "countdownDays": {
+      "type": "integer"
+    },
+    "hiddenRoutes": {
+      "type": "text"
+    },
+    "colorTitle": {
+      "type": "string"
+    },
+    "colorSubTitle": {
+      "type": "string"
+    },
+    "backgroundImg": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}

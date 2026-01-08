@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "global_component",
+  "info": {
+    "singularName": "global-components",
+    "pluralName": "global-component",
+    "displayName": "global-component"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "key": {
+      "type": "uid"
+    },
+    "componentType": {
+      "type": "enumeration",
+      "enum": [
+        "Button",
+        "DoctorTestimonials",
+        "CtaSectio"
+      ]
+    },
+    "data": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "boost_productions",
+  "info": {
+    "singularName": "boost-production",
+    "pluralName": "boost-productions",
+    "displayName": "Boost Production"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

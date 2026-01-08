@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "carecredit",
+  "info": {
+    "singularName": "carecredits",
+    "pluralName": "carecredit",
+    "displayName": "carecredit"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

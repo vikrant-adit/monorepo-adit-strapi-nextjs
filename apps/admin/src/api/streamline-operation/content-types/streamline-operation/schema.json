@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "streamline_operations",
+  "info": {
+    "singularName": "streamline-operation",
+    "pluralName": "streamline-operations",
+    "displayName": "Streamline Operation"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

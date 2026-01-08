@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_common_contact_cards",
+  "info": {
+    "displayName": "contact_card"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "ariaLabel": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

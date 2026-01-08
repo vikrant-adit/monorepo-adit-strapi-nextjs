@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "welcome_to_the_new_adit",
+  "info": {
+    "singularName": "welcome-to-the-new-adits",
+    "pluralName": "welcome-to-the-new-adit",
+    "displayName": "welcome-to-the-new-adit"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

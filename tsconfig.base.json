@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@adit/schemas/*": ["packages/schemas/*"]
+    }
+  }
+}

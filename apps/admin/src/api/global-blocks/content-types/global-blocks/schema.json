@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "global_block",
+  "info": {
+    "singularName": "global-blocks",
+    "pluralName": "global-block",
+    "displayName": "global-block"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "key": {
+      "type": "uid"
+    },
+    "components": {
+      "type": "component",
+      "component": "common.component",
+      "repeatable": false
+    },
+    "data": {
+      "type": "json"
+    }
+  }
+}

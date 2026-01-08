@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "insurance_verification",
+  "info": {
+    "singularName": "insurance-verifications",
+    "pluralName": "insurance-verification",
+    "displayName": "insurance-verification"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

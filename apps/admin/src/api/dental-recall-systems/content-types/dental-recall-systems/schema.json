@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dental_recall_system",
+  "info": {
+    "singularName": "dental-recall-systems",
+    "pluralName": "dental-recall-system",
+    "displayName": "dental-recall-system"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "complete_suite_home_pages",
+  "info": {
+    "singularName": "complete-suite-home-page",
+    "pluralName": "complete-suite-home-pages",
+    "displayName": "Complete Suite Home Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "name": {
+      "type": "string"
+    },
+    "list": {
+      "type": "json"
+    },
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    }
+  }
+}

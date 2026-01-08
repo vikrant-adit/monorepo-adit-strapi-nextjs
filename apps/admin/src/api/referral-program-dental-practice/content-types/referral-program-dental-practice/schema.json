@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "referral_program_dental_practices",
+  "info": {
+    "singularName": "referral-program-dental-practice",
+    "pluralName": "referral-program-dental-practices",
+    "displayName": "referral-program-dental-practice"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

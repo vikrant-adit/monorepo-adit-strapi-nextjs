@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "schedule_a_demo_form",
+  "info": {
+    "singularName": "schedule-a-demo-forms",
+    "pluralName": "schedule-a-demo-form",
+    "displayName": "schedule-a-demo-form"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "practiceName": {
+      "type": "string"
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "designation": {
+      "type": "string"
+    },
+    "workEmail": {
+      "type": "string"
+    },
+    "officePhone": {
+      "type": "string"
+    },
+    "pms": {
+      "type": "string"
+    },
+    "bestTime": {
+      "type": "string"
+    }
+  }
+}

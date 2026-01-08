@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dental",
+  "info": {
+    "singularName": "dental-page",
+    "pluralName": "dental",
+    "displayName": "dental"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

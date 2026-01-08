@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "side_popup_promo",
+  "info": {
+    "singularName": "side-popup-promos",
+    "pluralName": "side-popup-promo",
+    "displayName": "side-popup-promo"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "promoImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "backgroundImg": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "delayMs": {
+      "type": "integer"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    }
+  }
+}

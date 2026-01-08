@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sign_up_forms",
+  "info": {
+    "singularName": "sign-up-form",
+    "pluralName": "sign-up-forms",
+    "displayName": "SignUpForm"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

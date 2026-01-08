@@ -1,0 +1,23 @@
+{
+    "collectionName": "components_shared_actions",
+    "info": {
+      "displayName": "Action",
+      "icon": "cursor"
+    },
+    "options": {},
+    "attributes": {
+      "label": { "type": "string" },
+      "type": {
+        "type": "enumeration",
+        "enum": ["none","navigate","openModal","scrollTo","external"],
+        "default": "none",
+        "required": true
+      },
+      "url": { "type": "string" },
+      "modalId": { "type": "string" },
+      "anchorId": { "type": "string" },
+      "newTab": { "type": "boolean", "default": false },
+      "analytics": { "type": "json" }
+    }
+  }
+  
