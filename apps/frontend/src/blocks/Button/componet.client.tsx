@@ -8,7 +8,6 @@ import { runAction } from '../actionRegistry';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
 export interface ButtonProps {
   label?: string;
-  href?: string;
   align?: 'left' | 'center' | 'right';
   newTab?: boolean;
   width?: string;
@@ -21,7 +20,6 @@ export interface ButtonProps {
 
 const Button: React.FC<ButtonProps> = ({
   label = 'Click Me',
-  href = '#',
   align = 'center',
   newTab = false,
   width = 'auto',
@@ -46,7 +44,6 @@ const { shouldGlow } = useEditorGlow(isGlobal);
         .join(' ')}
       style={inlineStyle}
       type="button"
-
     >
       {label}
     </button>
@@ -82,8 +79,8 @@ const { shouldGlow } = useEditorGlow(isGlobal);
   };
 
   // If actionName is 'navigate' and we have an internal url and not newTab, use Link
-  if (actionName === 'navigate' && (parsedValue || href) && !newTab) {
-    const path = (parsedValue && parsedValue.url) || parsedValue || href;
+  if (actionName === 'navigate' && (parsedValue ) && !newTab) {
+    const path = (parsedValue && parsedValue.url) || parsedValue ;
     return (
       <div style={{ textAlign: align }}>
         <Link
@@ -100,8 +97,8 @@ const { shouldGlow } = useEditorGlow(isGlobal);
   }
 
   // If external or navigate with newTab -> anchor
-  if ((actionName === 'external' || actionName === 'navigate') && (parsedValue || href)) {
-    const url = (parsedValue && parsedValue.url) || parsedValue || href;
+  if ((actionName === 'external' || actionName === 'navigate') && (parsedValue)) {
+    const url = (parsedValue && parsedValue.url) || parsedValue ;
     return (
       <div style={{ textAlign: align }}>
         <a

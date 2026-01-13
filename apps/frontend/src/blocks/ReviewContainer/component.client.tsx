@@ -2,6 +2,7 @@
 'use client';
 import React from 'react';
 import ReviewCard from '../ReviewCard/component.client';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type ReviewItem = {
   id?: string | number;
@@ -22,6 +23,8 @@ export type ReviewContainerProps = {
   align?: 'left' | 'center' | 'right';
   wrap?: boolean; // allow wrapping on small screens
   editable?: boolean; // if container is rendered inside editor canvas
+  isGlobal?: boolean;
+  globalKey?: string;
 };
 
 export default function ReviewContainerClient({
@@ -30,7 +33,10 @@ export default function ReviewContainerClient({
   align = 'center',
   wrap = true,
   editable = false,
+  isGlobal
 }: ReviewContainerProps) {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   const justify =
     align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center';
 
@@ -44,7 +50,7 @@ export default function ReviewContainerClient({
   };
 
   return (
-    <div className="review-container" style={containerStyle}>
+    <div className={`review-container ${shouldGlow ? 'editor-global-glow' : ''}`} style={containerStyle}>
       {(items || []).map((it, idx) => (
         <div key={it.id ?? `${idx}-${String(it.title).slice(0, 8)}`} style={{ flex: '0 0 auto' }}>
           {/* Pass editable flag to child so it can be interactive in editor */}

@@ -98,6 +98,15 @@ export const FooterConfig: Omit<ComponentConfig<FooterProps, FooterProps>, "type
       getItemSummary: (s) =>summaryLabel(s?.href ?? s)|| "Social",
       max: 10,
     },
+    isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   label: "Footer",
@@ -174,6 +183,8 @@ export const FooterConfig: Omit<ComponentConfig<FooterProps, FooterProps>, "type
     { href: "https://www.linkedin.com/company/dental-software", icon: "fa-linkedin-in" },
     { href: "https://www.youtube.com/channel/UCht4NnnAAZXk6Y6CbpHmOJg", icon: "fa-youtube" },
     ],
+    isGlobal: false,
+    globalKey: "",
   },
 
   render: (data) => {
@@ -183,3 +194,5 @@ export const FooterConfig: Omit<ComponentConfig<FooterProps, FooterProps>, "type
 };
 
 export default FooterConfig;
+
+

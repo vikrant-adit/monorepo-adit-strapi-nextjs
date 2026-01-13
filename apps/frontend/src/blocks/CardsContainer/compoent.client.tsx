@@ -2,12 +2,15 @@
 import React from 'react';
 import Card from '../CardsBlock/component.client';
 import { CardProps } from '../CardsBlock/component.client';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type CardsContainerProps = {
   title?: string;
   items?: CardProps[];
   showArrows?: boolean;
   gap?: number;
+    isGlobal?: boolean;
+  globalKey?: string;
 };
 
 const CardsContainer: React.FC<CardsContainerProps> = ({
@@ -15,9 +18,12 @@ const CardsContainer: React.FC<CardsContainerProps> = ({
   items = [],
   showArrows = true,
   gap = 6,
+  isGlobal
 }) => {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   return (
-    <section className="py-10 bg-gradient-to-b from-slate-50 to-white">
+    <section className={shouldGlow ? 'editor-global-glow' : '' +`py-10 bg-gradient-to-b from-slate-50 to-white`}>
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-3xl md:text-4xl text-slate-900 font-extrabold text-center mb-8">{title}</h2>
 

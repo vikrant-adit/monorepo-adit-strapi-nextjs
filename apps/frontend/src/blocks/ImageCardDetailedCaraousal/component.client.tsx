@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type FeatureCard = {
   id?: string | number;
@@ -15,6 +16,8 @@ export type SupportFeaturesProps = {
   features?: FeatureCard[];
   className?: string;
   backgroundColor?: string;
+    isGlobal?: boolean;
+  globalKey?: string;
 };
 
 const DEFAULT_FEATURE_IMAGE =
@@ -31,8 +34,11 @@ const SupportFeatures: React.FC<SupportFeaturesProps> = ({
   features = [],
   className = "",
   backgroundColor = "transparent",
+  isGlobal
 }) => {
   // Safe check to ensure we have an array
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   const safeFeatures = Array.isArray(features) ? features : [];
 
   // If the array is empty (no items added yet), show a fallback for preview
@@ -52,7 +58,7 @@ const SupportFeatures: React.FC<SupportFeaturesProps> = ({
 
   return (
     <section
-      className={`w-full py-12 ${className}`}
+      className={`w-full py-12 ${className} ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ backgroundColor }}
     >
       <div className="max-w-7xl mx-auto ">

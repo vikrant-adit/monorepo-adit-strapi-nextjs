@@ -26,8 +26,8 @@ import ButtonConfig from "./Button/config";
 
 import { DividerProps } from "./Divider/component.client";
 import { DividerConfig } from "./Divider/config";
-// import FormBlockConfig from "./FormBlock/config";
-// import {FormBlockProps} from "./FormBlock/component.client";
+import FormBlockConfig from "./FormBlock/config";
+import {FormBlockProps} from "./FormBlock/component.client";
 /* ---------------------------------------------
  * HERO + MARKETING BLOCKS
  * --------------------------------------------- */
@@ -152,8 +152,11 @@ import { CaseStudyHighlightListProps } from "./CaseStudyHighlight/component.clie
 import DoctorTestimonialsConfig from "./DoctorTestimonials/config";
 import { DoctorTestimonialsProps } from "./DoctorTestimonials/component.client";
 
-import FormBlockConfig from "./NewFormBlock/config";
-import {FormBlockProps} from "./NewFormBlock/component.client";
+
+import CaseStudySliderConfig from "./SuccessStoriesSlider/config";
+import { CaseStudySliderProps } from "./SuccessStoriesSlider/component.client";
+// import FormBlockConfig from "./NewFormBlock/config";
+// import {FormBlockProps} from "./NewFormBlock/component.client";
 /* =============================================
  * PAGE BUILDER BLOCK TYPE DEFINITIONS
  * ============================================= */
@@ -197,7 +200,7 @@ type PageBuilderBlocks = {
   AllStepsSection: AllStepsSectionProps,
 CaseStudyHighlight: CaseStudyHighlightListProps,
   DoctorTestimonials: DoctorTestimonialsProps,
-
+  CaseStudySlider: CaseStudySliderProps,
 
 }
 
@@ -253,6 +256,7 @@ export const config : Config<
     AllStepsSection: AllStepsSectionConfig,
     CaseStudyHighlight: CaseStudyHighlightListConfig,
     DoctorTestimonials: DoctorTestimonialsConfig,
+    CaseStudySlider: CaseStudySliderConfig,
   },
 
   /* ---------------------------------------------
@@ -305,7 +309,7 @@ export const config : Config<
 
     Cards: {
       title: "Cards & Profiles",
-      components: ["Card", "CardsContainer", "SelectableCards", "ProfileCard", "Dropzone"]
+      components: ["CaseStudySlider","Card", "CardsContainer", "SelectableCards", "ProfileCard", "Dropzone"]
     },
 
     Integration: {

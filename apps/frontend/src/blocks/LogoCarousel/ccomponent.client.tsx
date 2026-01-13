@@ -4,6 +4,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type LogoCarouselItem = {
   id?: string | number;
@@ -22,6 +23,8 @@ export interface LogoCarouselProps {
   // New props for styling
   imageBorder?: string; 
   imageShadow?: string;
+    isGlobal?: boolean;
+  globalKey?: string;
 }
 
 const resolveLogoSrc = (logo?: string): string => {
@@ -40,7 +43,10 @@ const LogoCarousel: React.FC<LogoCarouselProps> = ({
   // Default values
   imageBorder,
   imageShadow,
+  isGlobal
 }) => {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isHovering, setIsHovering] = useState(false);
 
@@ -91,7 +97,7 @@ const LogoCarousel: React.FC<LogoCarouselProps> = ({
 
   return (
     <div
-      className="w-full flex items-center justify-center"
+      className={`w-full flex items-center justify-center ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ backgroundColor, height }}
     >
       <div className="relative w-full max-w-6xl px-4 py-4 flex items-center">

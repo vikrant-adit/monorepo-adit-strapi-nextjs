@@ -3,7 +3,8 @@
 import React from 'react';
 
 export type StatItem = { value: string; label: string };
-
+import { useEditorGlow } from '@/hooks/useEditorGlow';
+import Image from 'next/image';
 export interface InsuranceProps {
   eyebrow?: string;
   title?: string;
@@ -16,6 +17,8 @@ export interface InsuranceProps {
   badgeText?: string;
   stats?: StatItem[] | string; // builder might provide JSON or string
   editable?: boolean;
+    isGlobal?: boolean;
+  globalKey?: string;
 }
 
 /**
@@ -34,6 +37,7 @@ const InsuranceVerification: React.FC<InsuranceProps> = ({
   badgeText = '',
   stats,
   editable = false,
+    isGlobal,
 }) => {
   // Normalize stats if passed as JSON/string
   let normalizedStats: StatItem[] = [
@@ -41,6 +45,7 @@ const InsuranceVerification: React.FC<InsuranceProps> = ({
     { value: '16 hours/week', label: 'Saved on insurance verifications' },
     { value: '18%', label: 'Collections boost' },
   ];
+const { shouldGlow } = useEditorGlow(isGlobal);
 
   try {
     if (Array.isArray(stats)) {
@@ -62,7 +67,7 @@ const InsuranceVerification: React.FC<InsuranceProps> = ({
   const isImageRight = imageAlign === 'right';
 
   return (
-    <section className="w-full py-12 px-6 md:px-12" data-component="insurance_verification">
+    <section className={`w-full py-12 px-6 md:px-12 ${shouldGlow ? 'editor-global-glow' : ''}`} data-component="insurance_verification">
       <div
         className={`max-w-7xl mx-auto grid gap-8 items-center md:grid-cols-2 ${
           isImageRight ? 'md:grid-cols-2' : 'md:grid-cols-2'
@@ -103,10 +108,11 @@ const InsuranceVerification: React.FC<InsuranceProps> = ({
             {/* top image */}
             {image?.url ? (
               <div className="h-56 md:h-64 w-full overflow-hidden rounded-t-2xl">
-                <img
+                <Image
                   src={image.url}
                   alt={image.alt ?? 'hero'}
                   className="w-full h-full object-cover"
+                  unoptimized
                 />
               </div>
             ) : (

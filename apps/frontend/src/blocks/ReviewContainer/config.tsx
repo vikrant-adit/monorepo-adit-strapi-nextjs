@@ -43,6 +43,15 @@ export const ReviewContainerConfig: Omit<ComponentConfig<ReviewContainerProps, R
         { label: 'No', value: false },
       ],
     },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {
@@ -122,3 +131,5 @@ export const ReviewContainerConfig: Omit<ComponentConfig<ReviewContainerProps, R
 };
 
 export default ReviewContainerConfig;
+
+

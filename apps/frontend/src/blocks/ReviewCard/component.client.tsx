@@ -3,6 +3,7 @@
 'use client';
 import React, { KeyboardEvent } from 'react';
 import Image from 'next/image';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export interface ReviewCardProps {
   title?: string;
@@ -26,6 +27,8 @@ export interface ReviewCardProps {
 
   // Optionally constrain icon max width inside flex layout
   iconMaxWidth?: number;
+  isGlobal?: boolean;
+  globalKey?: string;
 }
 
 /** simple star SVG generator; returns partial fill using gradient mask */
@@ -82,7 +85,11 @@ export default function ReviewCard({
   // legacy fallback
   iconSize = 48,
   iconMaxWidth = 80,
+    isGlobal
+
 }: ReviewCardProps) {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   // Use explicit width/height if provided, otherwise fall back to iconSize for compatibility
   const w = typeof iconWidth === 'number' ? iconWidth : iconSize;
   const h = typeof iconHeight === 'number' ? iconHeight : iconSize;
@@ -122,7 +129,7 @@ export default function ReviewCard({
 
   return (
     <article
-      className="review-card rounded-md border p-1 flex flex-col items-center  bg-white"
+      className={`review-card rounded-md border p-1 flex flex-col items-center  bg-white ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ maxWidth: 420 }}
     >
       {/* Icon / logo column */}
@@ -130,10 +137,11 @@ export default function ReviewCard({
         {showIcon ? (
           <div style={iconContainerStyle} className="flex-shrink-0">
             {typeof iconSrc === 'string' && iconSrc.startsWith('data:') ? (
-              <img
+              <Image
                 src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${iconSrc}`}
                 alt={iconAlt || title}
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                unoptimized
               />
             ) : (
               // Use Next/Image with explicit width/height but let CSS size to container using width:100%/height:100%

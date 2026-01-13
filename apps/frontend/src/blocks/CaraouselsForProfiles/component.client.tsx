@@ -12,6 +12,8 @@ export type CarouselItem = {
 
 export interface CarouselProps {
   items?: CarouselItem[];
+    isGlobal?: boolean;
+  globalKey?: string;
 }
 
 /** walk a node and return the deepest string-looking src/url found (depth-first) */

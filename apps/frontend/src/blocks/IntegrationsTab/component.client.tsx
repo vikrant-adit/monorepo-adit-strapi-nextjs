@@ -1,5 +1,7 @@
 
+import Image from 'next/image';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 // default placeholder image (user uploaded) — will be left as local path so your tooling can rewrite it.
 const DEFAULT_IMAGE = '/mnt/data/4a40d4a3-baba-486e-b58f-b9816139a797.png';
@@ -24,6 +26,8 @@ export interface IntegrationBlockProps {
   tabs?: TabItem[];
   // layout options
   columns?: number; // number of logos per row (visually used via flex-basis)
+   isGlobal?: boolean;
+  globalKey?: string;
 }
 
 function isTailwindClass(s?: string) {
@@ -46,7 +50,10 @@ export default function IntegrationBlock({
     },
   ],
   columns = 5,
+  isGlobal
 }: IntegrationBlockProps) {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
@@ -74,7 +81,7 @@ export default function IntegrationBlock({
     <section
       id={id}
       ref={ref}
-      className={`${wrapperClass} py-16 md:py-20 text-center overflow-hidden`}
+      className={`${wrapperClass} py-16 md:py-20 text-center overflow-hidden ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ ...wrapperStyle }}
     >
       <div className="max-w-[1200px] mx-auto px-4">
@@ -120,11 +127,16 @@ export default function IntegrationBlock({
               className="min-w-[100px] md:min-w-[140px] h-[40px] md:h-[60px] flex items-center justify-center px-3 md:px-4 bg-white/90 rounded-lg border border-sky-200 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
               style={{ animationDelay: `${idx * 0.04}s` }}
             >
-              <img
+              {logo.src ? (
+                <Image
                 src={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES + logo.src}
                 alt={logo.alt || logo.name || `logo-${idx}`}
                 style={{ maxHeight: '40px', objectFit: 'contain' }}
+                unoptimized
               />
+              ) : (
+                <div className="text-sm text-slate-400">Logo</div>
+              )}
             </div>
           ))}
         </div>

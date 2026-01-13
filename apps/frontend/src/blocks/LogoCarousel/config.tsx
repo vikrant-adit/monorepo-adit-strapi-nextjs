@@ -48,6 +48,15 @@ export const LogoCarouselConfig: Omit<
       },
       getItemSummary: (it: any) => it?.alt || it?.href || 'Logo',
     },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {
@@ -88,3 +97,4 @@ export const LogoCarouselConfig: Omit<
 };
 
 export default LogoCarouselConfig;
+

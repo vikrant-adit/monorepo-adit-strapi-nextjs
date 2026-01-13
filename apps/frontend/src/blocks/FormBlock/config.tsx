@@ -80,3 +80,4 @@ export const FormBlockConfig: Omit<
 };
 
 export default FormBlockConfig;
+

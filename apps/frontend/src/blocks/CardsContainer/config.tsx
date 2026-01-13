@@ -23,6 +23,15 @@ label: 'Cards Container',
     },
     showArrows: { type: 'number', label: 'Show navigation arrows' },
     gap: { type: 'number', label: 'Card gap (units)' },
+      isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {

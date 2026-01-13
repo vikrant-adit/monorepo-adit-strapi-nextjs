@@ -38,6 +38,15 @@ export const SupportFeaturesConfig: Omit<ComponentConfig<SupportFeaturesProps, S
       //   imageAlt: 'Feature icon',
       // },
     },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {
@@ -90,3 +99,4 @@ export const SupportFeaturesConfig: Omit<ComponentConfig<SupportFeaturesProps, S
 };
 
 export default SupportFeaturesConfig;
+

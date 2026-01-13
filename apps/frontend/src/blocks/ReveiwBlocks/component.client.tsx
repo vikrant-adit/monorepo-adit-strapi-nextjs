@@ -4,6 +4,7 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
 import type {  ReviewItem } from './config';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 export type ReviewsWidgetProps = {
   id?: string;
   reviews?: ReviewItem[];
@@ -11,6 +12,8 @@ export type ReviewsWidgetProps = {
   showHeader?: boolean;
   showPoweredBy?: boolean;
   className?: string;
+  isGlobal?: boolean;
+  globalKey?: string;
 };
 const ReviewsWidget: React.FC<ReviewsWidgetProps> = ({
   reviews = [],
@@ -18,7 +21,10 @@ const ReviewsWidget: React.FC<ReviewsWidgetProps> = ({
   showHeader = true,
   showPoweredBy = true,
   className = '',
+  isGlobal
 }) => {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   // normalize reviews (builder might pass object)
   const reviewsArr: ReviewItem[] = Array.isArray(reviews) ? reviews : Object.values(reviews ?? {});
 

@@ -28,6 +28,15 @@ export const DoctorTestimonialsConfig: ComponentConfig<
         avatar: { type: 'media', mediaType: 'image', label: 'Avatar' },
       },
     },
+        isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {

@@ -44,3 +44,5 @@ export const GlobalPromoConfig: ComponentConfig<GlobalPromoProps> = {
 };
 
 export default GlobalPromoConfig;
+
+

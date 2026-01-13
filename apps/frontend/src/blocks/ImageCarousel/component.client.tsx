@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type CarouselImage = {
   src?: string; // absolute url or relative (/uploads/..)
@@ -35,6 +36,8 @@ export interface ImageCarouselProps {
   autoplayInterval?: number; // ms
   maxHeight?: number; // px
   gap?: number; // px gap between items in scroll
+    isGlobal?: boolean;
+  globalKey?: string;
 }
 
 const isTailwindClass = (s?: string) => typeof s === 'string' && /^[a-z0-9:-]+$/i.test(s);
@@ -55,7 +58,10 @@ export default function ImageCarousel({
   autoplayInterval = 4000,
   maxHeight = 320,
   gap = 24,
+  isGlobal
 }: ImageCarouselProps) {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [current, setCurrent] = useState(0);
   const [isInteracting, setIsInteracting] = useState(false);
@@ -259,7 +265,7 @@ export default function ImageCarousel({
   };
 
   return (
-    <div id={id} className={`image-carousel relative ${bgClass}`} style={{ ...wrapperStyle, paddingBottom: 8 }}>
+    <div id={id} className={`image-carousel relative ${bgClass} ${shouldGlow ? 'editor-global-glow' : ''}`} style={{ ...wrapperStyle, paddingBottom: 8 }}>
       {/* Title area */}
       {(title || subtitle) && (
         <div

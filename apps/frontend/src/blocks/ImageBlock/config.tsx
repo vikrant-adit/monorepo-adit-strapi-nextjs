@@ -44,3 +44,4 @@ globalKey: {
 };
 
 export default ImageBlockConfig;
+

@@ -3,6 +3,7 @@
 import { resolveImageUrl } from '@/lib/imageResolver';
 import Image from 'next/image';
 import React, { useState } from 'react';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type DoctorTestimonialItem = {
   id: string;
@@ -19,22 +20,27 @@ export type DoctorTestimonialsProps = {
   heading?: string;
   items?: DoctorTestimonialItem[];
   background?: string;
+    isGlobal?: boolean;
+  globalKey?: string;
 };
 
 const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
   heading = 'What our doctors have to say',
   items = [],
   background = '#e9f9ff',
+  isGlobal
 }) => {
+  const { shouldGlow } = useEditorGlow(isGlobal);
   const [activeIndex, setActiveIndex] = useState(0);
   const [openVideo, setOpenVideo] = useState(false);
 
   const active = items[activeIndex];
   if (!active) return null;
 
+
   return (
-    <>
-      <section
+<div className={shouldGlow ? 'editor-global-glow' : ''}>
+        <section
         style={{
           padding: '72px 56px 96px',
           background,
@@ -98,7 +104,7 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
                   borderRadius: 22,
                 }}
               >
-                <img
+                <Image
                   src={resolveImageUrl(active.videoThumbnail)}
                   alt={active.name}
                   
@@ -107,6 +113,7 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
                     height: 260,
                     objectFit: 'cover',
                   }}
+                  unoptimized
                 />
 
                 {/* play */}
@@ -174,7 +181,7 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
             const active = idx === activeIndex;
             return (
               <button
-key={t.id ?? `${t.name}-${idx}`}
+                key={t.id ?? `${t.name}-${idx}`}
                 onClick={() => setActiveIndex(idx)}
                 type="button"
                 style={{
@@ -197,10 +204,11 @@ key={t.id ?? `${t.name}-${idx}`}
                     border: active ? '4px solid #00b5e9' : '3px solid #d7f4ff',
                   }}
                 >
-                  <img
+                  <Image
                     src={resolveImageUrl(t.avatar)}
                     alt={t.name}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    unoptimized
                   />
                 </div>
                 <div style={{ fontSize: 12, fontWeight: 700 }}>{t.name}</div>
@@ -253,7 +261,7 @@ key={t.id ?? `${t.name}-${idx}`}
   </div>
 )}
 
-    </>
+    </div>
   );
 };
 

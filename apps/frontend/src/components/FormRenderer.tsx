@@ -1,5 +1,6 @@
 'use client';
 
+import { useEditorGlow } from "@/hooks/useEditorGlow";
 import { submitForm } from "@/lib/formSubmitDispatcher";
 import { handleUiAction } from "@/lib/handleUiAction";
 import { SubmitConfig } from "@/types/submit";
@@ -8,6 +9,7 @@ import DOMPurify from "dompurify";
 type Props = {
   html: string;
   submitConfig: SubmitConfig;
+  isGlobal?: boolean;
 };
 
 function decodeHtml(html: string) {
@@ -16,8 +18,11 @@ function decodeHtml(html: string) {
   return txt.value;
 }
 
-export default function FormRenderer({ html, submitConfig }: Props) {
+export default function FormRenderer({ html, submitConfig, isGlobal }: Props) {
+    const { shouldGlow } = useEditorGlow(isGlobal);
+
   async function onSubmit(e: React.FormEvent<HTMLDivElement>) {
+    
     const target = e.target as HTMLElement;
 
     // Only handle real form submits
@@ -46,6 +51,7 @@ export default function FormRenderer({ html, submitConfig }: Props) {
 
   return (
     <div
+    className={shouldGlow ? 'editor-global-glow' : ''}
       onSubmit={onSubmit}
       dangerouslySetInnerHTML={{ __html: safeHtml }}
     />

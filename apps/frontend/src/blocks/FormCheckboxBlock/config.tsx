@@ -66,3 +66,4 @@ export const FormCheckboxConfig: Omit<
 };
 
 export default FormCheckboxConfig;
+

@@ -17,6 +17,8 @@ import ModalProvider from "@/components/Modals/ModalProvider";
 import "@/components/Modals"; 
 import { EditorProvider } from '@/lib/EditorContext';
 import SidePopupPromo from "@/components/SidePopUp/sidepopup";
+import UTMInitializer from '@/components/UTMInitializer';
+
 // Set up Google fonts for global usage
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -53,6 +55,8 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${geistMono.variable} antialiased`}
       >
+                <UTMInitializer />
+
            <EditorProvider value={false}>
         <ModalProvider>
         <ClientOnly>

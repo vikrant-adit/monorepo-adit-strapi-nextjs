@@ -6,14 +6,14 @@ export interface DividerProps {
   color?: string;
   thickness?: number;
   width?: string;
-  position?: 'top' | 'center' | 'bottom';
+
+  positionVertical?: 'top' | 'center' | 'bottom';
+  positionHorizontal?: 'left' | 'center' | 'right';
+
   styleType?: 'solid' | 'dashed' | 'dotted';
   marginTop?: number;
   marginBottom?: number;
-  positionVertical?: 'top' | 'center' | 'bottom';
-  positionHorizontal?: 'top' | 'center' | 'bottom';
 
-  // 🆕 Label options
   label?: string;
   labelColor?: string;
   labelSize?: number;
@@ -47,14 +47,21 @@ const Divider: React.FC<DividerProps> = ({
       ? 'flex-end'
       : 'center';
 
-  const hasLabel = label && label.trim().length > 0;
+  const justifyContent =
+    positionHorizontal === 'left'
+      ? 'flex-start'
+      : positionHorizontal === 'right'
+      ? 'flex-end'
+      : 'center';
+
+  const hasLabel = typeof label === 'string' && label.trim().length > 0;
 
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
       <div
         className="divider-block flex w-full"
         style={{
-          justifyContent: positionHorizontal,
+          justifyContent,
           alignItems,
           marginTop,
           marginBottom,
@@ -65,7 +72,6 @@ const Divider: React.FC<DividerProps> = ({
             className="flex items-center w-full"
             style={{
               width,
-              justifyContent: positionHorizontal,
               gap: labelGap,
             }}
           >
@@ -76,11 +82,10 @@ const Divider: React.FC<DividerProps> = ({
               }}
             />
             <span
-              className="divider-label text-center whitespace-nowrap"
+              className="divider-label whitespace-nowrap"
               style={{
                 color: labelColor,
                 fontSize: labelSize,
-                padding: `0 ${labelGap}px`,
               }}
             >
               {label}

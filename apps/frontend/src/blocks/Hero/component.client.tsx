@@ -1,130 +1,114 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import '../../styles/Hero.css'; // keep your existing styles
+import '../../styles/Hero.css';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
+import Link from 'next/link';
 
-export interface TypedHeroProps {
-  id?: string;
-  heading?: string;
-  lines?: string[]; // typed lines
-  subtitle?: string;
+export interface HeroTypedProps {
+  heading: string;
+  subtitle: string;
+  lines: string[];
   videoSrc?: string;
   buttonText?: string;
   buttonUrl?: string;
-  typingSpeed?: number; // ms per char
-  delayAfterTyping?: number; // ms between lines
-  showStats?: boolean;
-  showRatings?: boolean;
-  // editable flag — builder may pass this when rendering inside the editor canvas
+  typingSpeed?: number;
+  delayAfterTyping?: number;
   editable?: boolean;
+  isGlobal?: boolean;
 }
 
-/**
- * TypedHero — client component that performs the typing animation and renders content.
- * It is purely driven by props, so the page-builder config controls editability.
- */
-const TypedHero: React.FC<TypedHeroProps> = ({
-  id,
-  heading = 'All-in-one patient management software',
-  lines = ['seamless workflows', 'faster practice growth', 'better patient care'],
-  subtitle = 'Empowering healthcare practices to streamline operations, enhance access, and focus on patient care.',
-  videoSrc = 'https://player.vimeo.com/video/1067218600?badge=0&autopause=0&player_id=0&app_id=58479',
+const HeroTyped: React.FC<HeroTypedProps> = ({
+  heading,
+  subtitle,
+  lines,
+  videoSrc,
   buttonText = 'Book a demo',
   buttonUrl = '#',
   typingSpeed = 80,
   delayAfterTyping = 1200,
-  showStats = true,
-  showRatings = true,
   editable = false,
+  isGlobal,
 }) => {
-  const [currentLine, setCurrentLine] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const timersRef = useRef<number[]>([]);
+  const { shouldGlow } = useEditorGlow(isGlobal);
+
+  const [lineIndex, setLineIndex] = useState(0);
+  const [typed, setTyped] = useState('');
+  const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    // clear any pending timers on re-run
-    timersRef.current.forEach(clearTimeout);
-    timersRef.current = [];
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
 
-    if (!Array.isArray(lines) || lines.length === 0) {
-      setDisplayedText('');
+    if (!lines.length) {
+      setTyped('');
       return;
     }
 
-    let i = 0;
-    const text = lines[currentLine] ?? '';
+    let char = 0;
+    const text = lines[lineIndex];
 
-    const typeNext = () => {
-      setDisplayedText(text.slice(0, i + 1));
-      i++;
-      if (i < text.length) {
-        const t = window.setTimeout(typeNext, Math.max(10, typingSpeed));
-        timersRef.current.push(t);
+    const type = () => {
+      setTyped(text.slice(0, char + 1));
+      char++;
+
+      if (char < text.length) {
+        timers.current.push(
+          window.setTimeout(type, typingSpeed)
+        );
       } else {
-        const t = window.setTimeout(() => {
-          setDisplayedText('');
-          setCurrentLine((p) => (p + 1) % lines.length);
-        }, Math.max(100, delayAfterTyping));
-        timersRef.current.push(t);
+        timers.current.push(
+          window.setTimeout(() => {
+            setTyped('');
+            setLineIndex((i) => (i + 1) % lines.length);
+          }, delayAfterTyping)
+        );
       }
     };
 
-    // Start typing (small delay so updates are visible)
-    const starter = window.setTimeout(typeNext, 120);
-    timersRef.current.push(starter);
+    timers.current.push(window.setTimeout(type, 150));
 
     return () => {
-      timersRef.current.forEach(clearTimeout);
-      timersRef.current = [];
+      timers.current.forEach(clearTimeout);
+      timers.current = [];
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentLine, typingSpeed, delayAfterTyping, JSON.stringify(lines)]); // re-run when lines change
-
-  // defensive video src normalization: allow embed URLs or empty
-  const safeVideoSrc = typeof videoSrc === 'string' && videoSrc.trim() ? videoSrc.trim() : '';
+  }, [lineIndex, lines.join('|'), typingSpeed, delayAfterTyping]);
 
   return (
-    <section id={id} className="hero">
-      <h2>
-        {heading}
-        <br />
-        <span className="typed-line leading-[2]">
-          {lines && lines.length > 0 ? `for ${displayedText}` : null}
-        </span>
-      </h2>
+    <div className={shouldGlow ? 'editor-global-glow' : ''}>
+      <section className="hero">
+        <h2>
+          {heading}
+          <br />
+          <span className="typed-line">
+            {lines.length ? `for ${typed}` : ''}
+          </span>
+        </h2>
 
-      <p>{subtitle}</p>
+        <p>{subtitle}</p>
 
-      <div className="video-wrapper" aria-hidden={!safeVideoSrc}>
-        {safeVideoSrc ? (
-          <iframe
-            src={safeVideoSrc}
-            title="Hero Video"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <div style={{ width: 720, maxWidth: 'calc(100% - 48px)', height: 400, borderRadius: 18, background: '#112' }} />
-        )}
-      </div>
+        <div className="video-wrapper">
+          {videoSrc ? (
+            <iframe
+              src={videoSrc}
+              title="Hero Video"
+              allow="autoplay; fullscreen"
+              allowFullScreen
+            />
+          ) : null}
+        </div>
 
-      <div style={{ marginTop: 18, textAlign: 'center' }}>
-        <a
-          href={buttonUrl || '#'}
-          className="book-btn"
-          // in editable mode avoid navigation so editor doesn't navigate away
-          onClick={(e) => {
-            if (editable) {
-              e.preventDefault();
-            }
-          }}
-        >
-          {buttonText}
-        </a>
-      </div>
-
-     
-    </section>
+        <div className="mt-6">
+          <Link
+            href={buttonUrl}
+            className="book-btn"
+            onClick={(e) => editable && e.preventDefault()}
+          >
+            {buttonText}
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 };
 
-export default TypedHero;
+export default HeroTyped;

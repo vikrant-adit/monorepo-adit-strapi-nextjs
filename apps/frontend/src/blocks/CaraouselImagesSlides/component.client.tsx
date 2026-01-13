@@ -21,6 +21,8 @@ export interface AllStepsSectionStep {
 
 export interface AllStepsSectionProps {
   steps?: AllStepsSectionStep[];
+    isGlobal?: boolean;
+  globalKey?: string;
 }
 
 const defaultSteps: AllStepsSectionStep[] = [

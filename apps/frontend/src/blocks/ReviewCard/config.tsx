@@ -26,6 +26,15 @@ export const ReviewCardConfig: Omit<
     iconHeight: { type: 'number', label: 'Icon height (px)' },
     // optional: constrain icon max width inside layout
     iconMaxWidth: { type: 'number', label: 'Icon max width (px)' },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {
@@ -78,3 +87,5 @@ export const ReviewCardConfig: Omit<
 };
 
 export default ReviewCardConfig;
+
+

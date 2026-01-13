@@ -59,6 +59,15 @@ export const ImageCarouselConfig: Omit<ComponentConfig<ImageCarouselProps, Image
 
     maxHeight: { type: 'number', label: 'Max slide height (px)' },
     gap: { type: 'number', label: 'Gap between slides (px)' },
+      isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {
@@ -123,3 +132,5 @@ export const ImageCarouselConfig: Omit<ComponentConfig<ImageCarouselProps, Image
 };
 
 export default ImageCarouselConfig;
+
+

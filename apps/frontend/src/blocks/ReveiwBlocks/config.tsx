@@ -33,6 +33,15 @@ const ReviewsWidgetConfig: Omit<ComponentConfig<ReviewsWidgetProps, ReviewsWidge
     showHeader: { type: 'text', label: 'Show header (total + avg)'},
     showPoweredBy: { type: 'text', label: 'Show Powered by' },
     className: { type: 'text', label: 'Custom classes' },
+    isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
   defaultProps: {
     reviews: [
@@ -63,5 +72,7 @@ const ReviewsWidgetConfig: Omit<ComponentConfig<ReviewsWidgetProps, ReviewsWidge
 };
 
 export default ReviewsWidgetConfig;
+
+
 
 

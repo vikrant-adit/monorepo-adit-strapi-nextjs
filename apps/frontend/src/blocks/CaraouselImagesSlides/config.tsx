@@ -55,6 +55,15 @@ export const AllStepsSectionConfig: Omit<
         },
       },
     },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
   defaultProps: {
     steps: [
@@ -72,7 +81,11 @@ export const AllStepsSectionConfig: Omit<
       },
     ],
   },
+
+
   render: (data) => <AllStepsSection {...data} />,
 };
 
 export default AllStepsSectionConfig;
+
+

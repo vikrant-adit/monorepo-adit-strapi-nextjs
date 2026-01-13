@@ -32,6 +32,15 @@ export const InsuranceVerificationConfig: Omit<ComponentConfig<InsuranceProps, I
       getItemSummary: (it: any) => (it?.value ?? it ?? 'Stat'),
       max: 3,
     },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {

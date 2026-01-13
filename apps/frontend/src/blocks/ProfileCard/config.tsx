@@ -25,6 +25,15 @@ export const TeamCarouselConfig: Omit<ComponentConfig<TeamCarouselProps, TeamCar
     padding: { type: 'text', label: 'Padding (tailwind classes)' },
     background: { type: 'text', label: 'Background (tailwind class)' },
     className: { type: 'text', label: 'Additional classes'},
+    isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
   defaultProps: {
     eyebrow: '',
@@ -45,3 +54,5 @@ export const TeamCarouselConfig: Omit<ComponentConfig<TeamCarouselProps, TeamCar
 };
 
 export default TeamCarouselConfig;
+
+

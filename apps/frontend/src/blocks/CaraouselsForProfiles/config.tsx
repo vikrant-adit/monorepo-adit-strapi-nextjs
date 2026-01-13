@@ -31,7 +31,16 @@ export const CarouselConfig: Omit<ComponentConfig<CarouselProps, CarouselProps>,
         role: 'Role',
         avatar: { src: DEFAULT_AVATAR, alt: 'avatar' },
       },
-    }
+    },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
  },
 
   defaultProps: {
@@ -84,7 +93,6 @@ export const CarouselConfig: Omit<ComponentConfig<CarouselProps, CarouselProps>,
         };
 
         // debug in admin console (helps while editing)
-        // eslint-disable-next-line no-console
         console.log('[CarouselConfig] normalized item', item);
 
         return item;
@@ -96,3 +104,5 @@ export const CarouselConfig: Omit<ComponentConfig<CarouselProps, CarouselProps>,
 };
 
 export default CarouselConfig;
+
+

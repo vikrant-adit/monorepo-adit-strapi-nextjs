@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Image from 'next/image';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type CardProps = {
   id?: string;
@@ -10,6 +11,8 @@ export type CardProps = {
   highlight?: string;
   ctaLabel?: string;
   accent?: string; // e.g. 'teal-400' or '#F4B400'
+  isGlobal?: boolean;
+  globalKey?: string;
 };
 
 const Card: React.FC<CardProps> = ({
@@ -19,11 +22,14 @@ const Card: React.FC<CardProps> = ({
   highlight,
   ctaLabel = 'Read More',
   accent = 'amber-400',
+  isGlobal
 }) => {
   // small helper to create outline color class safely (fallback to amber-400)
   const underlineClass = accent ? `bg-${accent}` : 'bg-amber-400';
+const { shouldGlow } = useEditorGlow(isGlobal);
 
   return (
+    <div className={shouldGlow ? 'editor-global-glow' : ''}>
     <div className="w-72 sm:w-80 md:w-96 bg-white rounded-2xl shadow-lg p-6 flex flex-col items-start justify-between min-h-[260px]">
       <div className="w-full">
         {logoSrc && (
@@ -56,6 +62,7 @@ const Card: React.FC<CardProps> = ({
           ➜
         </button>
       </div>
+    </div>
     </div>
   );
 };

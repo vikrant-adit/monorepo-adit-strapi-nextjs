@@ -34,6 +34,15 @@ export const IntegrationBlockConfig: Omit<ComponentConfig<IntegrationBlockProps,
       min: 0,
       max: 50,
     },
+     isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
 
   defaultProps: {
@@ -84,3 +93,5 @@ export const IntegrationBlockConfig: Omit<ComponentConfig<IntegrationBlockProps,
 };
 
 export default IntegrationBlockConfig;
+
+

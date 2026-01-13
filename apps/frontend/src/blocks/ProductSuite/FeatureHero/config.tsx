@@ -62,3 +62,5 @@ export const FeatureHeroConfig: ComponentConfig<FeatureHeroProps> = {
 };
 
 export default FeatureHeroConfig;
+
+

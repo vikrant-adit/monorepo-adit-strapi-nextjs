@@ -102,3 +102,5 @@ const AditSliderConfig: Omit<ComponentConfig<AditSliderProps, AditSliderProps>, 
 };
 
 export default AditSliderConfig;
+
+

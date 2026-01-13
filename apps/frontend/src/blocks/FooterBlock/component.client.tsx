@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { Mail, Clock, Phone } from "lucide-react";
 import Image from "next/image";
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export type FooterProductItem = { label: string; route: string };
 export type FooterProduct = {
@@ -24,6 +25,8 @@ export type FooterProps = {
   industries?: string[];
   enterprise?: string[];
   socials?: { href: string; icon: string }[];
+  isGlobal?: boolean;
+  globalKey?: string;
 };
 function valueStr(v: any): string {
   if (!v && v !== 0) return "";
@@ -48,9 +51,12 @@ const FooterClient: React.FC<FooterProps> = ({
   industries = ["Dental", "Optometry", "Chiropractic", "Orthodontics"],
   enterprise = ["DSO", "OSO"],
   socials = [],
+  isGlobal,
 }) => {
+  const { shouldGlow } = useEditorGlow(isGlobal);
   return (
-    <footer className="bg-[#eef8fb] text-[#06263a] text-sm py-12">
+    <div className={shouldGlow ? 'editor-global-glow' : ''}>
+      <footer className="bg-[#eef8fb] text-[#06263a] text-sm py-12">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* LEFT SECTION: Logo + Contact */}
@@ -250,6 +256,7 @@ const FooterClient: React.FC<FooterProps> = ({
         </div>
       </div>
     </footer>
+    </div>
   );
 };
 

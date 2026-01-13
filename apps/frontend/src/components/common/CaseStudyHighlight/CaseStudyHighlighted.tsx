@@ -3,6 +3,8 @@ import React from "react";
 import Counter from "../CounterAnimation";
 import Image from "next/image";
 import {resolveImageUrl} from "../../../lib/imageResolver";
+import { useEditorGlow } from '@/hooks/useEditorGlow';
+
 interface StatItem {
   value: string;
   unitSecondary?: string;
@@ -21,6 +23,8 @@ export interface CaseStudyHighlightProps {
   imageAlt?: string;
   buttonText?: string;
   buttonLink?: string;
+   isGlobal?: boolean;
+  globalKey?: string;
 }
 
 const CaseStudyHighlight: React.FC<CaseStudyHighlightProps> = ({
@@ -34,10 +38,12 @@ const CaseStudyHighlight: React.FC<CaseStudyHighlightProps> = ({
   imageAlt = "Case Study",
   buttonText = "Download Case Study",
   buttonLink = "#",
+  isGlobal
 }) => {
+const { shouldGlow } = useEditorGlow(isGlobal);
 
   return (
-    <section className="bg-[#ffffff] py-16 px-5 font-[Inter]">
+    <section className={shouldGlow ? 'editor-global-glow' : '' + "bg-[#ffffff] py-16 px-5 font-[Inter]"}>
       <div className="flex flex-wrap items-center max-w-[90%] mx-auto gap-10">
         {/* Left Section */}
         <div className="flex-1 min-w-[320px] text-left">

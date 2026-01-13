@@ -97,3 +97,5 @@ export const StatsConfig: Omit<ComponentConfig<StatsProps, StatsProps>, 'type'> 
 };
 
 export default StatsConfig;
+
+

@@ -57,3 +57,5 @@ export const MenuNavConfig: ComponentConfig<MenuNavProps> = {
 };
 
 export default MenuNavConfig;
+
+

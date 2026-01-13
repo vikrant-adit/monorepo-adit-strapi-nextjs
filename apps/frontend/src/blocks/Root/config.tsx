@@ -51,3 +51,4 @@ export const RootConfig:any = {
   },
   render: (data: RootProps) => <RootComponent {...data} />,
 }
+

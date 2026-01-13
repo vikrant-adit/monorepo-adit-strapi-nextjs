@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* TeamCarousel.component.client.tsx */
 'use client';
+import { useEditorGlow } from '@/hooks/useEditorGlow';
 import React from 'react';
 
 export type TeamMember = {
@@ -21,6 +22,8 @@ export type TeamCarouselProps = {
   background?: string; // tailwind class
   className?: string;
   allowScrollOnMobile?: boolean;
+  isGlobal?: boolean;
+  globalKey?: string;
 };
 
 function resolveImage(image: any): { src: string | null; alt?: string } {
@@ -45,7 +48,10 @@ const TeamCarousel: React.FC<TeamCarouselProps> = ({
   background = 'bg-[#f4fbff]',
   className = '',
   allowScrollOnMobile = true,
+  isGlobal
 }) => {
+  const { shouldGlow } = useEditorGlow(isGlobal);
+  
   const safeItems = Array.isArray(items) ? items : [];
 
   // desktop width per card as percentage (simple)
@@ -55,7 +61,7 @@ const TeamCarousel: React.FC<TeamCarouselProps> = ({
   const outerBorder = 'ring-8 ring-sky-100'; // subtle thick ring like your UI
 
   return (
-    <section className={`${background} ${padding} ${className}`} role="region" aria-label="Team">
+    <section className={`${background} ${padding} ${className} ${shouldGlow ? 'editor-global-glow' : ''}`} role="region" aria-label="Team">
       <div className="max-w-7xl mx-auto">
         {(eyebrow || title) && (
           <header className="mb-8 text-center">

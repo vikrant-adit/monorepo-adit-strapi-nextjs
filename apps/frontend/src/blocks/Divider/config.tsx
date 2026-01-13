@@ -68,7 +68,7 @@ export const DividerConfig: Omit<ComponentConfig<DividerProps, DividerProps>, 't
     color: '#d1d5db',
     thickness: 1,
     width: '100%',
-    position: 'center',
+    // position: 'center',
     styleType: 'solid',
     marginTop: 20,
     marginBottom: 20,

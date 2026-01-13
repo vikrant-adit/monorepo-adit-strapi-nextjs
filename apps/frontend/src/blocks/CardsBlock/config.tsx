@@ -12,6 +12,15 @@ export const CardConfig: Omit<ComponentConfig<CardProps, CardProps>, 'type'> = {
     highlight: { type: 'text', label: 'Highlight (exact substring to emphasize)' },
     ctaLabel: { type: 'text', label: 'CTA label' },
     accent: { type: 'text', label: 'Accent (Tailwind color e.g. teal-400 or hex)' },
+    isGlobal: {
+      type: "text",
+      label: "Set as Global",
+    },
+
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
   },
   defaultProps: {
     logoSrc: '/images/sample-logo.svg',
@@ -25,3 +34,5 @@ export const CardConfig: Omit<ComponentConfig<CardProps, CardProps>, 'type'> = {
 };
 
 export default CardConfig;
+
+
