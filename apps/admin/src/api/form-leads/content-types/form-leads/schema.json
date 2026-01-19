@@ -1,0 +1,113 @@
+{
+  "kind": "collectionType",
+  "collectionName": "form_lead",
+  "info": {
+    "singularName": "form-leads",
+    "pluralName": "form-lead",
+    "displayName": "form_lead"
+  },
+
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "practice_name": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "pms": {
+      "type": "string"
+    },
+    "other_pms": {
+      "type": "string"
+    },
+    "dental_practice": {
+      "type": "string"
+    },
+    "best_time": {
+      "type": "string"
+    },
+    "note": {
+      "type": "text"
+    },
+    "gift_card": {
+      "type": "string"
+    },
+    "referrer": {
+      "type": "text"
+    },
+    "traffic_source": {
+      "type": "string"
+    },
+    "uuid": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_term": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    },
+    "utm_promotion": {
+      "type": "string"
+    },
+    "utm_lead_source": {
+      "type": "string"
+    },
+    "deal_id": {
+      "type": "string"
+    },
+    "gclid": {
+      "type": "text"
+    },
+    "which_event": {
+      "type": "string"
+    },
+    "which_kol": {
+      "type": "string"
+    },
+    "which_reseller": {
+      "type": "string"
+    },
+    "deal_sync": {
+      "type": "integer"
+    },
+    "lead_id": {
+      "type": "string"
+    },
+    "flag": {
+      "type": "integer",
+      "default": 0
+    },
+    "ai_call": {
+      "type": "boolean",
+      "default": false
+    },
+    "operate_practice": {
+      "type": "string"
+    },
+    "software_use_practice": {
+      "type": "string"
+    },
+    "other_software_use_practice": {
+      "type": "string"
+    }
+  }
+}

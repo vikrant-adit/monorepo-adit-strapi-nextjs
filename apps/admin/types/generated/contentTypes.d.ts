@@ -1175,6 +1175,97 @@ export interface ApiFeatureCategoryFeatureCategory
   };
 }
 
+export interface ApiFormLeadsFormLeads extends Struct.CollectionTypeSchema {
+  collectionName: "form_lead";
+  info: {
+    displayName: "form_lead";
+    pluralName: "form-lead";
+    singularName: "form-leads";
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    ai_call: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    best_time: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    deal_id: Schema.Attribute.String;
+    deal_sync: Schema.Attribute.Integer;
+    dental_practice: Schema.Attribute.String;
+    email: Schema.Attribute.Email;
+    flag: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    full_name: Schema.Attribute.String;
+    gclid: Schema.Attribute.Text;
+    gift_card: Schema.Attribute.String;
+    lead_id: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::form-leads.form-leads"
+    > &
+      Schema.Attribute.Private;
+    note: Schema.Attribute.Text;
+    operate_practice: Schema.Attribute.String;
+    other_pms: Schema.Attribute.String;
+    other_software_use_practice: Schema.Attribute.String;
+    phone: Schema.Attribute.String;
+    pms: Schema.Attribute.String;
+    practice_name: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    referrer: Schema.Attribute.Text;
+    role: Schema.Attribute.String;
+    software_use_practice: Schema.Attribute.String;
+    traffic_source: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    utm_campaign: Schema.Attribute.String;
+    utm_content: Schema.Attribute.String;
+    utm_lead_source: Schema.Attribute.String;
+    utm_medium: Schema.Attribute.String;
+    utm_promotion: Schema.Attribute.String;
+    utm_term: Schema.Attribute.String;
+    uuid: Schema.Attribute.String;
+    which_event: Schema.Attribute.String;
+    which_kol: Schema.Attribute.String;
+    which_reseller: Schema.Attribute.String;
+  };
+}
+
+export interface ApiFormsForms extends Struct.CollectionTypeSchema {
+  collectionName: "form";
+  info: {
+    displayName: "Forms";
+    pluralName: "form";
+    singularName: "forms";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    enabled: Schema.Attribute.Boolean;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<"oneToMany", "api::forms.forms"> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    schema: Schema.Attribute.JSON;
+    slug: Schema.Attribute.UID<"title">;
+    test_pages: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::test-page.test-page"
+    >;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGetStartedGetStarted extends Struct.CollectionTypeSchema {
   collectionName: "get_starteds";
   info: {
@@ -1472,6 +1563,35 @@ export interface ApiInsuranceVerificationsInsuranceVerifications
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLeadSourceMappingsLeadSourceMappings
+  extends Struct.CollectionTypeSchema {
+  collectionName: "lead_source_mapping";
+  info: {
+    displayName: "lead-source-mappings";
+    pluralName: "lead-source-mapping";
+    singularName: "lead-source-mappings";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::lead-source-mappings.lead-source-mappings"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    utm_source_map: Schema.Attribute.JSON;
   };
 }
 
@@ -2762,6 +2882,8 @@ declare module "@strapi/strapi" {
       "api::email-marketing-dentist.email-marketing-dentist": ApiEmailMarketingDentistEmailMarketingDentist;
       "api::enterprises.enterprises": ApiEnterprisesEnterprises;
       "api::feature-category.feature-category": ApiFeatureCategoryFeatureCategory;
+      "api::form-leads.form-leads": ApiFormLeadsFormLeads;
+      "api::forms.forms": ApiFormsForms;
       "api::get-started.get-started": ApiGetStartedGetStarted;
       "api::global-blocks.global-blocks": ApiGlobalBlocksGlobalBlocks;
       "api::global-components.global-components": ApiGlobalComponentsGlobalComponents;
@@ -2771,6 +2893,7 @@ declare module "@strapi/strapi" {
       "api::homepage.homepage": ApiHomepageHomepage;
       "api::instant-dental-office-messagings.instant-dental-office-messagings": ApiInstantDentalOfficeMessagingsInstantDentalOfficeMessagings;
       "api::insurance-verifications.insurance-verifications": ApiInsuranceVerificationsInsuranceVerifications;
+      "api::lead-source-mappings.lead-source-mappings": ApiLeadSourceMappingsLeadSourceMappings;
       "api::local-rank-check.local-rank-check": ApiLocalRankCheckLocalRankCheck;
       "api::menu-categorie.menu-categorie": ApiMenuCategorieMenuCategorie;
       "api::menu-item.menu-item": ApiMenuItemMenuItem;

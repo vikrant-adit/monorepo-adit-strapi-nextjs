@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lead_source_mapping",
+  "info": {
+    "singularName": "lead-source-mappings",
+    "pluralName": "lead-source-mapping",
+    "displayName": "lead-source-mappings"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "utm_source_map": {
+      "type": "json"
+    }
+  }
+}
