@@ -3,7 +3,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
-
+import Image from 'next/image';
 export type CarouselImage = {
   src?: string; // absolute url or relative (/uploads/..)
   alt?: string;
@@ -339,12 +339,12 @@ export default function ImageCarousel({
                   style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}
                 >
                   <div style={{ width: '100%', height: maxHeight, display: 'block', position: 'relative' }}>
-                    <img src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${src}`} alt={img?.alt || `Slide ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <Image unoptimized src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${src}`} alt={img?.alt || `Slide ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block'  }} />
                   </div>
                 </a>
               ) : (
                 <div style={{ width: '100%', height: maxHeight }}>
-                  <img src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${src}`} alt={img?.alt || `Slide ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  <Image unoptimized src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${src}`} alt={img?.alt || `Slide ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </div>
               )}
 

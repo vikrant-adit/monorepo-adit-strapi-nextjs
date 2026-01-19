@@ -16,8 +16,11 @@
       "relation": "oneToOne",
       "target": "plugin::page-builder.template"
     },
-    "form": {
-      "type": "richtext"
+    "forms": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::forms.forms",
+      "inversedBy": "test_pages"
     }
   }
 }

@@ -197,7 +197,9 @@ globalKey: {
       { name: "Video" },
       {name:'VideoBlock'},
       {name:'FeatureVideo'},
-      {name:"Adit Testimonial Slider"}
+      {name:"Adit Testimonial Slider"},
+      {name:"Form"},
+      {name:"NewFormBlock"}
     ],
   },
 

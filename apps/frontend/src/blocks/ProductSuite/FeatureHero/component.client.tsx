@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import DOMPurify from 'dompurify';
+import Image from 'next/image';
 const imageBaseUrl = process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES;
 export type FeatureHeroImage = {
   src?: string;
@@ -48,7 +49,7 @@ const FeatureHero: React.FC<FeatureHeroProps> = ({
           <div className="flex flex-row text-center items-center gap-4 pt-4 md:text-left">
             {iconUrl && (
               <div className="mb-4 inline-block">
-                <img  src={`${imageBaseUrl}${iconUrl.src}`} alt="icon" className="w-10 h-10 object-contain mx-auto md:mx-0" />
+                <Image src={`${imageBaseUrl}${iconUrl.src}`} alt="icon" className="w-10 h-10 object-contain mx-auto md:mx-0" unoptimized />
               </div>
             )}
             {title && (
@@ -69,10 +70,11 @@ const FeatureHero: React.FC<FeatureHeroProps> = ({
           {/* Right: Image */}
           <div className="">
             {image?.src ? (
-              <img
+              <Image
                 src={`${imageBaseUrl}${image.src}`}
                 alt={image.alt || 'Feature image'}
                 className="w-full max-w-[720px]  object-contain"
+                unoptimized
               />
             ) : (
               <div className="w-full max-w-[720px] h-48 md:h-64 rounded-lg bg-white/10 flex items-center justify-center text-white/60">

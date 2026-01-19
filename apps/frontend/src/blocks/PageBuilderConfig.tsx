@@ -87,7 +87,7 @@ import SelectableCardsConfig from "./SelectableCard/config";
 /* ---------------------------------------------
  * PROFILE + TEAM
  * --------------------------------------------- */
-import { ProfileCardProps } from "./ProfileCard/component.client";
+import { TeamCarouselProps } from "./ProfileCard/component.client";
 import ProfileCardConfig from "./ProfileCard/config";
 
 /* ---------------------------------------------
@@ -155,6 +155,9 @@ import { DoctorTestimonialsProps } from "./DoctorTestimonials/component.client";
 
 import CaseStudySliderConfig from "./SuccessStoriesSlider/config";
 import { CaseStudySliderProps } from "./SuccessStoriesSlider/component.client";
+
+import NewFormBlockConfig from "./NewFormBlock/config";
+import { NewFormBlockProps } from "./NewFormBlock/component.client";
 // import FormBlockConfig from "./NewFormBlock/config";
 // import {FormBlockProps} from "./NewFormBlock/component.client";
 /* =============================================
@@ -177,7 +180,7 @@ type PageBuilderBlocks = {
   InsuranceVerificationHero: InsuranceProps,
   MenuNav: MenuNavProps,
   ParagraphBlock: ParagraphBlockProps,
-  ProfileCard: ProfileCardProps,
+  ProfileCard: TeamCarouselProps,
   ReviewCard: ReviewCardProps,
   ReviewContainer: ReviewContainerProps,
   RichHtml: RichHtmlProps,
@@ -198,9 +201,10 @@ type PageBuilderBlocks = {
   ReviewsWidget: ReviewsWidgetProps,
   VideoBlock: VideoBlockProps,
   AllStepsSection: AllStepsSectionProps,
-CaseStudyHighlight: CaseStudyHighlightListProps,
+  CaseStudyHighlight: CaseStudyHighlightListProps,
   DoctorTestimonials: DoctorTestimonialsProps,
   CaseStudySlider: CaseStudySliderProps,
+  NewFormBlock: NewFormBlockProps,
 
 }
 
@@ -257,6 +261,8 @@ export const config : Config<
     CaseStudyHighlight: CaseStudyHighlightListConfig,
     DoctorTestimonials: DoctorTestimonialsConfig,
     CaseStudySlider: CaseStudySliderConfig,
+    NewFormBlock: NewFormBlockConfig,
+    
   },
 
   /* ---------------------------------------------

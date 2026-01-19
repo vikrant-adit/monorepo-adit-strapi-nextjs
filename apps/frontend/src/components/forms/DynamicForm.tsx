@@ -2,60 +2,118 @@
 
 import { useState } from 'react';
 import type { FormSchema, Field } from '../../../../../packages/schemas/form';
+
 import { getStoredUTMs } from '@/lib/utm-client';
+import { getDefaultUTMs } from '@/lib/LeadControll/utm-default-data';
+
+import { getLeadSourceConfigCached } from '@/lib/LeadControll/leadSourceConfig';
+import { trackLeadSourceTS } from '@/lib/LeadControll/leadSourceResolver';
 
 type Props = {
   schema: FormSchema;
+  display_mode?: 'inline' | 'popup';
+
+  // optional: popup button settings
+  popup_button_text?: string;
+  variant?: 'inline' | 'popup';
 };
 
-export default function DynamicForm({ schema }: Props) {
+export default function DynamicForm({ schema, variant = 'inline' }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-  e.preventDefault();
-  setLoading(true);
-  setError(null);
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
 
-  const formData = new FormData(e.currentTarget);
-  const values = Object.fromEntries(formData.entries());
-const pathname = window.location.pathname
-  .replace(/^\/|\/$/g, '') || 'home';
+    const formData = new FormData(e.currentTarget);
+    const values = Object.fromEntries(formData.entries());
 
-const payload = {
-  ...values,
-  form_slug: schema.id,
-  page_slug: pathname,
-  page_url: window.location.href,
-  form_data: values,
-};
+    // ✅ 1) Get UTMs (defaults + stored)
+    const stored = getStoredUTMs();
+    const utms = {
+      ...getDefaultUTMs(),
+      ...(stored || {}),
+    };
 
-console.log('Submitting payload:', payload);
+    // ✅ 2) Fetch mapping config from Strapi (cached)
+    const leadSourceConfig = await getLeadSourceConfigCached();
 
-  try {
-   const res = await fetch(
-  process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL + schema.submit.endpoint,
-  {
-    method: schema.submit.method,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.NEXT_PUBLIC_LOCAL_AUTH_TOKEN}`,
-    },
-    body: JSON.stringify(payload),
+    // ✅ 3) Match Adit's trackLeadSource logic
+    // forcedSource = same as $("#check_for_fb_rsrc").val()
+    // if you don't have it, keep it empty string
+    const forcedSource =
+      (values.check_for_fb_rsrc as string) ||
+      (values.forced_source as string) ||
+      '';
+
+    const { leadsrc } = trackLeadSourceTS(
+      {
+        trfcsrc: utms?.utm_source || 'direct',
+        forcedSource,
+        utm_medium: utms?.utm_medium || '',
+        utm_campaign: utms?.utm_campaign || '',
+      },
+      leadSourceConfig
+    );
+
+    // ✅ 4) Build final payload
+    const payload = {
+      ...values,
+
+      // 👇 must match Strapi schema keys
+      practice_name: values.practice_name || null,
+      full_name: values.full_name || null,
+      email: values.email || null,
+      phone: values.phone || null,
+      role: values.role || null,
+      pms: values.pms || null,
+      other_pms: values.other_pms || null,
+      dental_practice: values.dental_practice || null,
+      best_time: values.best_time || null,
+      note: values.note || null,
+      gift_card: values.gift_card || null,
+      referrer: document.referrer || null,
+      traffic_source: utms?.utm_source || 'direct',
+      uuid: values.uuid || null,
+
+      // 👇 utm fields in schema
+      utm_campaign: utms?.utm_campaign || null,
+      utm_medium: utms?.utm_medium || null,
+      utm_term: utms?.utm_term || null,
+      utm_content: utms?.utm_content || null,
+      gclid: utms?.gclid || null,
+
+      // 👇 CRM lead source (Adit matched)
+      utm_lead_source: leadsrc,
+    };
+
+    console.log('Submitting payload:', payload);
+
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL + schema.submit.endpoint,
+        {
+          method: schema.submit.method,
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${process.env.NEXT_PUBLIC_LOCAL_AUTH_TOKEN}`,
+          },
+          body: JSON.stringify({ data: payload }),
+        }
+      );
+
+      if (!res.ok) throw new Error('Submission failed');
+
+      setSuccess(true);
+    } catch (err) {
+      setError(schema.confirmation.errorMessage);
+    } finally {
+      setLoading(false);
+    }
   }
-);
-
-    if (!res.ok) throw new Error('Submission failed');
-
-    setSuccess(true);
-  } catch (err) {
-    setError(schema.confirmation.errorMessage);
-  } finally {
-    setLoading(false);
-  }
-}
-
 
   if (success) {
     return (
@@ -66,21 +124,22 @@ console.log('Submitting payload:', payload);
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      {schema.fields.map((field) => (
-        <FormField key={field.id} field={field} />
-      ))}
+    <form
+      onSubmit={handleSubmit}
+      className={`${variant === 'popup' ? 'space-y-3' : 'space-y-4'}`}
+    >
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {schema.fields.map((field) => (
+          <FormField key={field.id} field={field} />
+        ))}
+      </div>
 
-      {error && (
-        <p className="text-sm text-red-600">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-red-600">{error}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
+        className="w-full rounded bg-black px-4 py-2 text-white disabled:opacity-50"
       >
         {loading ? 'Submitting…' : 'Submit'}
       </button>
@@ -99,9 +158,7 @@ function FormField({ field }: { field: Field }) {
     case 'tel':
       return (
         <div>
-          <label className="mb-1 block font-medium">
-            {field.label}
-          </label>
+          <label className="mb-1 block font-medium">{field.label}</label>
           <input
             type={field.type}
             name={field.name}
@@ -115,9 +172,7 @@ function FormField({ field }: { field: Field }) {
     case 'select':
       return (
         <div>
-          <label className="mb-1 block font-medium">
-            {field.label}
-          </label>
+          <label className="mb-1 block font-medium">{field.label}</label>
           <select
             name={field.name}
             required={field.required}

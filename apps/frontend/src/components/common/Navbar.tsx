@@ -157,8 +157,8 @@ export default function Navbar() {
       path: "/dental-patient-communication-software",
       items: [
         { label: "Adit Voice", path: "/dental-voip-phone-system" },
-        { label: "Texting", path: "/hipaa-compliant-texting-dentist" },
-        { label: "Email", path: "/email-marketing-dentist" },
+        { label: "Texting", path: "/hipaa-compliant-texting-dentists" },
+        { label: "Email", path: "/email-marketing-dentists" },
         // { label: "Call Tracking", path: "/call-tracking" },
         { label: "Internal Chat", path: "/instant-dental-office-messaging" },
         { label: "eFax", path: "/efaxes" },

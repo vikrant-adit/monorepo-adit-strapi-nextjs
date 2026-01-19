@@ -98,6 +98,7 @@ const Careers: React.FC = () => {
             loading="lazy"
             alt="Map image"
             className="w-full "
+            unoptimized
           />
         </div>
       </section>

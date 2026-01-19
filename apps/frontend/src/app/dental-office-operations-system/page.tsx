@@ -6,7 +6,6 @@ import BgBlueGlow from "@/components/common/BgBlueGlow";
 import { DataForProduct } from "../../components/common/DemoData/DataArrayFromProduct";
 import ProductSuiteHeroComponent from "@/components/ProductSuite/MainHeroComponent";
 import CaseStudyHighlight from "@/components/common/CaseStudyHighlight/CaseStudyHighlighted";
-import Image from "next/image";
 import FinalCtaSection from "@/components/common/FinalCtaSection";
 const StreamlineOperations = () => {
   

@@ -6,6 +6,8 @@ import { Render } from "@wecre8websites/strapi-page-builder-react";
 import config from "../../blocks/PageBuilderConfig";
 import { resolveGlobalRefs } from "@/lib/globalComponentResolver";
 import FormRenderer from "@/components/FormRenderer";
+import DynamicForm from '@/components/forms/DynamicForm';
+import { FormMapProvider } from "@/context/FormMapContext";
 
 /* -------------------------------------------------
  * ENV
@@ -31,7 +33,7 @@ export async function generateMetadata(
   const seo = content?.seo ?? {};
 
   return {
-    title: seo.metaTitle ?? content?.title ?? "Default Title",
+    title: seo.metaTitle ?? content?.title ?? "Adit",
     description: seo.metaDescription ?? "",
     robots: seo.metaRobots ?? "index,follow",
     alternates: seo.canonicalUrl
@@ -182,30 +184,51 @@ export default async function Page({
   /* ---------------------------------------------
    * 🧩 FORMS FROM PAGE CUSTOM FIELD
    * --------------------------------------------- */
-  const forms =
-    content?.asd234
-      ? {
-          pageForm: {
-            html: content.asd234, // ✅ HTML editor field
-            submitConfig: content.submitConfig ?? {
-              type: "api",
-              method: "POST",
-              endpoint: "/api/forms/default",
-            },
-          },
-        }
-      : {};
+  // const forms =
+  //   content?.asd234
+  //     ? {
+  //         pageForm: {
+  //           html: content.asd234, // ✅ HTML editor field
+  //           submitConfig: content.submitConfig ?? {
+  //             type: "api",
+  //             method: "POST",
+  //             endpoint: "/api/forms/default",
+  //           },
+  //         },
+  //       }
+  //     : {};
+  const pageEntry = raw?.data?.[0];
+const pageForms = pageEntry?.forms
+  ? Array.isArray(pageEntry.forms)
+    ? pageEntry.forms
+    : [pageEntry.forms]
+  : [];
+const formMap = Object.fromEntries(
+  pageForms
+    .filter((f: any) => f?.enabled)
+    .map((f: any) => [
+      f.slug,
+      {
+        id: f.slug,
+        ...f.schema,
+      },
+    ])
+);
 // console.log("Forms extracted from content:", forms);
   /* ---------------------------------------------
    * FINAL RENDER
    * --------------------------------------------- */
   return (
     <section>
+      <FormMapProvider value={formMap}>
+
+
        <Render
   config={config}
   data={{
     templateJson: normalizedTemplateJson,
     content,
+    formMap,
     // forms, // ✅ TS now accepts this
   }}
 
@@ -216,16 +239,20 @@ export default async function Page({
         locale,
       }}
     />
-      {content?.form && (
-  <FormRenderer
-    html={content.form}
-    submitConfig={content.submitConfig ?? {
-      type: "api",
-      method: "POST",
-      endpoint: "/api/forms/default",
+</FormMapProvider>
+{/* {formMap['test-promo-form'] && (
+  <DynamicForm
+    schema={{
+      ...formMap['test-promo-form'],
+      id: 'test-promo-form',
+      submit: {
+        endpoint: 'form-lead',
+        method: 'POST',
+      },
     }}
   />
-)}</section>
+)} */}
+</section>
  
     
   );

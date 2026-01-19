@@ -36,7 +36,7 @@ const { shouldGlow } = useEditorGlow(isGlobal);
           <div className="mb-4">
             {/* Use next/image in your real project; using <img> keeps this simple */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoSrc} alt="logo" className="max-h-12 object-contain" />
+            <Image unoptimized src={logoSrc} alt="logo" className="max-h-12 object-contain" />
           </div>
         )}
 

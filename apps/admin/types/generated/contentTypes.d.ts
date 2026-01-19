@@ -2072,7 +2072,7 @@ export interface ApiTestPageTestPage extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
-    form: Schema.Attribute.RichText;
+    forms: Schema.Attribute.Relation<"manyToOne", "api::forms.forms">;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       "oneToMany",
