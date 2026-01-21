@@ -4,52 +4,39 @@
   "info": {
     "singularName": "react-page",
     "pluralName": "react-pages",
-    "displayName": "React Page",
+    "displayName": "Main Page",
     "description": ""
   },
   "options": {
-    "increments": true,
-    "timestamps": true,
     "draftAndPublish": true
   },
-  "pluginOptions": {
-    "i18n": {
-      "localized": false
-    }
-  },
+  "pluginOptions": {},
   "attributes": {
     "title": {
       "type": "string",
       "required": true,
-      "unique": false,
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+      "unique": false
     },
     "routePath": {
-      "columnName": "route_path",
       "type": "string",
       "required": true,
-      "unique": true,
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+      "unique": true
     },
     "enabled": {
       "type": "boolean",
-      "default": false,
       "pluginOptions": {
         "superfields": {
           "ui": {
             "list": "switch"
           }
         }
-      }
+      },
+      "default": false
+    },
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
     }
-    
   }
 }

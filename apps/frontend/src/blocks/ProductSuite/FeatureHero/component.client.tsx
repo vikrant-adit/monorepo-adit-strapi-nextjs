@@ -49,7 +49,7 @@ const FeatureHero: React.FC<FeatureHeroProps> = ({
           <div className="flex flex-row text-center items-center gap-4 pt-4 md:text-left">
             {iconUrl && (
               <div className="mb-4 inline-block">
-                <Image src={`${imageBaseUrl}${iconUrl.src}`} alt="icon" className="w-10 h-10 object-contain mx-auto md:mx-0" unoptimized />
+                <Image src={`${imageBaseUrl}${iconUrl.src}`} alt="icon" width={40} height={40} className="w-10 h-10 object-contain mx-auto md:mx-0" unoptimized />
               </div>
             )}
             {title && (
@@ -73,6 +73,8 @@ const FeatureHero: React.FC<FeatureHeroProps> = ({
               <Image
                 src={`${imageBaseUrl}${image.src}`}
                 alt={image.alt || 'Feature image'}
+                width={720}
+                height={500}
                 className="w-full max-w-[720px]  object-contain"
                 unoptimized
               />

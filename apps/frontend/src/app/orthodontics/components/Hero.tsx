@@ -40,7 +40,7 @@ export default function Hero() {
               <h1 className="text-[2.2rem] font-extrabold leading-tight text-slate-900 md:text-[2.6rem]">
                 The all‑in‑one, AI‑powered
                 <br />
-                <span className="text-[#005C92]">Chiropractic Software</span>
+                <span className="text-[#005C92]">Orthodontics  Software</span>
               </h1>
 
               {/* sub text */}

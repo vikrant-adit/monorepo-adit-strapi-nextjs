@@ -97,6 +97,7 @@ export function FeatureStepRow({
                       src={imageUrl}
                       alt={card.alt}
                       fill
+                      sizes="(max-width: 768px) 260px, 300px"
                       unoptimized
                       className="object-contain"
                     />

@@ -42,7 +42,7 @@ const BoostProduction = () => {
           title="Ready to boost your production?"
           description="Adit’s all-in-one platform combines healthcare analytics, patient engagement, and practice management software to help you make data-driven decisions, increase treatment acceptance, and grow faster."
           buttonText="Schedule a Demo"
-          buttonLink="/schedule-demo"
+          buttonLink="/schedule-a-demo"
         />
       </div>
     </section>

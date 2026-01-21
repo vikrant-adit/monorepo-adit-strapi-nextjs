@@ -111,6 +111,8 @@ const { shouldGlow } = useEditorGlow(isGlobal);
                 <Image
                   src={image.url}
                   alt={image.alt ?? 'hero'}
+                  width={500}
+                  height={256}
                   className="w-full h-full object-cover"
                   unoptimized
                 />

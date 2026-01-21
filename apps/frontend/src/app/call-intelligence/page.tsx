@@ -211,7 +211,7 @@ const AditAi = () => {
         title="Ready to turn calls into conversions?"
         description="With Adit’s AI Call Intelligence, every conversation becomes an opportunity to grow revenue, improve patient experience, and coach your team smarter. Don’t leave outcomes to chance. Get complete visibility and control over every call."
         buttonText="Schedule a Demo"
-        buttonLink="/schedule-demo"
+        buttonLink="/schedule-a-demo"
       />
       </div>
 

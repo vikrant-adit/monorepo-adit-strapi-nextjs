@@ -14,7 +14,7 @@ const ProductSuiteHeroComponent: React.FC<ProductSuiteHeroProps> = ({
   description,
   imageUrl,
   buttonText = "Schedule a Demo",
-  buttonLink = "/schedule-demo",
+  buttonLink = "/schedule-a-demo",
 }) => {
   return (
     <section className="bg-gradient-to-b from-slate-50 to-white relative">

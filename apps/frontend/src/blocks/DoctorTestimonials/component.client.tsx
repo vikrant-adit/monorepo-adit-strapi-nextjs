@@ -107,7 +107,8 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
                 <Image
                   src={resolveImageUrl(active.videoThumbnail)}
                   alt={active.name}
-                  
+                  width={400}
+                  height={260}
                   style={{
                     width: '100%',
                     height: 260,
@@ -207,6 +208,8 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
                   <Image
                     src={resolveImageUrl(t.avatar)}
                     alt={t.name}
+                    width={86}
+                    height={86}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     unoptimized
                   />

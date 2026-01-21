@@ -50,7 +50,7 @@ const CentralizeComms = () => {
         title="Ready to simplify and grow your practice?"
         description="Adit’s all-in-one platform brings together the tools you need to simplify patient communication and reduce busywork. Book a demo today!"
         buttonText="Schedule a Demo"
-        buttonLink="/schedule-demo"
+        buttonLink="/schedule-a-demo"
       />
     </section>
   );

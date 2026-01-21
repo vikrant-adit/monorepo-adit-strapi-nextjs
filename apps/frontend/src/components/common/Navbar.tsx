@@ -238,7 +238,7 @@ export default function Navbar() {
           <GlobalPromo
             title={promo.title}
             message={promo.subtitle}
-            countdownDays={promo.showOfferDuration ? promo.offerDays : 0}
+            countdownDays={promo.showOfferDuration ? promo.countdownDays : 0}
             backgroundColor={
               promo.backgroundColor == null
                 ? promo.backgroundImg?.url

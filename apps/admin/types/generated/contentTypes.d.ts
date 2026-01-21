@@ -1768,19 +1768,12 @@ export interface ApiReactPageReactPage extends Struct.CollectionTypeSchema {
   collectionName: "react_pages";
   info: {
     description: "";
-    displayName: "React Page";
+    displayName: "Main Page";
     pluralName: "react-pages";
     singularName: "react-page";
   };
   options: {
     draftAndPublish: true;
-    increments: true;
-    timestamps: true;
-  };
-  pluginOptions: {
-    i18n: {
-      localized: false;
-    };
   };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
@@ -1804,19 +1797,52 @@ export interface ApiReactPageReactPage extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     routePath: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.Unique &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }>;
-    title: Schema.Attribute.String &
+      Schema.Attribute.Unique;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiRedirectRedirect extends Struct.CollectionTypeSchema {
+  collectionName: "redirects";
+  info: {
+    displayName: "Redirects";
+    pluralName: "redirects";
+    singularName: "redirect";
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    code: Schema.Attribute.Integer;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::redirect.redirect"
+    > &
+      Schema.Attribute.Private;
+    newSlug: Schema.Attribute.String;
+    note: Schema.Attribute.Text;
+    oldSlug: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }>;
+      Schema.Attribute.Unique;
+    pageKey: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    targetPage: Schema.Attribute.Relation<
+      "oneToOne",
+      "api::react-page.react-page"
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
@@ -2900,6 +2926,7 @@ declare module "@strapi/strapi" {
       "api::online-dental-patient-form.online-dental-patient-form": ApiOnlineDentalPatientFormOnlineDentalPatientForm;
       "api::pricing.pricing": ApiPricingPricing;
       "api::react-page.react-page": ApiReactPageReactPage;
+      "api::redirect.redirect": ApiRedirectRedirect;
       "api::referral-program-dental-practice.referral-program-dental-practice": ApiReferralProgramDentalPracticeReferralProgramDentalPractice;
       "api::schedule-a-demo-forms.schedule-a-demo-forms": ApiScheduleADemoFormsScheduleADemoForms;
       "api::side-popup-promos.side-popup-promos": ApiSidePopupPromosSidePopupPromos;

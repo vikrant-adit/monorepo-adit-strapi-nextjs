@@ -50,7 +50,7 @@ export default function Page() {
           title="Turn to-do lists into seamless automated workflows"
           description="Adit tasks brings everything your team needs to stay organized, accountable, and connected in one place. Start using a smarter way to manage your workflow and deliver a better patient experience."
           buttonText="Schedule a Demo"
-          buttonLink="/schedule-demo"
+          buttonLink="/schedule-a-demo"
         />
       </main>
     </>

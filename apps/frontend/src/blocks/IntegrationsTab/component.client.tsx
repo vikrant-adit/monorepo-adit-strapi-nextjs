@@ -131,6 +131,8 @@ export default function IntegrationBlock({
                 <Image
                 src={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES + logo.src}
                 alt={logo.alt || logo.name || `logo-${idx}`}
+                width={100}
+                height={60}
                 style={{ maxHeight: '40px', objectFit: 'contain' }}
                 unoptimized
               />

@@ -42,7 +42,7 @@ const AcquireMorePatient = () => {
           title="Ready to streamline your operations?"
           description="Adit’s all-in-one platform brings together everything you need to simplify practice operations and keep your practice running efficiently."
           buttonText="Schedule a Demo"
-          buttonLink="/schedule-demo"
+          buttonLink="/schedule-a-demo"
         />
       </div>
     </section>

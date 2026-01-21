@@ -140,6 +140,8 @@ export default function ReviewCard({
               <Image
                 src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${iconSrc}`}
                 alt={iconAlt || title}
+                width={80}
+                height={80}
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 unoptimized
               />

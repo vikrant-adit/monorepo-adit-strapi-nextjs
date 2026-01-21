@@ -23,7 +23,7 @@ const AditVoiceHomeComponent = () => {
           </p>
 
           <Link
-            href={"/schedule-demo"}
+            href={"/schedule-a-demo"}
             className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-base tracking-wide py-3 px-8 rounded-full transition duration-300 shadow-md"
           >
             Schedule a Demo

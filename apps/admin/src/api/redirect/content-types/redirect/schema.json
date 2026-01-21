@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "redirects",
+  "info": {
+    "singularName": "redirect",
+    "pluralName": "redirects",
+    "displayName": "Redirects"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "oldSlug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "newSlug": {
+      "type": "string"
+    },
+    "code": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "text"
+    },
+    "targetPage": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::react-page.react-page"
+    },
+    "pageKey": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    }
+  }
+}
