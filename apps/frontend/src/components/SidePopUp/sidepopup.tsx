@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { resolveImageUrl } from '@/lib/imageResolver';
 
 type Promo = {
   id: number;
@@ -100,7 +101,7 @@ export default function SidePopupPromo({
       {bgUrl && (
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES+bgUrl})` }}
+          style={{ backgroundImage: `url(${resolveImageUrl(bgUrl)})` }}
         />
       )}
       <div className="absolute inset-0 bg-black/30" />
@@ -122,7 +123,7 @@ export default function SidePopupPromo({
         {/* Promo Image */}
         {cardImgUrl && (
           <img
-            src={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES+cardImgUrl}
+            src={resolveImageUrl(cardImgUrl)}
             alt=""
             className="h-[110px] w-auto rounded-lg"
           />

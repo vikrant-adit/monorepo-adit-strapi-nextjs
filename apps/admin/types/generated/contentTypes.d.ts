@@ -590,6 +590,37 @@ export interface ApiCarecreditsCarecredits extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCareerCareer extends Struct.CollectionTypeSchema {
+  collectionName: "careers";
+  info: {
+    displayName: "Careers";
+    pluralName: "careers";
+    singularName: "career";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::career.career"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCompleteSuiteHomePageCompleteSuiteHomePage
   extends Struct.CollectionTypeSchema {
   collectionName: "complete_suite_home_pages";
@@ -659,6 +690,37 @@ export interface ApiContactPageContactPage extends Struct.CollectionTypeSchema {
     success_message_customer: Schema.Attribute.String;
     success_message_general: Schema.Attribute.String;
     title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiContactContact extends Struct.CollectionTypeSchema {
+  collectionName: "contact_us";
+  info: {
+    displayName: "Contact-us";
+    pluralName: "contact-us";
+    singularName: "contact";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::contact.contact"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
@@ -793,6 +855,38 @@ export interface ApiDentalMarketingCompaniesDentalMarketingCompanies
   };
 }
 
+export interface ApiDentalOfficeOperationsSystemsDentalOfficeOperationsSystems
+  extends Struct.CollectionTypeSchema {
+  collectionName: "dental_office_operations_system";
+  info: {
+    displayName: "dental-office-operations-system";
+    pluralName: "dental-office-operations-system";
+    singularName: "dental-office-operations-systems";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::dental-office-operations-systems.dental-office-operations-systems"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiDentalPageDentalPage extends Struct.CollectionTypeSchema {
   collectionName: "dental";
   info: {
@@ -815,6 +909,38 @@ export interface ApiDentalPageDentalPage extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<"shared.seo", false>;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiDentalPatientCommunicationSoftwareDentalPatientCommunicationSoftware
+  extends Struct.CollectionTypeSchema {
+  collectionName: "dental_patient_communication_softwares";
+  info: {
+    displayName: "dental-patient-communication-software";
+    pluralName: "dental-patient-communication-softwares";
+    singularName: "dental-patient-communication-software";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::dental-patient-communication-software.dental-patient-communication-software"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
     template: Schema.Attribute.Relation<
       "oneToOne",
       "plugin::page-builder.template"
@@ -1732,6 +1858,37 @@ export interface ApiOnlineDentalPatientFormOnlineDentalPatientForm
   };
 }
 
+export interface ApiOptometriesOptometries extends Struct.CollectionTypeSchema {
+  collectionName: "optometry";
+  info: {
+    displayName: "Optometry";
+    pluralName: "optometry";
+    singularName: "optometries";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::optometries.optometries"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPricingPricing extends Struct.CollectionTypeSchema {
   collectionName: "pricings";
   info: {
@@ -2008,6 +2165,34 @@ export interface ApiStreamlineOperationStreamlineOperation
       "oneToMany",
       "api::streamline-operation.streamline-operation"
     > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTaskTask extends Struct.CollectionTypeSchema {
+  collectionName: "tasks";
+  info: {
+    displayName: "tasks";
+    pluralName: "tasks";
+    singularName: "task";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<"oneToMany", "api::task.task"> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     template: Schema.Attribute.Relation<
@@ -2890,13 +3075,17 @@ declare module "@strapi/strapi" {
       "api::adit-ai-call-intelligence.adit-ai-call-intelligence": ApiAditAiCallIntelligenceAditAiCallIntelligence;
       "api::boost-production.boost-production": ApiBoostProductionBoostProduction;
       "api::carecredits.carecredits": ApiCarecreditsCarecredits;
+      "api::career.career": ApiCareerCareer;
       "api::complete-suite-home-page.complete-suite-home-page": ApiCompleteSuiteHomePageCompleteSuiteHomePage;
       "api::contact-page.contact-page": ApiContactPageContactPage;
+      "api::contact.contact": ApiContactContact;
       "api::dental-appointment-reminder-softwares.dental-appointment-reminder-softwares": ApiDentalAppointmentReminderSoftwaresDentalAppointmentReminderSoftwares;
       "api::dental-appointment-scheduling-softwares.dental-appointment-scheduling-softwares": ApiDentalAppointmentSchedulingSoftwaresDentalAppointmentSchedulingSoftwares;
       "api::dental-billing-softwares.dental-billing-softwares": ApiDentalBillingSoftwaresDentalBillingSoftwares;
       "api::dental-marketing-companies.dental-marketing-companies": ApiDentalMarketingCompaniesDentalMarketingCompanies;
+      "api::dental-office-operations-systems.dental-office-operations-systems": ApiDentalOfficeOperationsSystemsDentalOfficeOperationsSystems;
       "api::dental-page.dental-page": ApiDentalPageDentalPage;
+      "api::dental-patient-communication-software.dental-patient-communication-software": ApiDentalPatientCommunicationSoftwareDentalPatientCommunicationSoftware;
       "api::dental-practice-analytics-softwares.dental-practice-analytics-softwares": ApiDentalPracticeAnalyticsSoftwaresDentalPracticeAnalyticsSoftwares;
       "api::dental-practice-management-mobile-apps.dental-practice-management-mobile-apps": ApiDentalPracticeManagementMobileAppsDentalPracticeManagementMobileApps;
       "api::dental-practice-management-tool.dental-practice-management-tool": ApiDentalPracticeManagementToolDentalPracticeManagementTool;
@@ -2924,6 +3113,7 @@ declare module "@strapi/strapi" {
       "api::menu-categorie.menu-categorie": ApiMenuCategorieMenuCategorie;
       "api::menu-item.menu-item": ApiMenuItemMenuItem;
       "api::online-dental-patient-form.online-dental-patient-form": ApiOnlineDentalPatientFormOnlineDentalPatientForm;
+      "api::optometries.optometries": ApiOptometriesOptometries;
       "api::pricing.pricing": ApiPricingPricing;
       "api::react-page.react-page": ApiReactPageReactPage;
       "api::redirect.redirect": ApiRedirectRedirect;
@@ -2932,6 +3122,7 @@ declare module "@strapi/strapi" {
       "api::side-popup-promos.side-popup-promos": ApiSidePopupPromosSidePopupPromos;
       "api::sign-up-form.sign-up-form": ApiSignUpFormSignUpForm;
       "api::streamline-operation.streamline-operation": ApiStreamlineOperationStreamlineOperation;
+      "api::task.task": ApiTaskTask;
       "api::test-page-other.test-page-other": ApiTestPageOtherTestPageOther;
       "api::test-page-third.test-page-third": ApiTestPageThirdTestPageThird;
       "api::test-page.test-page": ApiTestPageTestPage;

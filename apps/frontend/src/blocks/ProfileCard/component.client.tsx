@@ -2,6 +2,7 @@
 /* TeamCarousel.component.client.tsx */
 'use client';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
+import { resolveImageUrl } from '@/lib/imageResolver';
 import Image from 'next/image';
 import React from 'react';
 
@@ -93,7 +94,7 @@ const TeamCarousel: React.FC<TeamCarouselProps> = ({
                 <div key={member?.id ?? `${idx}-${member?.name ?? 'member'}`} style={cardStyle} className="flex flex-col items-center text-center">
                   <div className={`rounded-full overflow-hidden ${circleSize} ${outerBorder} mb-4`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {src ? (
-                      <Image src={ process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES + src} alt={alt ?? member?.name ?? `member-${idx}`} className="w-full h-full object-cover block" loading="lazy" width={200} height={200} unoptimized/>
+                      <Image src={resolveImageUrl(src)} alt={alt ?? member?.name ?? `member-${idx}`} className="w-full h-full object-cover block" loading="lazy" width={200} height={200} unoptimized/>
                     ) : (
                       <div className="w-full h-full bg-slate-100 flex items-center justify-center text-sm text-slate-500">No image</div>
                     )}

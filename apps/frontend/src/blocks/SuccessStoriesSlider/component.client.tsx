@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { resolveImageUrl } from '@/lib/imageResolver';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export interface CaseStudyItem {
@@ -74,11 +75,7 @@ const CaseStudySlider: React.FC<CaseStudySliderProps> = ({
                 {hasImage ? (
                   <div className="flex justify-center mb-4">
                     <Image
-                      src={
-                        process.env
-                          .NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES +
-                        item.image!.src!
-                      }
+                      src={resolveImageUrl(item.image!.src)}
                       alt={item.image?.alt || 'Case Study Logo'}
                       width={160}
                       height={48}

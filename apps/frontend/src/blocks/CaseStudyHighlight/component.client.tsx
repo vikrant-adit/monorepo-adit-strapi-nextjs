@@ -66,24 +66,26 @@ const CaseStudyHighlightList: React.FC<CaseStudyHighlightListProps> = ({
       </div>
 
       {/* DOTS */}
-      <div className="dotsContainer">
-        {items.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`Go to slide ${i + 1}`}
-            className={`dot ${active === i ? 'active' : ''}`}
-            onClick={() => {
-              if (!scrollRef.current) return;
-              scrollRef.current.scrollTo({
-                left: i * scrollRef.current.offsetWidth,
-                behavior: 'smooth',
-              });
-              setActive(i);
-            }}
-          />
-        ))}
-      </div>
+      {items.length > 1 && (
+        <div className="dotsContainer">
+          {items.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Go to slide ${i + 1}`}
+              className={`dot ${active === i ? 'active' : ''}`}
+              onClick={() => {
+                if (!scrollRef.current) return;
+                scrollRef.current.scrollTo({
+                  left: i * scrollRef.current.offsetWidth,
+                  behavior: 'smooth',
+                });
+                setActive(i);
+              }}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 };

@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
+import { resolveImageUrl } from '@/lib/imageResolver';
 
 // default placeholder image (user uploaded) — will be left as local path so your tooling can rewrite it.
 const DEFAULT_IMAGE = '/mnt/data/4a40d4a3-baba-486e-b58f-b9816139a797.png';
@@ -129,7 +130,7 @@ export default function IntegrationBlock({
             >
               {logo.src ? (
                 <Image
-                src={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES + logo.src}
+                src={resolveImageUrl(logo.src)}
                 alt={logo.alt || logo.name || `logo-${idx}`}
                 width={100}
                 height={60}

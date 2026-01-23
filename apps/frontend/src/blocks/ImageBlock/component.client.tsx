@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Image from 'next/image';
+import { resolveImageUrl } from '@/lib/imageResolver';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
 
 export interface ImageBlockProps {
@@ -40,9 +41,7 @@ const ImageBlock: React.FC<ImageBlockProps> = ({
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
       <div className="flex justify-center my-4">
         <Image
-          src={
-            process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES + image.src
-          }
+          src={resolveImageUrl(image.src)}
           alt={image.alt || 'Image'}
           width={width}
           height={height}

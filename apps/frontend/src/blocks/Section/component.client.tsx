@@ -157,10 +157,11 @@ const Section: React.FC<SectionProps> = ({
 
   // Background handling
   const isTailwindBgClass = typeof backgroundColor === 'string' && backgroundColor.startsWith('bg-');
+  const isGradientClass = typeof backgroundColor === 'string' && (backgroundColor.includes('gradient') || backgroundColor.includes('from-') || backgroundColor.includes('to-'));
 
   const sectionStyle: React.CSSProperties = {};
 
-  if (!isTailwindBgClass && backgroundColor) {
+  if (!isTailwindBgClass && !isGradientClass && backgroundColor) {
     sectionStyle.background = backgroundColor;
   }
    if (!isTailwindBgClass && borderRadius) {
@@ -201,8 +202,8 @@ const Section: React.FC<SectionProps> = ({
 
   const showOverlay = Boolean(resolvedBackgroundImageUrl && backgroundOverlay);
 
-  // wrapper class: if backgroundColor is tailwind class, include it; otherwise rely on inline styles
-  const wrapperClass = `${isTailwindBgClass ? backgroundColor : ''} ${padding} relative overflow-hidden`;
+  // wrapper class: if backgroundColor is tailwind class or gradient, include it; otherwise rely on inline styles
+  const wrapperClass = `${(isTailwindBgClass || isGradientClass) ? backgroundColor : ''} ${padding} relative overflow-hidden`;
 
   return (
     <section id={id} className={`${wrapperClass} stats-section`} style={sectionStyle}>
