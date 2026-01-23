@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "optometry",
+  "info": {
+    "singularName": "optometries",
+    "pluralName": "optometry",
+    "displayName": "Optometry"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}

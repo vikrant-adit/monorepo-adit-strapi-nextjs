@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dental_patient_communication_softwares",
+  "info": {
+    "singularName": "dental-patient-communication-software",
+    "pluralName": "dental-patient-communication-softwares",
+    "displayName": "dental-patient-communication-software"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::page-builder.template"
+    }
+  }
+}
