@@ -621,6 +621,77 @@ export interface ApiCareerCareer extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCaseStudiesContentCaseStudiesContent
+  extends Struct.CollectionTypeSchema {
+  collectionName: "case_studies_data";
+  info: {
+    displayName: "Case Studies-Data";
+    pluralName: "case-studies-data";
+    singularName: "case-studies-content";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    category: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    hero_image: Schema.Attribute.Media<
+      "images" | "files" | "videos" | "audios",
+      true
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::case-studies-content.case-studies-content"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<"title">;
+    summary: Schema.Attribute.String;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
+  collectionName: "case_studies";
+  info: {
+    displayName: "Case-studies";
+    pluralName: "case-studies";
+    singularName: "case-study";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::case-study.case-study"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCompleteSuiteHomePageCompleteSuiteHomePage
   extends Struct.CollectionTypeSchema {
   collectionName: "complete_suite_home_pages";
@@ -1692,6 +1763,37 @@ export interface ApiInsuranceVerificationsInsuranceVerifications
   };
 }
 
+export interface ApiIntegrationIntegration extends Struct.CollectionTypeSchema {
+  collectionName: "integrations";
+  info: {
+    displayName: "Integration";
+    pluralName: "integrations";
+    singularName: "integration";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::integration.integration"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiLeadSourceMappingsLeadSourceMappings
   extends Struct.CollectionTypeSchema {
   collectionName: "lead_source_mapping";
@@ -1876,6 +1978,37 @@ export interface ApiOptometriesOptometries extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<
       "oneToMany",
       "api::optometries.optometries"
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    template: Schema.Attribute.Relation<
+      "oneToOne",
+      "plugin::page-builder.template"
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPodcastPodcast extends Struct.CollectionTypeSchema {
+  collectionName: "podcasts";
+  info: {
+    displayName: "Podcast";
+    pluralName: "podcasts";
+    singularName: "podcast";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::podcast.podcast"
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
@@ -3076,6 +3209,8 @@ declare module "@strapi/strapi" {
       "api::boost-production.boost-production": ApiBoostProductionBoostProduction;
       "api::carecredits.carecredits": ApiCarecreditsCarecredits;
       "api::career.career": ApiCareerCareer;
+      "api::case-studies-content.case-studies-content": ApiCaseStudiesContentCaseStudiesContent;
+      "api::case-study.case-study": ApiCaseStudyCaseStudy;
       "api::complete-suite-home-page.complete-suite-home-page": ApiCompleteSuiteHomePageCompleteSuiteHomePage;
       "api::contact-page.contact-page": ApiContactPageContactPage;
       "api::contact.contact": ApiContactContact;
@@ -3108,12 +3243,14 @@ declare module "@strapi/strapi" {
       "api::homepage.homepage": ApiHomepageHomepage;
       "api::instant-dental-office-messagings.instant-dental-office-messagings": ApiInstantDentalOfficeMessagingsInstantDentalOfficeMessagings;
       "api::insurance-verifications.insurance-verifications": ApiInsuranceVerificationsInsuranceVerifications;
+      "api::integration.integration": ApiIntegrationIntegration;
       "api::lead-source-mappings.lead-source-mappings": ApiLeadSourceMappingsLeadSourceMappings;
       "api::local-rank-check.local-rank-check": ApiLocalRankCheckLocalRankCheck;
       "api::menu-categorie.menu-categorie": ApiMenuCategorieMenuCategorie;
       "api::menu-item.menu-item": ApiMenuItemMenuItem;
       "api::online-dental-patient-form.online-dental-patient-form": ApiOnlineDentalPatientFormOnlineDentalPatientForm;
       "api::optometries.optometries": ApiOptometriesOptometries;
+      "api::podcast.podcast": ApiPodcastPodcast;
       "api::pricing.pricing": ApiPricingPricing;
       "api::react-page.react-page": ApiReactPageReactPage;
       "api::redirect.redirect": ApiRedirectRedirect;
