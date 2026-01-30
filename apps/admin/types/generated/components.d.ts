@@ -21,6 +21,26 @@ export interface CommonContactCard extends Struct.ComponentSchema {
   };
 }
 
+export interface CommonDetailedPage extends Struct.ComponentSchema {
+  collectionName: "components_common_detailed_pages";
+  info: {
+    displayName: "detailedPage";
+  };
+  attributes: {
+    category: Schema.Attribute.String;
+    cta2Text: Schema.Attribute.String;
+    cta2TextLink: Schema.Attribute.String;
+    ctaText: Schema.Attribute.String;
+    ctaTextLink: Schema.Attribute.String;
+    details: Schema.Attribute.Text;
+    hero_image: Schema.Attribute.Media<
+      "images" | "files" | "videos" | "audios"
+    >;
+    slug: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface CommonSocialLink extends Struct.ComponentSchema {
   collectionName: "components_common_social_links";
   info: {
@@ -136,6 +156,7 @@ declare module "@strapi/strapi" {
     export interface ComponentSchemas {
       "common.component": CommonComponent;
       "common.contact-card": CommonContactCard;
+      "common.detailed-page": CommonDetailedPage;
       "common.social-link": CommonSocialLink;
       "feature.feature": FeatureFeature;
       "shared.action": SharedAction;

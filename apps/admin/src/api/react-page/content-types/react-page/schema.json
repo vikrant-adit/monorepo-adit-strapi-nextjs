@@ -33,6 +33,12 @@
       },
       "default": false
     },
+    "pageType": {
+      "type": "string"
+    },
+    "contentTypes": {
+      "type": "string"
+    },
     "template": {
       "type": "relation",
       "relation": "oneToOne",

@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_common_detailed_pages",
+  "info": {
+    "displayName": "detailedPage"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "hero_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "details": {
+      "type": "text"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaTextLink": {
+      "type": "string"
+    },
+    "cta2Text": {
+      "type": "string"
+    },
+    "cta2TextLink": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

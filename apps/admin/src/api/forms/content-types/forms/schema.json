@@ -23,12 +23,6 @@
     },
     "enabled": {
       "type": "boolean"
-    },
-    "test_pages": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::test-page.test-page",
-      "mappedBy": "forms"
     }
   }
 }
