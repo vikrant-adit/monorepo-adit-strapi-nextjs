@@ -253,14 +253,14 @@ export default function ImageCarousel({
   const wrapperStyle: React.CSSProperties = !bgClass && backgroundColor ? { background: backgroundColor } : {};
   const titleStyle: React.CSSProperties = {
     color: titleColor && !isTailwindClass(titleColor) ? titleColor : undefined,
-    fontSize: titleSize,
+    fontSize: `clamp(20px, 4vw, ${titleSize}px)`,
     margin: 0,
     lineHeight: 1.1,
   };
   const subtitleStyle: React.CSSProperties = {
     color: isTailwindClass(fontColor) ? undefined : fontColor,
     margin: '6px 0 0 0',
-    fontSize: 14,
+    fontSize: 'clamp(12px, 2vw, 16px)',
     opacity: 0.9,
   };
 
@@ -273,7 +273,7 @@ export default function ImageCarousel({
             display: 'flex',
             flexDirection: 'column',
             alignItems: titleAlign === 'left' ? 'flex-start' : titleAlign === 'right' ? 'flex-end' : 'center',
-            padding: '8px 12px',
+            padding: 'clamp(8px, 2vw, 16px) clamp(12px, 3vw, 24px)',
           }}
         >
           {title ? <h3 className="carousel-title" style={titleStyle}>{title}</h3> : null}
@@ -287,8 +287,8 @@ export default function ImageCarousel({
         className={`carousel-track overflow-x-auto no-scrollbar whitespace-nowrap scroll-smooth ${dragging.current ? 'cursor-grabbing' : 'cursor-grab'}`}
         style={{
           display: 'flex',
-          gap,
-          padding: 16,
+          gap: `clamp(12px, ${gap * 0.5}px, ${gap}px)`,
+          padding: 'clamp(12px, 2.5vw, 24px)',
           scrollSnapType: 'x mandatory',
           WebkitOverflowScrolling: 'touch',
           alignItems: 'center',

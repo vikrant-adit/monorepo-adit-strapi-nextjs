@@ -42,17 +42,17 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
 <div className={shouldGlow ? 'editor-global-glow' : ''}>
         <section
         style={{
-          padding: '72px 56px 96px',
+          padding: 'clamp(32px, 6vw, 72px) clamp(16px, 4vw, 56px) clamp(48px, 8vw, 96px)',
           background,
           fontFamily: 'Inter, system-ui, sans-serif',
         }}
       >
-        <div style={{ display: 'flex', gap: 48 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 5vw, 48px)' }} className="md:flex-row md:gap-12">
           {/* LEFT */}
-          <div style={{ flex: '0 0 48%' }}>
+          <div style={{ flex: '1 1 auto', minWidth: '100%' }} className="md:min-w-0 md:basis-[48%]">
             <h2
               style={{
-                fontSize: '30px',
+                fontSize: 'clamp(24px, 5vw, 30px)',
                 fontWeight: 800,
                 color: '#021c39',
                 marginBottom: 16,
@@ -61,22 +61,22 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
               {heading}
             </h2>
 
-            <div style={{ position: 'relative', paddingLeft: 32 }}>
+            <div style={{ position: 'relative', paddingLeft: 'clamp(20px, 4vw, 32px)' }}>
               <span
                 style={{
                   position: 'absolute',
                   left: 0,
                   top: 0,
-                  fontSize: 36,
+                  fontSize: 'clamp(24px, 6vw, 36px)',
                   color: '#7dd5f5',
                 }}
               >
-                “
+                "
               </span>
 
               <p
                 style={{
-                  fontSize: '14.5px',
+                  fontSize: 'clamp(13px, 2.5vw, 14.5px)',
                   lineHeight: 1.8,
                   color: '#233855',
                 }}
@@ -87,7 +87,7 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
           </div>
 
           {/* RIGHT */}
-          <div style={{ flex: '0 0 42%', textAlign: 'center' }}>
+          <div style={{ flex: '1 1 auto', textAlign: 'center', minWidth: '100%' }} className="md:min-w-0 md:basis-[42%]">
             <div
               style={{
                 borderRadius: 28,
@@ -168,14 +168,16 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
         {/* AVATARS */}
         <div
           style={{
-            marginTop: 56,
-            padding: '24px 36px',
+            marginTop: 'clamp(32px, 5vw, 56px)',
+            padding: 'clamp(16px, 3vw, 24px) clamp(20px, 4vw, 36px)',
             borderRadius: 36,
             background:
               'linear-gradient(90deg, rgba(224,246,255,0.95), rgba(235,250,255,0.95))',
             display: 'flex',
             justifyContent: 'center',
-            gap: 64,
+            gap: 'clamp(32px, 5vw, 64px)',
+            overflowX: 'auto',
+            flexWrap: 'wrap',
           }}
         >
           {items.map((t, idx) => {
@@ -197,8 +199,8 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
               >
                 <div
                   style={{
-                    width: 86,
-                    height: 86,
+                    width: 'clamp(64px, 10vw, 86px)',
+                    height: 'clamp(64px, 10vw, 86px)',
                     borderRadius: '50%',
                     overflow: 'hidden',
                     marginBottom: 8,
@@ -214,8 +216,8 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
                     unoptimized
                   />
                 </div>
-                <div style={{ fontSize: 12, fontWeight: 700 }}>{t.name}</div>
-                <div style={{ fontSize: 11, color: '#00a0e3' }}>{t.title}</div>
+                <div style={{ fontSize: 'clamp(10px, 2vw, 12px)', fontWeight: 700 }}>{t.name}</div>
+                <div style={{ fontSize: 'clamp(9px, 1.8vw, 11px)', color: '#00a0e3' }}>{t.title}</div>
               </button>
             );
           })}

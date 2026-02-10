@@ -39,7 +39,7 @@ const ImageBlock: React.FC<ImageBlockProps> = ({
 
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
-      <div className="flex justify-center my-4">
+      <div className="flex justify-center my-4 px-3 sm:px-6">
         <Image
           src={resolveImageUrl(image.src)}
           alt={image.alt || 'Image'}
@@ -47,7 +47,7 @@ const ImageBlock: React.FC<ImageBlockProps> = ({
           height={height}
           className="object-cover"
           unoptimized
-          style={{ borderRadius, margin }}
+          style={{ borderRadius, margin, width, height }}
         />
       </div>
     </div>

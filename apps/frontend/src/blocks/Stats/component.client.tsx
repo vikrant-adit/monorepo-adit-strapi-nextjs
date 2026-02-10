@@ -95,25 +95,26 @@ const StatTile: React.FC<{
     <div
       className="stat-item"
       style={{
-        minWidth: 120,
+        minWidth: 'clamp(90px, 100%, 140px)',
+        flex: '1 1 auto',
         textAlign: 'center',
       }}
     >
       <div
         className="stat-number"
         style={{
-          fontSize: '3.2rem',
+          fontSize: 'clamp(1.25rem, 4vw, 2.8rem)',
           fontWeight: 700,
           color: numberColor || '#06263a',
           lineHeight: 1,
         }}
         aria-hidden={false}
       >
-        <span className="stat-prefix" style={{ marginRight: 6 }}>
+        <span className="stat-prefix" style={{ marginRight: 4, display: 'inline-block' }}>
           {item.prefix ?? ''}
         </span>
-        <span className="stat-value">{formatted}</span>
-        <span className="stat-suffix" style={{ marginLeft: 6 }}>
+        <span className="stat-value" style={{ display: 'inline-block' }}>{formatted}</span>
+        <span className="stat-suffix" style={{ marginLeft: 4, display: 'inline-block' }}>
           {item.suffix ?? ''}
         </span>
       </div>
@@ -123,8 +124,9 @@ const StatTile: React.FC<{
           className="stat-label"
           style={{
             marginTop: 4,
-            fontSize: '1rem',
+            fontSize: 'clamp(0.65rem, 2vw, 0.95rem)',
             color: labelColor ?? '#6b7280',
+            lineHeight: 1.3,
           }}
         >
           {item.label}
@@ -135,11 +137,13 @@ const StatTile: React.FC<{
         <div
           className="stat-sublabel"
           style={{
-            marginTop: 4,
-            maxWidth: '200px',
-            fontSize: '0.9rem',
-            color: labelColor ?? '#6b7280', // fixed — use labelColor for subLabel
-            opacity: 0.85,
+            marginTop: 2,
+            maxWidth: '160px',
+            fontSize: 'clamp(0.6rem, 1.5vw, 0.85rem)',
+            color: labelColor ?? '#6b7280',
+            opacity: 0.8,
+            lineHeight: 1.2,
+            margin: '2px auto 0',
           }}
         >
           {item.subLabel}
@@ -165,11 +169,12 @@ export default function StatsClient({
 
   const containerStyle: React.CSSProperties = {
     display: 'flex',
-    gap,
+    gap: `clamp(0.5rem, 3vw, ${gap}px)`,
     justifyContent: align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center',
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
     flexWrap: 'wrap',
     width: '100%',
+    padding: 'clamp(0.75rem, 3vw, 2rem)',
   };
 
   return (
@@ -177,7 +182,7 @@ export default function StatsClient({
       {safeItems.map((it, idx) => (
         <div
           key={it.id ?? `${idx}-${String(it?.label ?? '').slice(0, 8)}`}
-          style={{ minWidth: 120, flex: '0 1 auto', textAlign: align as any }}
+          style={{ minWidth: 'clamp(80px, 45%, 160px)', flex: '1 1 auto', textAlign: align as any }}
         >
           <StatTile
             item={it}
@@ -185,7 +190,7 @@ export default function StatsClient({
             separator={Boolean(separator)}
             editable={Boolean(editable)}
             numberColor={numberColor}
-            labelColor={ labelColor}
+            labelColor={labelColor}
           />
         </div>
       ))}

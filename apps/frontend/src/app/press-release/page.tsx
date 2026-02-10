@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React, { useEffect,  useRef, useState } from "react";
 import Link from "next/link";
+import { resolveImageUrl } from '@/lib/imageResolver';
 
 const API_URL = "https://adit.com/api/v1/press-releases";
 
@@ -349,7 +350,7 @@ const PressRelease: React.FC = () => {
                   {img ? (
                     <Image
                       className="pr-thumb"
-                      src={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES+`/uploads/istockphoto_1392500126_612x612_49e8a39689.jpg`}
+                      src={resolveImageUrl(`/uploads/istockphoto_1392500126_612x612_49e8a39689.jpg`)}
                       alt={title}
                       width={420}
                       height={420}

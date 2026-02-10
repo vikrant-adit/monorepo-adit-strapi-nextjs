@@ -59,7 +59,7 @@ const Divider: React.FC<DividerProps> = ({
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
       <div
-        className="divider-block flex w-full"
+        className="divider-block flex w-full px-3 sm:px-6 md:px-8"
         style={{
           justifyContent,
           alignItems,

@@ -81,7 +81,7 @@ const FormCheckbox: React.FC<FormCheckboxProps> = ({
 
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
-      <div className={wrapperClasses} style={inlineStyle}>
+      <div className={`px-3 sm:px-0 ${wrapperClasses}`} style={inlineStyle}>
         <div className="flex items-center gap-2">
           <input
             id={generatedId}

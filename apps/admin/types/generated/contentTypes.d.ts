@@ -1114,6 +1114,7 @@ export interface ApiReactPageReactPage extends Struct.CollectionTypeSchema {
         };
       }> &
       Schema.Attribute.DefaultTo<false>;
+    form: Schema.Attribute.Relation<"oneToOne", "api::forms.forms">;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       "oneToMany",
@@ -1125,6 +1126,7 @@ export interface ApiReactPageReactPage extends Struct.CollectionTypeSchema {
     routePath: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
+    seo: Schema.Attribute.Component<"shared.seo", false>;
     template: Schema.Attribute.Relation<
       "oneToOne",
       "plugin::page-builder.template"
@@ -1711,6 +1713,7 @@ export interface PluginUploadFile extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
     ext: Schema.Attribute.String;
+    focalPoint: Schema.Attribute.JSON;
     folder: Schema.Attribute.Relation<"manyToOne", "plugin::upload.folder"> &
       Schema.Attribute.Private;
     folderPath: Schema.Attribute.String &

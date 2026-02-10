@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2026-01-30T16:49:59.873Z"
+    "x-generation-date": "2026-02-10T12:48:40.193Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -13643,6 +13643,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -13885,6 +13886,7 @@
                 "caption": {
                   "type": "string"
                 },
+                "focalPoint": {},
                 "width": {
                   "type": "integer"
                 },
@@ -14811,6 +14813,7 @@
                 "caption": {
                   "type": "string"
                 },
+                "focalPoint": {},
                 "width": {
                   "type": "integer"
                 },
@@ -14950,6 +14953,7 @@
                           "caption": {
                             "type": "string"
                           },
+                          "focalPoint": {},
                           "width": {
                             "type": "integer"
                           },
@@ -15710,6 +15714,7 @@
                       "caption": {
                         "type": "string"
                       },
+                      "focalPoint": {},
                       "width": {
                         "type": "integer"
                       },
@@ -17448,6 +17453,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -17514,6 +17520,301 @@
                   },
                   "documentId": {
                     "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "pathId": {
+                    "type": "integer"
+                  },
+                  "parent": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "documentId": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "documentId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "documentId": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "alternativeText": {
+                          "type": "string"
+                        },
+                        "caption": {
+                          "type": "string"
+                        },
+                        "focalPoint": {},
+                        "width": {
+                          "type": "integer"
+                        },
+                        "height": {
+                          "type": "integer"
+                        },
+                        "formats": {},
+                        "hash": {
+                          "type": "string"
+                        },
+                        "ext": {
+                          "type": "string"
+                        },
+                        "mime": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "number",
+                          "format": "float"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "previewUrl": {
+                          "type": "string"
+                        },
+                        "provider": {
+                          "type": "string"
+                        },
+                        "provider_metadata": {},
+                        "related": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "documentId": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "folder": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "oneOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "documentId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "folderPath": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "publishedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdBy": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "oneOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "documentId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "updatedBy": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "oneOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "documentId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "locale": {
+                          "type": "string"
+                        },
+                        "localizations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "documentId": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "publishedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "createdBy": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "documentId": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "updatedBy": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "documentId": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "locale": {
+                    "type": "string"
+                  },
+                  "localizations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "documentId": {
+                          "type": "string"
+                        }
+                      }
+                    }
                   }
                 }
               },
@@ -17764,6 +18065,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -17903,6 +18205,7 @@
                         "caption": {
                           "type": "string"
                         },
+                        "focalPoint": {},
                         "width": {
                           "type": "integer"
                         },
@@ -18654,6 +18957,7 @@
                     "caption": {
                       "type": "string"
                     },
+                    "focalPoint": {},
                     "width": {
                       "type": "integer"
                     },
@@ -19206,6 +19510,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -21684,6 +21989,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -21823,6 +22129,7 @@
                         "caption": {
                           "type": "string"
                         },
+                        "focalPoint": {},
                         "width": {
                           "type": "integer"
                         },
@@ -22570,6 +22877,7 @@
                     "caption": {
                       "type": "string"
                     },
+                    "focalPoint": {},
                     "width": {
                       "type": "integer"
                     },
@@ -24217,6 +24525,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -24356,6 +24665,7 @@
                         "caption": {
                           "type": "string"
                         },
+                        "focalPoint": {},
                         "width": {
                           "type": "integer"
                         },
@@ -25055,6 +25365,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -25298,6 +25609,7 @@
                     "caption": {
                       "type": "string"
                     },
+                    "focalPoint": {},
                     "width": {
                       "type": "integer"
                     },
@@ -25499,6 +25811,7 @@
                     "caption": {
                       "type": "string"
                     },
+                    "focalPoint": {},
                     "width": {
                       "type": "integer"
                     },
@@ -27191,6 +27504,7 @@
                       "caption": {
                         "type": "string"
                       },
+                      "focalPoint": {},
                       "width": {
                         "type": "integer"
                       },
@@ -27330,6 +27644,7 @@
                                 "caption": {
                                   "type": "string"
                                 },
+                                "focalPoint": {},
                                 "width": {
                                   "type": "integer"
                                 },
@@ -28403,6 +28718,7 @@
                 "caption": {
                   "type": "string"
                 },
+                "focalPoint": {},
                 "width": {
                   "type": "integer"
                 },
@@ -28542,6 +28858,7 @@
                           "caption": {
                             "type": "string"
                           },
+                          "focalPoint": {},
                           "width": {
                             "type": "integer"
                           },
@@ -29263,6 +29580,7 @@
                           "caption": {
                             "type": "string"
                           },
+                          "focalPoint": {},
                           "width": {
                             "type": "integer"
                           },
@@ -30426,6 +30744,20 @@
                 ],
                 "example": "string or id"
               },
+              "seo": {
+                "$ref": "#/components/schemas/SharedSeoComponent"
+              },
+              "form": {
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "example": "string or id"
+              },
               "locale": {
                 "type": "string"
               },
@@ -30960,6 +31292,109 @@
               }
             }
           },
+          "seo": {
+            "$ref": "#/components/schemas/SharedSeoComponent"
+          },
+          "form": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "documentId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "schema": {},
+              "enabled": {
+                "type": "boolean"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "publishedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "documentId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "updatedBy": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "documentId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "locale": {
+                "type": "string"
+              },
+              "localizations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "documentId": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -31045,6 +31480,27 @@
                   "type": "string"
                 },
                 "template": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "documentId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "seo": {
+                  "$ref": "#/components/schemas/SharedSeoComponent"
+                },
+                "form": {
                   "type": "object",
                   "properties": {
                     "id": {
@@ -31704,6 +32160,109 @@
                             }
                           }
                         }
+                      }
+                    }
+                  },
+                  "updatedBy": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "documentId": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "locale": {
+                    "type": "string"
+                  },
+                  "localizations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "documentId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "seo": {
+                "$ref": "#/components/schemas/SharedSeoComponent"
+              },
+              "form": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "documentId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "schema": {},
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "publishedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "createdBy": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "documentId": {
+                        "type": "string"
                       }
                     }
                   },
@@ -32817,6 +33376,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -32956,6 +33516,7 @@
                         "caption": {
                           "type": "string"
                         },
+                        "focalPoint": {},
                         "width": {
                           "type": "integer"
                         },
@@ -33625,6 +34186,7 @@
               "caption": {
                 "type": "string"
               },
+              "focalPoint": {},
               "width": {
                 "type": "integer"
               },
@@ -33883,6 +34445,7 @@
                     "caption": {
                       "type": "string"
                     },
+                    "focalPoint": {},
                     "width": {
                       "type": "integer"
                     },
@@ -34054,6 +34617,7 @@
                     "caption": {
                       "type": "string"
                     },
+                    "focalPoint": {},
                     "width": {
                       "type": "integer"
                     },

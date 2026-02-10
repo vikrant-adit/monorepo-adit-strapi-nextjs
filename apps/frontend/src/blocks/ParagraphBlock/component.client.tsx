@@ -34,10 +34,13 @@ const ParagraphBlock: React.FC<ParagraphBlockProps> = ({
     typeof color === 'string' && color.trim().startsWith('text-');
 
   // build className
+  const responsiveSize = typeof size === 'number' && size > 16 ? 'text-sm sm:text-base md:text-lg' : 'text-xs sm:text-sm md:text-base';
   const className = [
     'my-2',
+    'px-3 sm:px-6',
     alignClass,
     isTailwindColor ? color : 'text-gray-700',
+    responsiveSize,
   ]
     .filter(Boolean)
     .join(' ');

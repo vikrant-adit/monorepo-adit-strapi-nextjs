@@ -8,13 +8,35 @@ export interface CaseStudyHighlightListProps {
   items: CaseStudyHighlightProps[];
 }
 
-const AUTO_SLIDE_INTERVAL = 4000;
+const AUTO_SLIDE_INTERVAL_MOBILE = 5000; // Slower on mobile
+const AUTO_SLIDE_INTERVAL_DESKTOP = 4000; // Faster on desktop
 
 const CaseStudyHighlightList: React.FC<CaseStudyHighlightListProps> = ({
   items = [],
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const slideInterval = isMobile ? AUTO_SLIDE_INTERVAL_MOBILE : AUTO_SLIDE_INTERVAL_DESKTOP;
+
+  // ---- Detect mobile/desktop breakpoint
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    handleResize(); // Set initial state
+    window.addEventListener('resize', handleResize);
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // ---- Initialize scroll position to first slide
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollLeft = 0;
+    }
+  }, []);
 
   // ---- Scroll handler (manual scroll → update dot)
   const handleScroll = () => {
@@ -40,10 +62,10 @@ const CaseStudyHighlightList: React.FC<CaseStudyHighlightListProps> = ({
         behavior: 'smooth',
       });
       setActive(next);
-    }, AUTO_SLIDE_INTERVAL);
+    }, slideInterval);
 
     return () => clearInterval(id);
-  }, [active, items.length]);
+  }, [active, items.length, slideInterval]);
 
   if (!items.length) return null;
 

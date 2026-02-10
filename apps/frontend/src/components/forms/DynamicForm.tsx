@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import { useState } from 'react';
@@ -5,23 +6,26 @@ import type { FormSchema, Field } from '../../../../../packages/schemas/form';
 
 import { getStoredUTMs } from '@/lib/utm-client';
 import { getDefaultUTMs } from '@/lib/LeadControll/utm-default-data';
-
 import { getLeadSourceConfigCached } from '@/lib/LeadControll/leadSourceConfig';
 import { trackLeadSourceTS } from '@/lib/LeadControll/leadSourceResolver';
+import { resolveImageUrl } from '@/lib/imageResolver';
 
 type Props = {
   schema: FormSchema;
-  display_mode?: 'inline' | 'popup';
-
-  // optional: popup button settings
-  popup_button_text?: string;
   variant?: 'inline' | 'popup';
+  onSuccess?: () => void;
 };
 
-export default function DynamicForm({ schema, variant = 'inline' }: Props) {
+export default function DynamicForm({
+  schema,
+  variant = 'inline',
+  onSuccess,
+}: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  const confirmation = schema?.confirmation || {};
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,19 +35,14 @@ export default function DynamicForm({ schema, variant = 'inline' }: Props) {
     const formData = new FormData(e.currentTarget);
     const values = Object.fromEntries(formData.entries());
 
-    // ✅ 1) Get UTMs (defaults + stored)
     const stored = getStoredUTMs();
     const utms = {
       ...getDefaultUTMs(),
       ...(stored || {}),
     };
 
-    // ✅ 2) Fetch mapping config from Strapi (cached)
     const leadSourceConfig = await getLeadSourceConfigCached();
 
-    // ✅ 3) Match Adit's trackLeadSource logic
-    // forcedSource = same as $("#check_for_fb_rsrc").val()
-    // if you don't have it, keep it empty string
     const forcedSource =
       (values.check_for_fb_rsrc as string) ||
       (values.forced_source as string) ||
@@ -59,11 +58,8 @@ export default function DynamicForm({ schema, variant = 'inline' }: Props) {
       leadSourceConfig
     );
 
-    // ✅ 4) Build final payload
     const payload = {
       ...values,
-
-      // 👇 must match Strapi schema keys
       practice_name: values.practice_name || null,
       full_name: values.full_name || null,
       email: values.email || null,
@@ -78,19 +74,13 @@ export default function DynamicForm({ schema, variant = 'inline' }: Props) {
       referrer: document.referrer || null,
       traffic_source: utms?.utm_source || 'direct',
       uuid: values.uuid || null,
-
-      // 👇 utm fields in schema
       utm_campaign: utms?.utm_campaign || null,
       utm_medium: utms?.utm_medium || null,
       utm_term: utms?.utm_term || null,
       utm_content: utms?.utm_content || null,
       gclid: utms?.gclid || null,
-
-      // 👇 CRM lead source (Adit matched)
       utm_lead_source: leadsrc,
     };
-
-    console.log('Submitting payload:', payload);
 
     try {
       const res = await fetch(
@@ -108,78 +98,162 @@ export default function DynamicForm({ schema, variant = 'inline' }: Props) {
       if (!res.ok) throw new Error('Submission failed');
 
       setSuccess(true);
-    } catch (err) {
-      setError(schema.confirmation.errorMessage);
+      if (onSuccess) onSuccess();
+    } catch {
+      setError(confirmation.errorMessage || 'Something went wrong.');
     } finally {
       setLoading(false);
     }
   }
 
-  if (success) {
-    return (
-      <div className="rounded border border-green-300 bg-green-50 p-4 text-green-700">
-        {schema.confirmation.successMessage}
-      </div>
-    );
+
+  // INLINE SUCCESS ONLY
+  if (success && variant === 'inline') {
+    return <FormSuccess confirmation={confirmation} />;
   }
 
-  return (
+  const promo = (schema as any)?.promo;
+  const showSplitPromo = (schema as any)?.formLayout === 'split-left-promo' && promo;
+
+  const formElement = (
     <form
       onSubmit={handleSubmit}
       className={`${variant === 'popup' ? 'space-y-3' : 'space-y-4'}`}
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {schema.fields.map((field) => (
-          <FormField key={field.id} field={field} />
-        ))}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+  {schema.fields.map((field, index) => {
+    const isLastAndOdd =
+      index === schema.fields.length - 1 && schema.fields.length % 2 !== 0;
+
+    return (
+      <div
+        key={field.id}
+        className={`
+          col-span-1
+          ${isLastAndOdd ? "md:col-span-2" : ""}
+        `}
+      >
+        <FormField field={field} />
       </div>
+    );
+  })}
+</div>
+
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded bg-black px-4 py-2 text-white disabled:opacity-50"
+        className="w-full btn-primary rounded bg-black px-4 py-2 text-white disabled:opacity-50"
       >
         {loading ? 'Submitting…' : 'Submit'}
       </button>
     </form>
   );
-}
 
+  if (showSplitPromo) {
+    return (
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
+        <div
+          className="p-6 rounded-lg flex flex-col items-center justify-center text-center"
+          style={{ backgroundColor: promo?.backgroundColor || undefined }}
+        >
+          {promo?.image?.src ? (
+            <img
+              src={resolveImageUrl(promo.image.src)}
+              alt={promo.image.alt || promo.title || 'Promo'}
+              className="mx-auto max-h-48 object-contain"
+            />
+          ) : (
+            promo?.title && (
+              <h3 className="text-xl font-semibold">{promo.title}</h3>
+            )
+          )}
+        </div>
+
+        <div className="col-span-2 flex items-stretch">
+          <div className="w-full">{formElement}</div>
+        </div>
+      </div>
+    );
+  }
+
+  return formElement;
+}
+export function FormSuccess({ confirmation }: { confirmation: any }) {
+  const layout = confirmation?.successLayout || 'minimal';
+
+  return (
+    <div className="text-center space-y-4 p-4">
+      {layout === 'image-top' && confirmation?.successImage?.src && (
+        <img
+          src={resolveImageUrl(confirmation.successImage.src)}
+          alt={confirmation.successImage.alt || 'Success'}
+          className="mx-auto max-h-40 object-contain"
+        />
+      )}
+
+      {confirmation?.successTitle && (
+        <h3 className="text-xl font-semibold">
+          {confirmation.successTitle}
+        </h3>
+      )}
+
+      <p className="text-gray-600">
+        {confirmation?.successMessage}
+      </p>
+    </div>
+  );
+}
 /* ----------------------------------
  * Field Renderer
  * ---------------------------------- */
 
 function FormField({ field }: { field: Field }) {
+  const [value, setValue] = useState("");
+
   switch (field.type) {
-    case 'text':
-    case 'email':
-    case 'tel':
+    case "text":
+    case "email":
+    case "tel":
       return (
         <div>
-          <label className="mb-1 block font-medium">{field.label}</label>
+          <label className="mb-1 block font-medium">
+            {field.label}
+          </label>
           <input
             type={field.type}
             name={field.name}
             required={field.required}
             placeholder={field.placeholder}
+            value={value}
+            onChange={(e) => {
+              if (field.type === "tel") {
+                setValue(formatPhone(e.target.value));
+              } else {
+                setValue(e.target.value);
+              }
+            }}
+            inputMode={field.type === "tel" ? "numeric" : undefined}
             className="w-full rounded border px-3 py-2"
           />
         </div>
       );
 
-    case 'select':
+    case "select":
       return (
         <div>
-          <label className="mb-1 block font-medium">{field.label}</label>
+          <label className="mb-1 block font-medium">
+            {field.label}
+          </label>
           <select
             name={field.name}
             required={field.required}
             className="w-full rounded border px-3 py-2"
           >
             <option value="">Select</option>
-            {field.options.map((opt) => (
+            {field.options?.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -188,7 +262,7 @@ function FormField({ field }: { field: Field }) {
         </div>
       );
 
-    case 'checkbox':
+    case "checkbox":
       return (
         <label className="flex items-center gap-2">
           <input type="checkbox" name={field.name} />
@@ -199,4 +273,24 @@ function FormField({ field }: { field: Field }) {
     default:
       return null;
   }
+}
+function formatPhone(value: string) {
+  const numbers = value.replace(/\D/g, "").slice(0, 10);
+
+  const parts = [];
+
+  if (numbers.length > 0) {
+    parts.push("(" + numbers.slice(0, 3));
+  }
+
+  if (numbers.length >= 4) {
+    parts[0] += ")";
+    parts.push(" " + numbers.slice(3, 6));
+  }
+
+  if (numbers.length >= 7) {
+    parts.push("-" + numbers.slice(6, 10));
+  }
+
+  return parts.join("");
 }

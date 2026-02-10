@@ -30,17 +30,17 @@ const { shouldGlow } = useEditorGlow(isGlobal);
 
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
-    <div className="w-72 sm:w-80 md:w-96 bg-white rounded-2xl shadow-lg p-6 flex flex-col items-start justify-between min-h-[260px]">
+    <div className="w-full sm:w-72 md:w-80 lg:w-96 bg-white rounded-lg sm:rounded-2xl shadow-lg p-4 sm:p-6 flex flex-col items-start justify-between min-h-[240px] sm:min-h-[260px]">
       <div className="w-full">
         {logoSrc && (
-          <div className="mb-4">
+          <div className="mb-3 sm:mb-4">
             {/* Use next/image in your real project; using <img> keeps this simple */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <Image unoptimized src={logoSrc} alt="logo" width={120} height={48} className="max-h-12 object-contain" />
+            <Image unoptimized src={logoSrc} alt="logo" width={120} height={48} className="max-h-10 sm:max-h-12 object-contain" />
           </div>
         )}
 
-        <h3 className="text-lg font-semibold text-slate-800 leading-snug mb-2">
+        <h3 className="text-base sm:text-lg font-semibold text-slate-800 leading-snug mb-2">
           {headline.split(highlight ? highlight : '').map((part, i, arr) => {
             // render highlighted segment if highlight exists
             if (!highlight) return part;
@@ -50,7 +50,7 @@ const { shouldGlow } = useEditorGlow(isGlobal);
           })}
         </h3>
 
-        <p className="text-sm text-slate-600 mb-6">{body}</p>
+        <p className="text-xs sm:text-sm text-slate-600 mb-4 sm:mb-6">{body}</p>
       </div>
 
       <div className="w-full flex items-center justify-between">

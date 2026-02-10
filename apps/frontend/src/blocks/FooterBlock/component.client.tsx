@@ -56,9 +56,9 @@ const FooterClient: React.FC<FooterProps> = ({
   const { shouldGlow } = useEditorGlow(isGlobal);
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
-      <footer className="bg-[#eef8fb] text-[#06263a] text-sm py-12">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <footer className="bg-[#eef8fb] text-[#06263a] text-xs sm:text-sm py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 items-start">
           {/* LEFT SECTION: Logo + Contact */}
           <div className="md:col-span-4">
             <div className="mb-6">

@@ -44,11 +44,11 @@ const { shouldGlow } = useEditorGlow(isGlobal);
 
   return (
     <section className={shouldGlow ? 'editor-global-glow' : '' + "bg-[#ffffff] py-16 px-5 font-[Inter]"}>
-      <div className="flex flex-wrap items-center max-w-[90%] mx-auto gap-10">
+      <div className="flex flex-col lg:flex-row items-center max-w-[100%] lg:max-w-[90%] mx-auto gap-10 lg:gap-10">
         {/* Left Section */}
-        <div className="flex-1 min-w-[320px] text-left">
+        <div className="w-full lg:flex-1 lg:min-w-[320px] text-left">
           {/* Dynamic Title */}
-        <h2 className="text-[2.2rem] leading-snug mb-4">
+        <h2 className="text-[1.5rem] sm:text-[1.8rem] lg:text-[2.2rem] leading-snug mb-4">
   {(highlightedName
     ? title.split(highlightedName)
     : [title]
@@ -72,7 +72,7 @@ const { shouldGlow } = useEditorGlow(isGlobal);
 
 
           {/* Dynamic Description */}
-          <p className="text-[#444] text-[1.2rem] mb-6">
+          <p className="text-[#444] text-[0.95rem] sm:text-[1rem] lg:text-[1.2rem] mb-6">
             {description}{" "}
             {readMoreLink && (
               <a
@@ -85,12 +85,12 @@ const { shouldGlow } = useEditorGlow(isGlobal);
           </p>
 
           {/* Dynamic Stats Row */}
-         <div className="flex flex-wrap gap-5 mb-6">
+         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-5 mb-6 w-full">
   {Array.isArray(stats) &&
     stats.map((stat, i) => (
       <div
         key={i}
-        className="flex-1 min-w-[180px] bg-[#D8F2FF] border border-[#d6e9f5] rounded-xl px-4 sm:px-6 py-3 text-center"
+        className="w-full sm:flex-1 sm:min-w-[120px] bg-[#D8F2FF] border border-[#d6e9f5] rounded-xl px-4 sm:px-6 py-3 text-center"
       >
         <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0a4a6d] border-b-2 border-[#316ac0b9] pb-1">
           {stat.unitSecondary}
@@ -111,7 +111,7 @@ const { shouldGlow } = useEditorGlow(isGlobal);
         </div>
 
         {/* Right Section */}
-        <div className="flex flex-col flex-1 min-w-[320px] items-center justify-center gap-5">
+        <div className="flex flex-col w-full lg:flex-1 lg:min-w-[320px] items-center justify-center gap-5">
           {/* Dynamic Image */}
           <div className="rounded-2xl overflow-hidden max-w-[500px] w-full">
             <Image

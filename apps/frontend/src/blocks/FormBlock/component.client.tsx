@@ -85,7 +85,7 @@ const FormBlock: React.FC<FormBlockProps> = ({
 
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
-      <div className={`flex flex-col gap-1 my-2 ${width ?? ''}`}>
+      <div className={`flex flex-col gap-1 my-2 px-3 sm:px-0 ${width ?? ''}`}>
         {showLabel && (
           <label htmlFor={generatedId} className={labelClasses}>
             {label} {required ? <span aria-hidden="true">*</span> : null}

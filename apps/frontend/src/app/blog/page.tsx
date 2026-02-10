@@ -5,6 +5,7 @@ import Link from "next/link"; // ✅ Use Next.js Link, not react-router-dom
 import { ChevronRight, Loader2 } from "lucide-react";
 import { apiUrl } from "../../lib/config";
 import Image from "next/image";
+import { resolveImageUrl } from '@/lib/imageResolver';
 
 type NewsArticle = {
   id: number;
@@ -160,7 +161,7 @@ export default function NewsPage() {
                   >
                     {article.image?.url && (
                       <Image
-                       src={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES + `/uploads/istockphoto_1392500126_612x612_49e8a39689.jpg`}
+                       src={resolveImageUrl(`/uploads/istockphoto_1392500126_612x612_49e8a39689.jpg`)}
                       alt={
                           article.image.alt_attribute_translated ||
                           article.title.en

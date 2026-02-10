@@ -43,6 +43,16 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "plugin::page-builder.template"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "form": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::forms.forms"
     }
   }
 }

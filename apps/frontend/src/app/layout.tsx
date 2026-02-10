@@ -1,5 +1,5 @@
 // app/layout.tsx
-'use client'
+"use client";
 import React, { Suspense } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css"; // Global CSS styles
@@ -8,16 +8,17 @@ import "./globals.css"; // Global CSS styles
 // import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import ErrorBoundary from "../components/common/ErrorBoundary"; // Catches React errors below Navbar/Footer
-import Navbar from "../components/common/Navbar";               // Top navigation for all pages
-import Footer from "../components/layout/Footer";               // Footer for all pages
-import ScrollToTop from "../components/common/ScrollToTop";     // Ensures user starts at top of page on navigation
-import { usePathname } from 'next/navigation';
+import Navbar from "../components/common/Navbar"; // Top navigation for all pages
+import Footer from "../components/layout/Footer"; // Footer for all pages
+import ScrollToTop from "../components/common/ScrollToTop"; // Ensures user starts at top of page on navigation
+import CookieBanner from "../components/common/CookieBanner";
+import { usePathname } from "next/navigation";
 import ClientOnly from "@/components/ClientOnly";
 import ModalProvider from "@/components/Modals/ModalProvider";
-import "@/components/Modals"; 
-import { EditorProvider } from '@/lib/EditorContext';
+import "@/components/Modals";
+import { EditorProvider } from "@/lib/EditorContext";
 import SidePopupPromo from "@/components/SidePopUp/sidepopup";
-import UTMInitializer from '@/components/UTMInitializer';
+import UTMInitializer from "@/components/UTMInitializer";
 import LeadSourceConfigInitializer from "@/components/LeadSourceConfigInitializer";
 // Set up Google fonts for global usage
 const inter = Inter({
@@ -42,57 +43,60 @@ export default function RootLayout({
   // const queryClient = new QueryClient();
   const pathname = usePathname();
 
-  const hiddenLayoutPaths = ['/editor', '/auth/login'];
+  const hiddenLayoutPaths = ["/editor", "/auth/login"];
 
   // ✅ Check if current route matches one of the hidden paths
-  const hideLayout = hiddenLayoutPaths.some((path) =>
-    // pathname can be null from usePathname, so guard before calling startsWith
-    pathname?.startsWith(path) ?? false
+  const hideLayout = hiddenLayoutPaths.some(
+    (path) =>
+      // pathname can be null from usePathname, so guard before calling startsWith
+      pathname?.startsWith(path) ?? false,
   );
   // The returned markup will wrap every rendered page in your app
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${geistMono.variable} antialiased`}
-      >
-                <UTMInitializer />
-                <LeadSourceConfigInitializer />
+      <body className={`${inter.variable} ${geistMono.variable} antialiased`}>
+        <UTMInitializer />
+        <LeadSourceConfigInitializer />
 
+        <EditorProvider value={false}>
+          <ModalProvider>
+            <ClientOnly>
+              {/* Provider for react-query (global) */}
+              {/* <QueryClientProvider client={queryClient}> */}
+              {/* This triggers scroll-to-top on route change */}
+              <ScrollToTop />
 
-           <EditorProvider value={false}>
-        <ModalProvider>
-        <ClientOnly>
-        {/* Provider for react-query (global) */}
-        {/* <QueryClientProvider client={queryClient}> */}
-          {/* This triggers scroll-to-top on route change */}
-          <ScrollToTop />
-          
-          {/* Catches runtime errors in any component below */}
-          <ErrorBoundary>
-            <Suspense
-              fallback={
-                <div className="min-h-[200px] flex items-center justify-center">
-                  Loading...
-                </div>
-              }
-            >
-               {!hideLayout && <Navbar />}
+              {/* Catches runtime errors in any component below */}
+              <ErrorBoundary>
+                <Suspense
+                  fallback={
+                    <div className="min-h-[200px] flex items-center justify-center">
+                      Loading...
+                    </div>
+                  }
+                >
+                  {!hideLayout && <Navbar />}
 
-              {/* Main page content (differs for every route) */}
-              <main>  <LayoutWrapper>{children}</LayoutWrapper></main>
-              { !hideLayout && <SidePopupPromo
-  apiUrl={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL!}
-  fallbackDelay={100}
-/>}
-              {/* Footer always persists on bottom */}
-             {!hideLayout && <Footer />}
-            </Suspense>
-          </ErrorBoundary>
-        
-          </ClientOnly>
-            </ModalProvider>
-            </EditorProvider>
+                  {/* Main page content (differs for every route) */}
+                  <main>
+                    {" "}
+                    <LayoutWrapper>{children}</LayoutWrapper>
+                  </main>
+                  {!hideLayout && (
+                    <SidePopupPromo
+                      apiUrl={process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL!}
+                      fallbackDelay={100}
+                    />
+                  )}
+                  {/* Footer always persists on bottom */}
+                  {!hideLayout && <Footer />}
+                </Suspense>
+              </ErrorBoundary>
+            </ClientOnly>
+          </ModalProvider>
+        </EditorProvider>
         {/* </QueryClientProvider> */}
+        {!hideLayout && <CookieBanner />}
       </body>
     </html>
   );

@@ -57,11 +57,11 @@ const CaseStudySlider: React.FC<CaseStudySliderProps> = ({
 
   return (
     <section className={shouldGlow ? 'editor-global-glow' : ''}>
-      <div className="relative max-w-[1300px] mx-auto px-4">
+      <div className="relative max-w-[1300px] mx-auto px-3 sm:px-6 md:px-8">
         {/* Slider */}
         <div
           ref={containerRef}
-          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide py-6"
+          className="flex gap-3 sm:gap-4 md:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide py-4 sm:py-6"
         >
           {items.map((item, i) => {
             const hasImage = Boolean(item.image?.src);
@@ -69,26 +69,26 @@ const CaseStudySlider: React.FC<CaseStudySliderProps> = ({
             return (
               <div
                 key={i}
-                className="min-w-[320px] max-w-[320px] snap-center bg-white rounded-2xl shadow-lg px-6 py-8 text-center flex flex-col justify-between"
+                className="min-w-[280px] sm:min-w-[300px] md:min-w-[320px] max-w-[280px] sm:max-w-[300px] md:max-w-[320px] snap-center bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg px-4 sm:px-6 py-6 sm:py-8 text-center flex flex-col justify-between"
               >
                 {/* Image */}
                 {hasImage ? (
-                  <div className="flex justify-center mb-4">
+                  <div className="flex justify-center mb-3 sm:mb-4">
                     <Image
                       src={resolveImageUrl(item.image!.src)}
                       alt={item.image?.alt || 'Case Study Logo'}
                       width={160}
                       height={48}
                       unoptimized
-                      className="object-contain"
+                      className="object-contain max-h-10 sm:max-h-12"
                     />
                   </div>
                 ) : (
-                  <div className="h-12 mb-4" />
+                  <div className="h-10 sm:h-12 mb-3 sm:mb-4" />
                 )}
 
                 {/* Text */}
-                <p className="text-gray-800 text-base leading-relaxed mb-6">
+                <p className="text-gray-800 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
                   {item.description}{' '}
                   {item.highlight && (
                     <span className="font-semibold text-gray-900">

@@ -144,7 +144,7 @@ export default function DropzoneClient({
       : { display: "flex", flexDirection: "column", gap };
 
   const DropzoneUI = (
-    <div className="border border-dashed rounded p-3">
+    <div className="border border-dashed rounded p-3 sm:p-4">
       <div
         onDrop={(e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); }}
         onDragOver={(e) => e.preventDefault()}
@@ -157,7 +157,7 @@ export default function DropzoneClient({
         <input ref={inputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
       </div>
 
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-center gap-3 px-2 sm:px-0">
         <label className="text-xs text-gray-600">Layout</label>
         <select value={layout} onChange={(e) => onChange?.({ layout: e.target.value as "row" | "column" })} className="text-sm p-1 border rounded">
           <option value="row">Row (wrap)</option>
@@ -177,7 +177,7 @@ export default function DropzoneClient({
     <div>
       {editable && DropzoneUI}
 
-      <div style={containerStyle} className="mt-3">
+      <div style={containerStyle} className="mt-3 px-3 sm:px-0">
         {localImages.map((img, i) => {
           const rawSrc = (img as any)?.src ?? "";
           const finalSrc = normalizeSrc(rawSrc);
@@ -189,7 +189,7 @@ export default function DropzoneClient({
               onDragStart={(e) => onDragStart(e, i)}
               onDrop={(e) => onDrop(e, i)}
               onDragOver={onDragOver}
-              className="relative bg-gray-50 rounded overflow-hidden border"
+              className="relative bg-gray-50 rounded overflow-hidden border flex-shrink-0"
               style={{ width: layout === "row" ? imgSize : "100%", height: imgSize, display: "flex", alignItems: "center", justifyContent: "center" }}
               title={img.alt}
             >

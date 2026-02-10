@@ -25,15 +25,6 @@ globalKey: {
       type: "text",
       label: "Section ID (html id)",
     },
-    flexOptionsTitle: {
-      type: "text",
-      label: "Flex Options Title",
-    },
-    gridOptionsTitle: {
-      type: "text",
-      label: "Grid Options Title",
-    },
-
     // core
     layout: {
       type: "select",
@@ -150,8 +141,6 @@ globalKey: {
   },
 
   defaultProps: {
-    flexOptionsTitle: "Flex Layout Options",
-    gridOptionsTitle: "Grid Layout Options",
     id: "section",
     layout: "flex",
     flexDirection: "column",
@@ -199,7 +188,9 @@ globalKey: {
       {name:'FeatureVideo'},
       {name:"Adit Testimonial Slider"},
       {name:"Form"},
-      {name:"NewFormBlock"}
+      {name:"NewFormBlock"},
+      {name:"AudioCard"},
+      {name:"CaseStudyCard"}
     ],
   },
 

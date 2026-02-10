@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import ReactDOM from "react-dom";
 import DOMPurify from "dompurify";
 import Image from "next/image";
+import { resolveImageUrl } from "@/lib/imageResolver";
 import SignupCustomerForm from "@/components/Modals/SignUpCustomerForm";
 
 export type GlobalPromoProps = {
@@ -258,10 +259,7 @@ const GlobalPromo: React.FC<GlobalPromoProps> = ({
           {promoImage ? (
             <div className="flex items-center gap-2">
               <Image
-                src={
-                  process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES +
-                  promoImage
-                }
+                src={resolveImageUrl(promoImage)}
                 alt="Promo"
                 className="h-8 w-auto object-contain"
                 width={32}

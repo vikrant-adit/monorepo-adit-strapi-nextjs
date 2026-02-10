@@ -100,7 +100,10 @@ async function getCMSContent(locale: string, slug: string | undefined) {
     content?.template?.json ??
     content?.template?.data?.attributes?.json ??
     null;
-
+console.log(
+  "getCMSContent runtime:",
+  typeof window === "undefined" ? "SERVER" : "BROWSER"
+);
   return { templateJson, content, raw: json };
 }
 
@@ -216,8 +219,10 @@ return (
   const normalizedTemplateJson = ensureBlockIds(resolvedTemplateJson);
 
   // Forms mapping (if you use forms relation)
-  const formsData = content?.forms?.data ?? content?.forms ?? [];
-
+const formsData = content?.form
+  ? [content.form]
+  : [];
+  // console.log("[Page] formsData:", content);
   const formMap = Object.fromEntries(
     (Array.isArray(formsData) ? formsData : [])
       .map((f: any) => f?.attributes ?? f)

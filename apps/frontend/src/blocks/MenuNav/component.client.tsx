@@ -234,16 +234,16 @@ const MenuNav: React.FC<MenuNavProps> = ({
       id={id}
       role="navigation"
       aria-label="Section menu"
-      className={`${sticky ? "sticky z-40" : ""} ${background} ${padding} ${className}`}
+      className={`${sticky ? "sticky z-40" : ""} ${background} ${padding} ${className} hidden md:block`}
       style={{
         top: sticky ? dynamicTop : undefined,
         transition: navTransition,
         boxShadow: sticky ? "0 1px 0 rgba(0,0,0,0.08)" : undefined,
       }}
     >
-      <div className="max-w-7xl mx-auto ">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-8">
         <ul
-          className="flex items-center whitespace-nowrap justify-center"
+          className="flex items-center whitespace-nowrap justify-center  px-2 sm:px-0"
           style={{ gap }}
         >
           {items.map((it) => {

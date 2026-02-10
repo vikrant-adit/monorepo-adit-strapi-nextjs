@@ -92,10 +92,10 @@ export default function SidePopupPromo({
   return (
     <div
       className={`fixed left-0 bottom-0 z-[9999]
-      w-[540px] h-[180px] rounded-r-2xl shadow-2xl
+      w-full md:w-[540px] h-auto md:h-[180px] rounded-none md:rounded-r-2xl shadow-2xl
       transition-transform duration-500 ease-out
-      ${visible ? 'translate-x-0' : '-translate-x-full'}
-      overflow-hidden`}
+      ${visible ? 'translate-y-0 md:translate-x-0' : 'translate-y-full md:-translate-x-full'}
+      overflow-hidden p-4 md:p-0`}
     >
       {/* Background */}
       {bgUrl && (
@@ -109,8 +109,8 @@ export default function SidePopupPromo({
       {/* Close */}
       <button
         onClick={() => setVisible(false)}
-        className="absolute top-0 right-0 z-20
-        h-9 w-9 rounded-md bg-orange-500
+        className="absolute top-2 right-2 md:top-0 md:right-0 z-20
+        h-8 w-8 md:h-9 md:w-9 rounded-md bg-orange-500
         text-black text-lg font-bold
         hover:bg-orange-400"
         aria-label="Close popup"
@@ -119,34 +119,34 @@ export default function SidePopupPromo({
       </button>
 
       {/* Content */}
-      <div className="relative z-10 flex h-full items-center gap-6 px-6 text-white">
+      <div className="relative z-10 flex flex-col md:flex-row h-full items-center gap-3 md:gap-6 px-4 md:px-6 py-4 md:py-0 text-white">
         {/* Promo Image */}
         {cardImgUrl && (
           <img
             src={resolveImageUrl(cardImgUrl)}
             alt=""
-            className="h-[110px] w-auto rounded-lg"
+            className="h-[80px] md:h-[110px] w-auto rounded-lg"
           />
         )}
 
         {/* Text */}
-        <div>
+        <div className="flex-1">
           {promo.title && (
-            <h2 className="text-[28px] font-bold leading-tight text-orange-400">
+            <h2 className="text-lg md:text-[28px] font-bold leading-tight text-orange-400">
               {promo.title}
             </h2>
           )}
 
           {promo.subtitle && (
-            <p className="text-lg mt-1">{promo.subtitle}</p>
+            <p className="text-sm md:text-lg mt-1">{promo.subtitle}</p>
           )}
 
           {promo.ctaText && (
             <a
               href={promo.ctaUrl || '#'}
-              className="inline-block mt-4 rounded-full
-              bg-orange-500 px-8 py-3
-              text-base font-semibold text-black
+              className="inline-block mt-2 md:mt-4 rounded-full
+              bg-orange-500 px-6 md:px-8 py-2 md:py-3
+              text-sm md:text-base font-semibold text-black
               hover:bg-orange-400 transition"
             >
               {promo.ctaText}

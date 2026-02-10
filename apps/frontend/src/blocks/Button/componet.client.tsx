@@ -37,6 +37,9 @@ const { shouldGlow } = useEditorGlow(isGlobal);
      <button
        className={[
         'btn-primary',
+        'px-4 sm:px-6 md:px-8',
+        'py-2 sm:py-2.5 md:py-3',
+        'text-sm sm:text-base md:text-lg',
         isTwWidth ? width : '',
         
       ]
@@ -82,7 +85,7 @@ const { shouldGlow } = useEditorGlow(isGlobal);
   if (actionName === 'navigate' && (parsedValue ) && !newTab) {
     const path = (parsedValue && parsedValue.url) || parsedValue ;
     return (
-      <div style={{ textAlign: align }}>
+      <div style={{ textAlign: align }} className="flex justify-center sm:justify-start md:justify-center">
         <Link
   href={path}
   onClick={(e) => handleClick(e)}

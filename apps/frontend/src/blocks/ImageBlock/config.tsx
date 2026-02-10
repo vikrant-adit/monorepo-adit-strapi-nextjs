@@ -22,9 +22,9 @@ export const ImageBlockConfig: Omit<
     borderRadius: { type: 'number', label: 'Border Radius (px)' },
     margin: { type: 'number', label: 'Margin (px)' },
     isGlobal: {
-  type: 'text',
-  label: 'Set as Global',
-},
+      type: 'text',
+      label: 'Set as Global',
+    },
 
 globalKey: {
   type: 'text',

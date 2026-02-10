@@ -36,10 +36,6 @@ export interface SectionProps {
 
   // allowed children
   allow?: Array<{ name?: string } | string> | string;
-
-  // OPTIONAL editor-only titles (added to match config fields)
-  flexOptionsTitle?: string;
-  gridOptionsTitle?: string;
 }
 
 type Breakpoint = 'mobile' | 'tablet' | 'desktop';
@@ -156,17 +152,22 @@ const Section: React.FC<SectionProps> = ({
         };
 
   // Background handling
-  const isTailwindBgClass = typeof backgroundColor === 'string' && backgroundColor.startsWith('bg-');
-  const isGradientClass = typeof backgroundColor === 'string' && (backgroundColor.includes('gradient') || backgroundColor.includes('from-') || backgroundColor.includes('to-'));
+// Background handling
+const isTailwindBgClass =
+  typeof backgroundColor === 'string' &&
+  backgroundColor.trim().startsWith('bg-');
 
-  const sectionStyle: React.CSSProperties = {};
+const sectionStyle: React.CSSProperties = {};
 
-  if (!isTailwindBgClass && !isGradientClass && backgroundColor) {
-    sectionStyle.background = backgroundColor;
-  }
-   if (!isTailwindBgClass && borderRadius) {
-    sectionStyle.borderRadius = borderRadius;
-  }
+// If NOT a Tailwind class, treat it as raw CSS background
+if (backgroundColor && !isTailwindBgClass) {
+  sectionStyle.background = backgroundColor;
+}
+
+// Border radius should always apply if provided
+if (borderRadius) {
+  sectionStyle.borderRadius = borderRadius;
+}
 
   // Resolve background image (accepts string or strapi-style object)
   const resolvedBackgroundImageUrl = useMemo(() => {
@@ -203,7 +204,11 @@ const Section: React.FC<SectionProps> = ({
   const showOverlay = Boolean(resolvedBackgroundImageUrl && backgroundOverlay);
 
   // wrapper class: if backgroundColor is tailwind class or gradient, include it; otherwise rely on inline styles
-  const wrapperClass = `${(isTailwindBgClass || isGradientClass) ? backgroundColor : ''} ${padding} relative overflow-hidden`;
+const wrapperClass = `
+  ${isTailwindBgClass ? backgroundColor : ''}
+  ${padding}
+  relative overflow-hidden
+`.trim();
 
   return (
     <section id={id} className={`${wrapperClass} stats-section`} style={sectionStyle}>

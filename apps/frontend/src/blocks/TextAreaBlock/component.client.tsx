@@ -41,9 +41,9 @@ const TextAreaBlock: React.FC<TextAreaBlockProps> = ({
 
   return (
     <div className={shouldGlow ? 'editor-global-glow' : ''}>
-      <div className="flex flex-col gap-1 my-2" style={inlineStyle}>
+      <div className="flex flex-col gap-1 my-2 px-3 sm:px-0" style={inlineStyle}>
         {label && (
-          <label className="font-medium">
+          <label className="font-medium text-sm sm:text-base">
             {label} {required ? '*' : ''}
           </label>
         )}

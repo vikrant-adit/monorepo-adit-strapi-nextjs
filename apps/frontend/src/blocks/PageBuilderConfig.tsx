@@ -34,19 +34,15 @@ import {FormBlockProps} from "./FormBlock/component.client";
 import { TypedHeroProps } from "./Hero/component.client";
 import TypedHeroConfig from "./Hero/config";
 
-import { GlobalPromoProps } from "./GlobalPromo/component.client";
-import GlobalPromoConfig from "./GlobalPromo/config";
+// import { GlobalPromoProps } from "./GlobalPromo/component.client";
+// import GlobalPromoConfig from "./GlobalPromo/config";
 
 import LogoCarouselConfig from "./LogoCarousel/config";
 import { LogoCarouselProps } from "./LogoCarousel/ccomponent.client";
 /* ---------------------------------------------
  * TESTIMONIALS
  * --------------------------------------------- */
-import { TestimonialGridProps } from "./TestimonialGrid/component";
-import { TestimonialGridConfig } from "./TestimonialGrid/config";
 
-import { TestimonialItemProps } from "./TestimonialItem/component";
-import { TestimonialItemConfig } from "./TestimonialItem/config";
 
 /* ---------------------------------------------
  * REVIEW SYSTEM
@@ -102,8 +98,6 @@ import MenuNavConfig from "./MenuNav/config";
 import { DropzoneProps } from "./Dropzone/component.client";
 import DropzoneConfig from "./Dropzone/config";
 
-import { InsuranceProps } from "./InsuranceVerificationHero/component.config";
-import InsuranceVerificationConfig from "./InsuranceVerificationHero/config";
 
 /* ---------------------------------------------
  * ROOT WRAPPER
@@ -120,8 +114,6 @@ import { SectionProps } from "./Section/component.client";
 import { TextAreaBlockProps } from "./TextAreaBlock/component.client";
 import { TextAreaBlockConfig } from "./TextAreaBlock/config";
 
-import ImageCarouselConfig from "./ImageCarousel/config";
-import { ImageCarouselProps } from "./ImageCarousel/component.client";
 
 import FormCheckboxConfig from "./FormCheckboxBlock/config";
 import { FormCheckboxProps } from "./FormCheckboxBlock/component.client";
@@ -156,8 +148,62 @@ import { DoctorTestimonialsProps } from "./DoctorTestimonials/component.client";
 import CaseStudySliderConfig from "./SuccessStoriesSlider/config";
 import { CaseStudySliderProps } from "./SuccessStoriesSlider/component.client";
 
-import NewFormBlockConfig from "./NewFormBlock/config";
-import { NewFormBlockProps } from "./NewFormBlock/component.client";
+import NewFormBlockConfig from "./DynamicFormBlock/config";
+import { NewFormBlockProps } from "./DynamicFormBlock/component.client";
+
+/* NEW PAGE BUILDER BLOCKS */
+import ProductSuiteHeroConfig from "./ProductSuiteHero/config";
+import { ProductSuiteHeroProps } from "./ProductSuiteHero/component.client";
+
+import CentralCommsServicesConfig from "./CentralCommsServices/config";
+import { CentralCommsServicesProps } from "./CentralCommsServices/component.client";
+
+import CaseStudyBlockConfig from "./CaseStudyBlock/config";
+import { CaseStudyBlockProps } from "./CaseStudyBlock/component.client";
+
+import FinalCTABlockConfig from "./FinalCTABlock/config";
+import { FinalCTABlockProps } from "./FinalCTABlock/component.client";
+
+import TasksBlockConfig from "./TasksBlock/config";
+import { TasksBlockProps } from "./TasksBlock/component.client";
+import { TasksBenefitsGridConfig } from "./TaskBenefitBlock/config";
+import { TasksBenefitsGridProps } from "./TaskBenefitBlock/component.client";
+
+/* NEW OPTOMETRY PAGE BLOCKS */
+import TimelineBlockConfig from "./TimelineBlock/config";
+import { TimelineBlockProps } from "./TimelineBlock/component.client";
+
+
+
+import ResultsBlockConfig from "./ResultsBlock/config";
+import { ResultsBlockProps } from "./ResultsBlock/component.client";
+
+import AllStepsBlockConfig from "./AllStepsBlock/config";
+import { AllStepsBlockProps } from "./AllStepsBlock/component.client";
+
+import OnboardingBlockConfig from "./OnboardingBlock/config";
+import { OnboardingBlockProps } from "./OnboardingBlock/component.client";
+
+import AditMakeSwitchBlockConfig from "./AditMakeSwitchBlock/config";
+import { AditMakeSwitchBlockProps } from "./AditMakeSwitchBlock/component.client";
+
+import { AudioCardConfig } from "./AudioCard/config";
+import { AudioCardProps } from "./AudioCard/component.client";
+
+import SearchFilterBlockConfig from "./SearchFilterBlock/config";
+import { SearchFilterBlockProps } from "./SearchFilterBlock/component.client";
+
+import CaseStudyCardConfig from "./CaseStudyCard/config";
+import { CaseStudyCardProps } from "./CaseStudyCard/component.client";
+
+import  { FeatureIconCarouselProps } from "./FeatureIconCarousel/component.client";
+import FeatureIconCarouselConfig from "./FeatureIconCarousel/config";
+
+import ImageSliderConfig from "./ImageSlider/config";
+import { ImageSliderBlockProps } from "./ImageSlider/component.client";
+
+import FaqBlockConfig from "./FaqBlock/config";
+import { FaqBlockProps } from "./FaqBlock/component.client";
 // import FormBlockConfig from "./NewFormBlock/config";
 // import {FormBlockProps} from "./NewFormBlock/component.client";
 /* =============================================
@@ -173,11 +219,10 @@ type PageBuilderBlocks = {
   FeatureSplit: FeatureSplitProps,
   FeatureVideo: FeatureVideoProps,
   Footer: FooterProps,
-  GlobalPromo: GlobalPromoProps,
+  // GlobalPromo: GlobalPromoProps,
   HeadingBlock: HeadingBlockProps,
   Hero: TypedHeroProps,
   ImageBlock: ImageBlockProps,
-  InsuranceVerificationHero: InsuranceProps,
   MenuNav: MenuNavProps,
   ParagraphBlock: ParagraphBlockProps,
   ProfileCard: TeamCarouselProps,
@@ -187,8 +232,6 @@ type PageBuilderBlocks = {
   Section: SectionProps,
   SelectableCards: SelectableCardsProps,
   Stats: StatsProps,
-  TestimonialGrid: TestimonialGridProps,
-  TestimonialItem: TestimonialItemProps,
   FormBlock: FormBlockProps,
   TextAreaBlock: TextAreaBlockProps,
   FormCheckbox: FormCheckboxProps,
@@ -205,7 +248,23 @@ type PageBuilderBlocks = {
   DoctorTestimonials: DoctorTestimonialsProps,
   CaseStudySlider: CaseStudySliderProps,
   NewFormBlock: NewFormBlockProps,
-
+  ProductSuiteHero: ProductSuiteHeroProps,
+  CentralCommsServices: CentralCommsServicesProps,
+  CaseStudyBlock: CaseStudyBlockProps,
+  FinalCTABlock: FinalCTABlockProps,
+  TasksBlock: TasksBlockProps,
+  TasksBenefitsGrid: TasksBenefitsGridProps,
+  TimelineBlock: TimelineBlockProps,
+  ResultsBlock: ResultsBlockProps,
+  AllStepsBlock: AllStepsBlockProps,
+  OnboardingBlock: OnboardingBlockProps,
+  AditMakeSwitchBlock: AditMakeSwitchBlockProps,
+  AudioCard: AudioCardProps,
+  SearchFilterBlock: SearchFilterBlockProps,
+  CaseStudyCard: CaseStudyCardProps,
+  FeatureIconCarousel: FeatureIconCarouselProps
+  GradientSlider: ImageSliderBlockProps,
+  FaqBlock: FaqBlockProps
 }
 
 /* =============================================
@@ -230,11 +289,10 @@ export const config : Config<
     FeatureSplit: FeatureSplitConfig,
     FeatureVideo: FeatureVideoConfig,
     Footer: FooterConfig,
-    GlobalPromo: GlobalPromoConfig,
+    // GlobalPromo: GlobalPromoConfig,
     HeadingBlock: HeadingBlockConfig,
     Hero: TypedHeroConfig,
     ImageBlock: ImageBlockConfig,
-    InsuranceVerificationHero: InsuranceVerificationConfig,
     MenuNav: MenuNavConfig,
     ParagraphBlock: ParagraphBlockConfig,
     ProfileCard: ProfileCardConfig,
@@ -244,8 +302,6 @@ export const config : Config<
     Section: SectionConfig,
     SelectableCards: SelectableCardsConfig,
     Stats: StatsConfig,
-    TestimonialGrid: TestimonialGridConfig,
-    TestimonialItem: TestimonialItemConfig,
     FormBlock: FormBlockConfig,
     TextAreaBlock: TextAreaBlockConfig,
     FormCheckbox: FormCheckboxConfig,
@@ -262,6 +318,23 @@ export const config : Config<
     DoctorTestimonials: DoctorTestimonialsConfig,
     CaseStudySlider: CaseStudySliderConfig,
     NewFormBlock: NewFormBlockConfig,
+    ProductSuiteHero: ProductSuiteHeroConfig,
+    CentralCommsServices: CentralCommsServicesConfig,
+    CaseStudyBlock: CaseStudyBlockConfig,
+    FinalCTABlock: FinalCTABlockConfig,
+    TasksBlock: TasksBlockConfig,
+    TasksBenefitsGrid: TasksBenefitsGridConfig,
+    TimelineBlock: TimelineBlockConfig,
+    ResultsBlock: ResultsBlockConfig,
+    AllStepsBlock: AllStepsBlockConfig,
+    OnboardingBlock: OnboardingBlockConfig,
+    AditMakeSwitchBlock: AditMakeSwitchBlockConfig,
+    AudioCard: AudioCardConfig,
+    SearchFilterBlock: SearchFilterBlockConfig,
+    CaseStudyCard: CaseStudyCardConfig, 
+    FeatureIconCarousel: FeatureIconCarouselConfig,
+    GradientSlider: ImageSliderConfig,
+    FaqBlock: FaqBlockConfig
     
   },
 
@@ -271,7 +344,7 @@ export const config : Config<
   categories: {
     Heros: {
       title: "Hero Sections",
-      components: ["Hero", "FeatureHero"]
+      components: ["Hero", "FeatureHero", "ProductSuiteHero"]
     },
   Fields: {
       title: "Content Fields",
@@ -288,39 +361,40 @@ export const config : Config<
         "FormCheckbox",
         // "ImageCarousel",
         "SupportFeatures",
-        "LogoCarousel"
+        "LogoCarousel",
+        "Section"
       ]
     },
 
     Marketing: {
       title: "Marketing Blocks",
-      components: ["GlobalPromo", "FeatureSplit", "FeatureVideo", "Stats", "AditSlider"]
+      components: [ "FeatureSplit", "FeatureVideo", "Stats", "AditSlider",  "CentralCommsServices",  "FinalCTABlock", "TasksBlock", "TimelineBlock",  "ResultsBlock", "AllStepsBlock", "OnboardingBlock", "AditMakeSwitchBlock", "FaqBlock"]
     },
 
     Testimonials: {
       title: "Testimonials & Reviews",
-      components: ["TestimonialGrid", "ReviewCard", "ReviewContainer", "TestimonialItem", "Carousel", "ReviewsWidget"]
+      components: [ "ReviewCard", "ReviewContainer",  "Carousel", "ReviewsWidget"]
     },
 
     ProductSuite: {
       title: "Product Suite",
-      components: ["FeatureSplit", "FeatureHero", "FeatureVideo", "InsuranceVerificationHero"]
+      components: ["FeatureSplit", "FeatureHero", "FeatureVideo"]
     },
 
   
     Navigation: {
       title: "Navigation & Layout",
-      components: ["Footer", "MenuNav", "Section"]
+      components: ["Footer", "MenuNav"]
     },
 
     Cards: {
       title: "Cards & Profiles",
-      components: ["CaseStudySlider","Card", "CardsContainer", "SelectableCards", "ProfileCard", "Dropzone"]
+      components: ["CaseStudySlider", "CaseStudyBlock", "Card", "CardsContainer", "SelectableCards", "ProfileCard", "Dropzone","CaseStudyCard"]
     },
 
     Integration: {
       title: "Integrations",
-      components: ["IntegrationBlock", "AllStepsSection","CaseStudyHighlight"]
+      components: ["IntegrationBlock", "AllStepsSection", "CaseStudyHighlight", "CentralCommsServices"]
     }
   },
 

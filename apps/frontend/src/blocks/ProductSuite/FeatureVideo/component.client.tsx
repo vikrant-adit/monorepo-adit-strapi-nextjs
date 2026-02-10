@@ -148,7 +148,7 @@ const FeatureVideo: React.FC<FeatureVideoProps> = (props) => {
     'leading-tight',
     'mb-6',
     'text-slate-900',
-    isTailwindTextClass ? titleSize : 'text-[36px]',
+    isTailwindTextClass ? titleSize : 'text-[1.5rem] sm:text-[2rem] md:text-[2.25rem] lg:text-[36px]',
     isTailwindColorClass ? titleColor : '',
   ]
     .filter(Boolean)
@@ -203,14 +203,14 @@ const FeatureVideo: React.FC<FeatureVideoProps> = (props) => {
 
   // container classes/styles
   const containerClass =
-    layout === 'grid' ? `grid ${className}` : `flex ${className} ${flexDirection === 'row' ? 'flex-row' : 'flex-col'} items-center`;
+    layout === 'grid' ? `grid ${className}` : `flex flex-col ${className} ${flexDirection === 'row' ? 'md:flex-row' : 'md:flex-col'} items-center justify-center md:justify-start`;
 
   const containerStyle: React.CSSProperties = layout === 'grid' ? { gap: `${gap}px`, gridTemplateColumns: 'repeat(1, minmax(0, 1fr))' } : { gap: `${gap}px` };
 
   const mdBehavior = layout === 'grid' ? 'md:grid-cols-2' : flexDirection === 'row' ? 'md:flex-row' : 'md:flex-col';
 
   const content = (
-    <div className="max-w-xl">
+    <div className="w-full md:max-w-xl text-center md:text-left">
       {title && (
         <h2 className={titleClassName} style={titleInlineStyle}>
           {title}
@@ -218,7 +218,7 @@ const FeatureVideo: React.FC<FeatureVideoProps> = (props) => {
       )}
       {description && (
         <div
-          className="text-base md:text-lg text-slate-700 mb-8"
+          className="text-sm sm:text-base md:text-lg text-slate-700 mb-6 md:mb-8"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: safeDescription }}
         />
@@ -233,8 +233,8 @@ const FeatureVideo: React.FC<FeatureVideoProps> = (props) => {
 
   // media element: supports aspect-ratio container & both iframe/native <video>
   const mediaEl = (
-    <div className="flex justify-center items-center" style={{ width: '100%' }}>
-      <div className={`${borderRadius} overflow-hidden ${borderClassPart}`} style={videoWrapperStyle}>
+    <div className="flex justify-center items-center w-full">
+      <div className={`${borderRadius} overflow-hidden ${borderClassPart} w-full`} style={videoWrapperStyle}>
         {finalSrc ? (
           useAspectRatio ? (
             // Aspect-ratio container
@@ -243,7 +243,6 @@ const FeatureVideo: React.FC<FeatureVideoProps> = (props) => {
                 <iframe
                   src={finalSrc}
                   title={title || 'Embedded video'}
-                  frameBorder={0}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   allowFullScreen
                   referrerPolicy="no-referrer"
@@ -298,17 +297,17 @@ const FeatureVideo: React.FC<FeatureVideoProps> = (props) => {
 
   return (
     <section className={`${position} ${padding} ${className}`} style={isTailwindBg ? wrapperStyle : { background, zIndex }} role="region" aria-label="Feature video" data-video-position={videoPosition}>
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`${containerClass} ${mdBehavior} items-center w-full`} style={containerStyle as React.CSSProperties}>
           {videoPosition === 'left' ? (
             <>
-              <div>{mediaEl}</div>
-              <div>{content}</div>
+              <div className="w-full md:w-auto">{mediaEl}</div>
+              <div className="w-full md:w-auto">{content}</div>
             </>
           ) : (
             <>
-              <div>{content}</div>
-              <div>{mediaEl}</div>
+              <div className="w-full md:w-auto">{content}</div>
+              <div className="w-full md:w-auto">{mediaEl}</div>
             </>
           )}
         </div>

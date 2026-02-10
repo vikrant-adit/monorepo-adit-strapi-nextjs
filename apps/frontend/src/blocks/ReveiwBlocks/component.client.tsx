@@ -58,24 +58,24 @@ const ReviewsWidget: React.FC<ReviewsWidgetProps> = ({
   })();
 
   return (
-    <div className={`reviews-widget max-w-3xl mx-auto bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 ${className}`}>
+    <div className={`reviews-widget max-w-3xl mx-auto bg-white rounded-lg sm:rounded-2xl shadow-md overflow-hidden border border-gray-200 ${className}`}>
       {showHeader && (
-        <div className="px-6 py-5 bg-gray-100 flex items-center justify-between gap-4">
-          <div className="flex gap-6 items-center">
+        <div className="px-3 sm:px-6 py-3 sm:py-5 bg-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-start sm:items-center w-full">
             <div className="flex items-center gap-2">
               <div>
                 <div className="text-xs text-gray-600">Total Reviews</div>
-                <div className="text-3xl font-bold text-gray-900">{reviewsArr.length}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-gray-900">{reviewsArr.length}</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="text-xs text-gray-600">Average Rating</div>
-              <div className="flex items-center gap-3">
-                <div className="text-3xl font-bold text-gray-900">{avg}</div>
-                <div className="flex items-center text-amber-400 text-base" aria-hidden="true">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="text-2xl sm:text-3xl font-bold text-gray-900">{avg}</div>
+                <div className="flex items-center text-amber-400 text-sm sm:text-base" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <svg key={i} className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+                    <svg key={i} className="w-4 sm:w-5 h-4 sm:h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.45a1 1 0 00-.364 1.118l1.287 3.951c.3.921-.755 1.688-1.54 1.118l-3.37-2.45a1 1 0 00-1.176 0l-3.37 2.45c-.784.57-1.84-.197-1.54-1.118l1.287-3.95a1 1 0 00-.364-1.118L2.063 9.377c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.95z"/>
                     </svg>
                   ))}

@@ -10,18 +10,20 @@ const apiUrlForImages =
 const authToken = process.env.NEXT_PUBLIC_LOCAL_AUTH_TOKEN;
 
 const siteOrigin =
-  process.env.NEXT_PUBLIC_SITE_ORIGIN ??
-  `http://localhost:${process.env.PORT ?? "3000"}`;
+  typeof window !== "undefined"
+    ? window.location.origin
+    : "http://localhost:1337";
 
-const proxyBase = `${siteOrigin}/api/strapi-proxy`;
+// const proxyBase = `${siteOrigin}/api/strapi-proxy`;
 
 const strapiConfig = {
-  url: proxyBase,
+  url: siteOrigin,
   authToken: authToken as string,
   imageUrl: apiUrlForImages as string,
 };
 console.log("[EditorClient] using config", config);
-
+console.log("proxyBase used by editor:");
+console.log("authToken exists?", !!authToken);
 export default function EditorClient() {
   return (
     <Editor

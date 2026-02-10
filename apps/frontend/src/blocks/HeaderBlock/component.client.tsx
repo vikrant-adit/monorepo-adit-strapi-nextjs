@@ -19,7 +19,7 @@ const HeadingBlock: React.FC<HeadingBlockProps> = ({
   text = 'Your Heading Here',
   textColor = '',
   align = 'center',
-  fontSize = '2rem', // default 32px
+  fontSize = '', // use responsive defaults when not provided
     isGlobal
 }) => {
   const Tag = (`h1` as unknown) as keyof JSX.IntrinsicElements;
@@ -44,8 +44,10 @@ const HeadingBlock: React.FC<HeadingBlockProps> = ({
   const className = [
     'font-bold',
     'my-1',
+    'leading-tight',
     alignClass,
     isTailwindFontSize ? fontSize : '',
+    !isTailwindFontSize && !fontSize ? 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl' : '',
     isTailwindColor ? textColor : '',
   ]
     .filter(Boolean)

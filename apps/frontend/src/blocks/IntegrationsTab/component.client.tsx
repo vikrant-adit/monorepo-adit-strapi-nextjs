@@ -82,29 +82,29 @@ export default function IntegrationBlock({
     <section
       id={id}
       ref={ref}
-      className={`${wrapperClass} py-16 md:py-20 text-center overflow-hidden ${shouldGlow ? 'editor-global-glow' : ''}`}
+      className={`${wrapperClass} py-8 sm:py-12 md:py-16 lg:py-20 text-center overflow-hidden ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ ...wrapperStyle }}
     >
-      <div className="max-w-[1200px] mx-auto px-4">
-        <h2 className="text-[28px] md:text-[42px] lg:text-[50px] font-bold mb-5" style={titleStyle}>
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 md:mb-5" style={titleStyle}>
           {title}
         </h2>
         {subtitle ? (
-          <p className="max-w-[90%]  mx-auto text-gray-500 text-lg md:text-xl leading-relaxed mb-10">
+          <p className="max-w-[95%] sm:max-w-[90%] mx-auto text-gray-500 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed mb-6 md:mb-8 lg:mb-10">
             {subtitle}
           </p>
         ) : null}
 
         {/* Tabs */}
-        <div className="flex justify-center mb-8">
-          <div className="flex gap-2 md:gap-4 justify-center overflow-x-auto w-[95%] md:w-[80%] lg:w-[60%] border-b border-sky-200">
+        <div className="flex justify-center mb-6 md:mb-8">
+          <div className="flex gap-1 sm:gap-2 md:gap-4 justify-center overflow-x-auto w-[98%] sm:w-[95%] md:w-[80%] lg:w-[60%] border-b border-sky-200 pb-2">
             {tabs.map((t, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => setActiveTab(i)}
                 aria-pressed={activeTab === i}
-                className={`px-4 md:px-8 py-2 md:py-3 text-sm md:text-base font-medium whitespace-nowrap transition-all ${
+                className={`px-2 sm:px-4 md:px-8 py-2 md:py-3 text-xs sm:text-sm md:text-base font-medium whitespace-nowrap transition-all ${
                   activeTab === i
                     ? 'text-orange-500 border-b-2 border-orange-500 font-semibold'
                     : 'text-[#002D42] hover:text-orange-500'
@@ -118,14 +118,14 @@ export default function IntegrationBlock({
 
         {/* Logos grid */}
         <div
-          className={`flex flex-wrap justify-center gap-4 md:gap-6 max-w-[1000px] mx-auto transition-all ${
+          className={`flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 lg:gap-6 max-w-[1000px] mx-auto transition-all ${
             visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
           {(tabs[activeTab]?.logos || []).map((logo, idx) => (
             <div
               key={idx}
-              className="min-w-[100px] md:min-w-[140px] h-[40px] md:h-[60px] flex items-center justify-center px-3 md:px-4 bg-white/90 rounded-lg border border-sky-200 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+              className="min-w-[80px] sm:min-w-[100px] md:min-w-[120px] lg:min-w-[140px] h-[32px] sm:h-[40px] md:h-[50px] lg:h-[60px] flex items-center justify-center px-2 sm:px-3 md:px-4 bg-white/90 rounded-lg border border-sky-200 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
               style={{ animationDelay: `${idx * 0.04}s` }}
             >
               {logo.src ? (
@@ -134,11 +134,11 @@ export default function IntegrationBlock({
                 alt={logo.alt || logo.name || `logo-${idx}`}
                 width={100}
                 height={60}
-                style={{ maxHeight: '40px', objectFit: 'contain' }}
+                style={{ maxHeight: 'clamp(28px, 8vw, 60px)', objectFit: 'contain' }}
                 unoptimized
               />
               ) : (
-                <div className="text-sm text-slate-400">Logo</div>
+                <div className="text-xs sm:text-sm text-slate-400">Logo</div>
               )}
             </div>
           ))}

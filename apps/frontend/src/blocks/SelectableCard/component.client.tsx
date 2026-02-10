@@ -120,14 +120,15 @@ export default function SelectableCards({
 
   const wrapperStyle: React.CSSProperties = {
     display: 'grid',
-    gap: `${gap}px`,
-    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+    gap: `clamp(12px, 2.5vw, ${gap}px)`,
+    gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, 150px), 1fr))`,
   };
 
   const cardBaseStyle: React.CSSProperties = {
     borderRadius: typeof radius === 'string' && radius.startsWith('rounded-') ? undefined : radius,
     cursor: 'pointer',
-    padding: '18px 22px',
+    padding: 'clamp(12px, 3vw, 22px) clamp(14px, 4vw, 22px)',
+    fontSize: 'clamp(13px, 2.5vw, 16px)',
     boxShadow: '0 6px 20px rgba(6,38,58,0.06)',
     transition: 'transform .12s ease, box-shadow .12s ease, background-color .12s ease',
     userSelect: 'none',

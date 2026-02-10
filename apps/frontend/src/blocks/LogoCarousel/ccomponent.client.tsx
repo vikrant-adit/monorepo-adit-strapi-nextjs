@@ -100,22 +100,22 @@ const LogoCarousel: React.FC<LogoCarouselProps> = ({
       className={`w-full flex items-center justify-center ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ backgroundColor, height }}
     >
-      <div className="relative w-full max-w-6xl px-4 py-4 flex items-center">
+      <div className="relative w-full max-w-6xl px-2 sm:px-4 py-3 sm:py-4 flex items-center">
         {/* Left arrow */}
         {showArrows && (
           <button
             type="button"
             onClick={() => handleScroll('left')}
-            className="hidden md:flex items-center justify-center h-10 w-10 rounded-full border border-slate-700 bg-white/80 shadow-sm mr-4 shrink-0 z-10"
+            className="hidden md:flex items-center justify-center h-9 sm:h-10 w-9 sm:w-10 rounded-full border border-slate-700 bg-white/80 shadow-sm mr-2 sm:mr-4 shrink-0 z-10"
           >
-            <span className="text-xl leading-none">&#8592;</span>
+            <span className="text-lg sm:text-xl leading-none">&#8592;</span>
           </button>
         )}
 
         {/* Scrollable logos */}
         <div
           ref={scrollRef}
-          className="flex-1 overflow-x-auto no-scrollbar flex items-center gap-8 md:gap-12 no-scrollbar"
+          className="flex-1 overflow-x-auto no-scrollbar flex items-center gap-4 sm:gap-8 md:gap-12 no-scrollbar"
           style={{
             scrollBehavior: 'smooth',
             WebkitOverflowScrolling: 'touch',
@@ -135,12 +135,10 @@ const LogoCarousel: React.FC<LogoCarouselProps> = ({
                 alt={item.alt || 'Integration logo'}
                 width={60}
                 height={48}
-                className="h-10 md:h-12 lg:h-12 w-auto object-contain block"
+                className="h-8 sm:h-10 md:h-12 lg:h-12 w-auto object-contain block flex-shrink-0"
                 style={{
-                    // Apply new styles here
                     border: imageBorder, 
                     boxShadow: imageShadow,
-                    // Optional: Add slight padding/radius if a border is added so it looks nicer
                     borderRadius: imageBorder || imageShadow ? '4px' : undefined,
                     padding: imageBorder || imageShadow ? '4px' : undefined,
                     backgroundColor: imageBorder || imageShadow ? 'white' : undefined

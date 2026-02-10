@@ -1,14 +1,17 @@
 'use client';
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import dentalExampleImage from "../../assets/450-plus-examples-of-dental-office-business-names.png";
 import NewDentalBusiness from "../../assets/so-you-are-opening-a-new-dental-business.png";
 import Image from "next/image";
+
 export default function NameGenerator() {
   const [keywords, setKeywords] = useState("");
   const [location, setLocation] = useState("");
   const [practiceType, setPracticeType] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [results, setResults] = useState<string[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const practiceTypes = [
     "General Dentistry",
@@ -20,9 +23,64 @@ export default function NameGenerator() {
     "Oral Surgery",
   ];
 
+  const generateBusinessNames = (): string[] => {
+    const names: string[] = [];
+    const keyword = keywords.trim().toLowerCase().replace(/\s+/g, "");
+    const loc = location.trim().toLowerCase().replace(/\s+/g, "");
+    const type = practiceType.split(" ")[0].toLowerCase();
+
+    // Various naming patterns
+    const patterns = [
+      `${keyword}dental`,
+      `${keyword}care`,
+      `${keyword}smiles`,
+      loc ? `${loc}dental` : null,
+      loc ? `${loc}dentalcare` : null,
+      loc ? `${loc}smiles` : null,
+      keyword ? `${keyword}${type}` : null,
+      `dentalcare${keyword}`,
+      `smilespro${keyword}`,
+      `${type}care${keyword}`,
+      loc && keyword ? `${loc}${keyword}dental` : null,
+      loc && keyword ? `${keyword}${loc}care` : null,
+      `${keyword}dentistry`,
+      `${keyword}orthodontics`,
+      `dr${keyword}dental`,
+      loc ? `dr${loc}dental` : null,
+      `${keyword}dentalstudio`,
+      loc ? `${loc}dentalgroup` : null,
+      `advance${keyword}dental`,
+      `premium${keyword}dental`,
+    ];
+
+    // Filter out null values and create unique names
+    patterns.forEach((pattern) => {
+      if (pattern && pattern.length > 2 && pattern.length < 30) {
+        names.push(pattern);
+      }
+    });
+
+    // Remove duplicates
+    const uniqueNames = [...new Set(names)];
+    
+    return uniqueNames.slice(0, 15); // Return top 15 results
+  };
+
   const handleSearch = () => {
-    console.log({ keywords, location, practiceType });
-    // Add your search logic here
+    if (!keywords.trim() && !location.trim()) {
+      alert("Please enter at least keywords or location");
+      return;
+    }
+    
+    const generatedNames = generateBusinessNames();
+    setResults(generatedNames);
+    setHasSearched(true);
+  };
+
+  const handleDomainClick = (domainName: string) => {
+    const cleanDomain = domainName.replace(/\s+/g, "");
+    const godaddyUrl = `https://www.godaddy.com/en-in/domainsearch/find?checkAvail=1&domainToCheck=${cleanDomain}`;
+    window.open(godaddyUrl, "_blank");
   };
 
   return (
@@ -118,6 +176,46 @@ export default function NameGenerator() {
           </div>
         </div>
       </div>
+
+      {/* Results Section */}
+      {hasSearched && results.length > 0 && (
+        <div className="bg-gradient-to-br from-slate-50 to-slate-100 py-16 px-4">
+          <div className="w-full max-w-6xl mx-auto">
+            <h2 className="text-4xl font-bold text-slate-800 text-center mb-12">
+              Suggested Dental Business Names
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {results.map((name, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleDomainClick(name)}
+                  className="p-6 bg-white rounded-lg shadow-md hover:shadow-xl border-2 border-transparent hover:border-cyan-500 transition-all group cursor-pointer text-left"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <p className="text-lg font-semibold text-slate-800 group-hover:text-cyan-600 transition-colors">
+                        {name}
+                      </p>
+                      <p className="text-sm text-gray-500 mt-2">.com</p>
+                    </div>
+                    <ExternalLink className="w-5 h-5 text-gray-400 group-hover:text-orange-500 transition-colors flex-shrink-0 ml-2" />
+                  </div>
+                  <p className="text-xs text-gray-400 mt-3">Click to check availability on GoDaddy</p>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {hasSearched && results.length === 0 && (
+        <div className="bg-gradient-to-br from-slate-50 to-slate-100 py-16 px-4">
+          <div className="w-full max-w-6xl mx-auto text-center">
+            <p className="text-xl text-slate-600">No results generated. Please try different keywords or location.</p>
+          </div>
+        </div>
+      )}
 
       {/* Bottom Section with White Background */}
       <div className="bg-white py-16 px-4">

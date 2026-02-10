@@ -3,6 +3,7 @@
 
 import React from 'react';
 import DOMPurify from 'dompurify';
+import Image from 'next/image';
 
 export type FeatureSplitProps = {
   title?: string;
@@ -22,12 +23,18 @@ export type FeatureSplitProps = {
   imagePosition?: 'left' | 'right';
 
   // layout
+  layout?: 'grid' | 'flex';
+  flexDirection?: 'row' | 'column';
   gap?: number;
+  imagePreset?: 'small' | 'medium' | 'large' | 'contain' | 'cover' | 'custom';
+  customWidth?: string;
   padding?: string; // tailwind padding like "py-16 px-6"
   className?: string;
 
   // background can be tailwind OR css
   background?: string;
+  position?: 'relative' | 'absolute' | 'fixed';
+  zIndex?: number;
 };
 
 const DEFAULT_BG =
@@ -70,6 +77,25 @@ function getTextStyle(value?: string) {
   return { className: trimmed, style: undefined };
 }
 
+function getImageWidth(preset?: string, customWidth?: string): { className?: string; style?: React.CSSProperties } {
+  switch (preset) {
+    case 'small':
+      return { className: 'max-w-[320px]' };
+    case 'medium':
+      return { className: 'max-w-[520px]' };
+    case 'large':
+      return { className: 'max-w-[820px]' };
+    case 'contain':
+      return { style: { objectFit: 'contain' } };
+    case 'cover':
+      return { style: { objectFit: 'cover' } };
+    case 'custom':
+      return customWidth ? { style: { maxWidth: customWidth } } : { className: 'max-w-[520px]' };
+    default:
+      return { className: 'max-w-[680px]' };
+  }
+}
+
 export default function FeatureSplit({
   title = "Keep your team aligned with Adit’s task management software",
   titleSize = 'text-4xl md:text-6xl',
@@ -86,11 +112,17 @@ export default function FeatureSplit({
   image,
   imagePosition = 'right',
 
+  layout = 'grid',
+  flexDirection = 'row',
   gap = 48,
-  padding = 'py-16 md:py-20 px-6',
+  imagePreset = 'medium',
+  customWidth = '520px',
+  padding = 'py-12 sm:py-16 md:py-20 px-3 sm:px-6 md:px-8',
   className = '',
 
   background = DEFAULT_BG,
+  position = 'relative',
+  zIndex = 10,
 }: FeatureSplitProps) {
   const safeDescription = DOMPurify.sanitize(description, { USE_PROFILES: { html: true } });
 
@@ -112,12 +144,14 @@ export default function FeatureSplit({
     : null;
 
   const Content = (
-    <div className="max-w-xl">
+    <div className="w-full max-w-xl mx-auto text-center md:text-left">
       {title && (
         <h2
           className={[
-            'font-extrabold leading-[1.05]',
+            'font-extrabold leading-[1.05] text-center md:text-left',
             titleSizeStyle.className,
+            // force reduced mobile size, keep md+ larger
+            'text-xl md:text-4xl',
             titleColorStyle.className,
           ]
             .filter(Boolean)
@@ -131,7 +165,7 @@ export default function FeatureSplit({
       {description && (
         <div
           className={[
-            'mt-6 leading-relaxed space-y-4',
+            'mt-4 sm:mt-6 md:mt-8 leading-relaxed space-y-3 sm:space-y-4 text-center md:text-left mx-auto md:mx-0',
             descSizeStyle.className,
             descColorStyle.className,
           ]
@@ -143,10 +177,10 @@ export default function FeatureSplit({
       )}
 
       {buttonText && (
-        <div className="mt-10">
+        <div className="mt-6 sm:mt-8 md:mt-10 flex justify-center md:justify-start">
           <a
             href={buttonUrl}
-            className="inline-flex items-center justify-center rounded-full bg-orange-500 hover:bg-orange-600 text-white font-medium px-7 py-3 transition"
+            className="inline-flex items-center justify-center rounded-full bg-orange-500 hover:bg-orange-600 text-white font-medium px-4 sm:px-6 md:px-7 py-2 sm:py-3 text-sm sm:text-base transition"
             rel="noopener noreferrer"
           >
             {buttonText}
@@ -156,38 +190,45 @@ export default function FeatureSplit({
     </div>
   );
 
+  const imageWidthStyle = getImageWidth(imagePreset, customWidth);
+
   const Media = (
-    <div className="w-full flex justify-center md:justify-end">
+    <div className="flex justify-center w-full">
       {resolvedImageSrc ? (
-        <div className="w-full max-w-[680px] rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+        <div className={`${imageWidthStyle.className || ''} overflow-hidden w-full sm:w-auto`} style={imageWidthStyle.style}>
           <img src={resolvedImageSrc} alt={image?.alt ?? 'Feature image'} className="w-full h-auto object-contain" />
         </div>
       ) : (
-        <div className="w-full max-w-[680px] h-[320px] rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] flex items-center justify-center text-slate-400">
+        <div className={`${imageWidthStyle.className || ''} h-[240px] sm:h-[280px] md:h-[320px] bg-white overflow-hidden flex items-center justify-center text-slate-400 w-full sm:w-auto`} style={imageWidthStyle.style}>
           No image selected
         </div>
       )}
     </div>
   );
 
+  // Determine layout classes
+  const layoutClass = layout === 'flex' 
+    ? `flex flex-col sm:flex-${flexDirection} ${flexDirection === 'column' ? 'flex-col' : 'sm:flex-row'}`
+    : 'grid grid-cols-1 md:grid-cols-2 items-center';
+
+  const sectionClass = position ? `${position}` : 'relative';
+  const sectionStyle: React.CSSProperties = {
+    ...(zIndex !== undefined && { zIndex }),
+  };
+
   return (
-    <section className={`${bgClass} ${padding} ${className}`} style={bgStyle}>
-      <div className="max-w-7xl mx-auto">
+    <section className={`${bgClass} ${padding} ${className} ${sectionClass}`} style={{ ...bgStyle, ...sectionStyle }}>
+      <div className="max-w-7xl mx-auto w-full px-0">
         <div
-          className="grid grid-cols-1 md:grid-cols-2 items-center"
-          style={{ gap: `${gap}px` }}
+          className={`${layoutClass} items-center`}
+          style={{ gap: layout === 'flex' ? `clamp(1.5rem, 5vw, ${gap}px)` : undefined }}
         >
-          {imagePosition === 'left' ? (
-            <>
-              {Media}
-              {Content}
-            </>
-          ) : (
-            <>
-              {Content}
-              {Media}
-            </>
-          )}
+          <div className={imagePosition === 'left' ? 'md:order-last' : ''}>
+            {Content}
+          </div>
+          <div className={imagePosition === 'left' ? 'md:order-first' : ''}>
+            {Media}
+          </div>
         </div>
       </div>
     </section>
