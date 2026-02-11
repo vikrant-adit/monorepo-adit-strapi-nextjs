@@ -196,6 +196,7 @@ pnpm install
 ## Run Strapi
 
 ```
+pnpm dev
 pnpm --filter adit-web-admin dev
 ```
 
