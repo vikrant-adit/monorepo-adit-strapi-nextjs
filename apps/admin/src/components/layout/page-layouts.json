@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_layout_page_layouts",
+  "info": {
+    "displayName": "page_layouts"
+  },
+  "options": {},
+  "attributes": {
+    "showHeader": {
+      "type": "boolean"
+    },
+    "showFooter": {
+      "type": "boolean"
+    },
+    "headerVariant": {
+      "type": "enumeration",
+      "default": "default",
+      "enum": [
+        "default",
+        "transparent",
+        "minimal"
+      ]
+    }
+  },
+  "config": {}
+}

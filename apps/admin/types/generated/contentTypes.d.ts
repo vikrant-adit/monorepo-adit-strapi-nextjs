@@ -892,32 +892,29 @@ export interface ApiGlobalPromoGlobalPromo extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
-  collectionName: "globals";
+export interface ApiGlobalsGlobals extends Struct.CollectionTypeSchema {
+  collectionName: "global";
   info: {
-    description: "Define global settings";
     displayName: "Global";
-    pluralName: "globals";
-    singularName: "global";
+    pluralName: "global";
+    singularName: "globals";
   };
   options: {
-    draftAndPublish: false;
+    draftAndPublish: true;
   };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
-    defaultSeo: Schema.Attribute.Component<"shared.seo", false>;
-    favicon: Schema.Attribute.Media<"images" | "files" | "videos">;
+    footer: Schema.Attribute.Component<"layout.footer", false>;
+    header: Schema.Attribute.Component<"layout.header", false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       "oneToMany",
-      "api::global.global"
+      "api::globals.globals"
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    siteDescription: Schema.Attribute.Text & Schema.Attribute.Required;
-    siteName: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
@@ -1115,6 +1112,7 @@ export interface ApiReactPageReactPage extends Struct.CollectionTypeSchema {
       }> &
       Schema.Attribute.DefaultTo<false>;
     form: Schema.Attribute.Relation<"oneToOne", "api::forms.forms">;
+    layout: Schema.Attribute.Component<"layout.page-layouts", false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       "oneToMany",
@@ -1974,7 +1972,7 @@ declare module "@strapi/strapi" {
       "api::global-blocks.global-blocks": ApiGlobalBlocksGlobalBlocks;
       "api::global-components.global-components": ApiGlobalComponentsGlobalComponents;
       "api::global-promo.global-promo": ApiGlobalPromoGlobalPromo;
-      "api::global.global": ApiGlobalGlobal;
+      "api::globals.globals": ApiGlobalsGlobals;
       "api::homepage.homepage": ApiHomepageHomepage;
       "api::lead-source-mappings.lead-source-mappings": ApiLeadSourceMappingsLeadSourceMappings;
       "api::menu-categorie.menu-categorie": ApiMenuCategorieMenuCategorie;

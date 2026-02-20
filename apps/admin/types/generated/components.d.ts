@@ -65,6 +65,103 @@ export interface FeatureFeature extends Struct.ComponentSchema {
   };
 }
 
+export interface FooterColumn extends Struct.ComponentSchema {
+  collectionName: "components_footer_columns";
+  info: {
+    displayName: "column";
+  };
+  attributes: {
+    links: Schema.Attribute.Component<"navigation.link", true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface LayoutFooter extends Struct.ComponentSchema {
+  collectionName: "components_layout_footers";
+  info: {
+    displayName: "footer";
+  };
+  attributes: {
+    appStoreLink: Schema.Attribute.String;
+    columns: Schema.Attribute.Component<"footer.column", true>;
+    copyright: Schema.Attribute.String;
+    googlePlayLink: Schema.Attribute.String;
+    links: Schema.Attribute.Component<"navigation.link", true>;
+    logo: Schema.Attribute.Media<"images" | "files" | "videos" | "audios">;
+    logo_description: Schema.Attribute.String;
+  };
+}
+
+export interface LayoutHeader extends Struct.ComponentSchema {
+  collectionName: "components_layout_headers";
+  info: {
+    displayName: "header";
+  };
+  attributes: {
+    ctaHref: Schema.Attribute.String;
+    ctaLabel: Schema.Attribute.String;
+    links: Schema.Attribute.Component<"navigation.link", true>;
+    logo: Schema.Attribute.Media<"images" | "files" | "videos" | "audios">;
+  };
+}
+
+export interface LayoutPageLayouts extends Struct.ComponentSchema {
+  collectionName: "components_layout_page_layouts";
+  info: {
+    displayName: "page_layouts";
+  };
+  attributes: {
+    headerVariant: Schema.Attribute.Enumeration<
+      ["default", "transparent", "minimal"]
+    > &
+      Schema.Attribute.DefaultTo<"default">;
+    showFooter: Schema.Attribute.Boolean;
+    showHeader: Schema.Attribute.Boolean;
+  };
+}
+
+export interface NavigationLink extends Struct.ComponentSchema {
+  collectionName: "components_navigation_links";
+  info: {
+    displayName: "link";
+  };
+  attributes: {
+    children: Schema.Attribute.Component<"navigation.link-child", true>;
+    href: Schema.Attribute.String;
+    icon: Schema.Attribute.Media<"images" | "files" | "videos" | "audios">;
+    label: Schema.Attribute.String;
+    newTab: Schema.Attribute.Boolean;
+  };
+}
+
+export interface NavigationLinkChild extends Struct.ComponentSchema {
+  collectionName: "components_navigation_link_children";
+  info: {
+    displayName: "link-child";
+  };
+  attributes: {
+    categories: Schema.Attribute.Component<"navigation.menu-category", true>;
+    description: Schema.Attribute.Text;
+    href: Schema.Attribute.String;
+    icon: Schema.Attribute.Media<"images" | "files" | "videos" | "audios">;
+    label: Schema.Attribute.String;
+    newTab: Schema.Attribute.Boolean;
+  };
+}
+
+export interface NavigationMenuCategory extends Struct.ComponentSchema {
+  collectionName: "components_navigation_menu_categories";
+  info: {
+    displayName: "menu-category";
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    href: Schema.Attribute.String;
+    icon: Schema.Attribute.Media<"images" | "files" | "videos" | "audios">;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SharedAction extends Struct.ComponentSchema {
   collectionName: "components_shared_actions";
   info: {
@@ -159,6 +256,13 @@ declare module "@strapi/strapi" {
       "common.detailed-page": CommonDetailedPage;
       "common.social-link": CommonSocialLink;
       "feature.feature": FeatureFeature;
+      "footer.column": FooterColumn;
+      "layout.footer": LayoutFooter;
+      "layout.header": LayoutHeader;
+      "layout.page-layouts": LayoutPageLayouts;
+      "navigation.link": NavigationLink;
+      "navigation.link-child": NavigationLinkChild;
+      "navigation.menu-category": NavigationMenuCategory;
       "shared.action": SharedAction;
       "shared.media": SharedMedia;
       "shared.quote": SharedQuote;

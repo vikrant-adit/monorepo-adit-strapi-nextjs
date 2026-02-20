@@ -53,6 +53,11 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::forms.forms"
+    },
+    "layout": {
+      "type": "component",
+      "component": "layout.page-layouts",
+      "repeatable": false
     }
   }
 }
