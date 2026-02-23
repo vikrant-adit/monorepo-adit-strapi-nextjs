@@ -80,7 +80,7 @@ const SupportFeatures: React.FC<SupportFeaturesProps> = ({
                     <div className="relative w-full h-full">
                       <Image
                         src={src}
-                        alt={feature.imageAlt || title}
+                        alt={feature.imageAlt || title || 'Image'}
                         fill
                         className="object-contain"
                         unoptimized

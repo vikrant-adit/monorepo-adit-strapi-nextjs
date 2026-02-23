@@ -166,7 +166,7 @@ const CompleteSuiteSection = () => {
                       {feature.image_url && (
                         <Image
                           src={feature.image_url}
-                          alt={feature.title}
+                          alt={feature.title|| 'Image'}
                           width={420}
                           height={420}
                           className="w-full w-auto h-auto rounded-lg  object-cover"

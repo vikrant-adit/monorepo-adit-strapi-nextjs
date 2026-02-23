@@ -196,7 +196,7 @@ export default function DropzoneClient({
               {finalSrc ? (
                 <Image
                   src={finalSrc}
-                  alt={img.alt || ""}
+                  alt={img.alt  || 'Image'}
                   style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "cover" }}
                   width={imgSize}
                   height={imgSize}

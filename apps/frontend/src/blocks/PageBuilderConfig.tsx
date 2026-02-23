@@ -31,7 +31,7 @@ import {FormBlockProps} from "./FormBlock/component.client";
 /* ---------------------------------------------
  * HERO + MARKETING BLOCKS
  * --------------------------------------------- */
-import { TypedHeroProps } from "./Hero/component.client";
+import { HeroTypedProps } from "./Hero/component.client";
 import TypedHeroConfig from "./Hero/config";
 
 // import { GlobalPromoProps } from "./GlobalPromo/component.client";
@@ -221,7 +221,7 @@ type PageBuilderBlocks = {
   Footer: FooterProps,
   // GlobalPromo: GlobalPromoProps,
   HeadingBlock: HeadingBlockProps,
-  Hero: TypedHeroProps,
+  Hero: HeroTypedProps,
   ImageBlock: ImageBlockProps,
   MenuNav: MenuNavProps,
   ParagraphBlock: ParagraphBlockProps,
@@ -344,37 +344,86 @@ export const config : Config<
   categories: {
     Heros: {
       title: "Hero Sections",
-      components: ["Hero", "FeatureHero", "ProductSuiteHero"]
+      components: [ "FeatureHero", "ProductSuiteHero"]
     },
-  Fields: {
-      title: "Content Fields",
-      components: [
-        "HeadingBlock",
-        "ParagraphBlock",
-        "ImageBlock",
-        "VideoBlock",
-        "RichHtml",
-        "Divider",
-        "Button",
-        "FormBlock",
-        "TextAreaBlock",
-        "FormCheckbox",
-        // "ImageCarousel",
-        "SupportFeatures",
-        "LogoCarousel",
-        "Section"
-      ]
-    },
+ Marketing: {
+  title: "Marketing Blocks",
+  components: [
+    "Hero",
+    "FeatureSplit",
+    "FeatureVideo",
+    "Stats",
+    "AditSlider",
+    "CentralCommsServices",
+    "FinalCTABlock",
+    "TasksBlock",
+    "TimelineBlock",
+    "ResultsBlock",
+    "AllStepsBlock",
+    "OnboardingBlock",
+    "AditMakeSwitchBlock",
+    "FaqBlock",
 
-    Marketing: {
-      title: "Marketing Blocks",
-      components: [ "FeatureSplit", "FeatureVideo", "Stats", "AditSlider",  "CentralCommsServices",  "FinalCTABlock", "TasksBlock", "TimelineBlock",  "ResultsBlock", "AllStepsBlock", "OnboardingBlock", "AditMakeSwitchBlock", "FaqBlock"]
-    },
+    // ADD THESE
+    "GradientSlider",
+    "TasksBenefitsGrid",
+    "FeatureIconCarousel"
+  ]
+},
 
-    Testimonials: {
-      title: "Testimonials & Reviews",
-      components: [ "ReviewCard", "ReviewContainer",  "Carousel", "ReviewsWidget"]
-    },
+Testimonials: {
+  title: "Testimonials & Reviews",
+  components: [
+    "ReviewCard",
+    "ReviewContainer",
+    "Carousel",
+    "ReviewsWidget",
+
+    // ADD
+    "DoctorTestimonials"
+  ]
+},
+
+Fields: {
+  title: "Content Fields",
+  components: [
+    "HeadingBlock",
+    "ParagraphBlock",
+    "ImageBlock",
+    "VideoBlock",
+    "RichHtml",
+    "Divider",
+    "Button",
+    "FormBlock",
+    "TextAreaBlock",
+    "FormCheckbox",
+    "SupportFeatures",
+    "LogoCarousel",
+    "Section",
+
+    // ADD
+    "NewFormBlock",
+    "SearchFilterBlock"
+  ]
+},
+
+Cards: {
+  title: "Cards & Profiles",
+  components: [
+    "CaseStudySlider",
+    "CaseStudyBlock",
+    "Card",
+    "CardsContainer",
+    "SelectableCards",
+    "ProfileCard",
+    "Dropzone",
+    "CaseStudyCard",
+
+    // ADD
+    "AudioCard"
+  ]
+}
+,
 
     ProductSuite: {
       title: "Product Suite",
@@ -387,10 +436,10 @@ export const config : Config<
       components: ["Footer", "MenuNav"]
     },
 
-    Cards: {
-      title: "Cards & Profiles",
-      components: ["CaseStudySlider", "CaseStudyBlock", "Card", "CardsContainer", "SelectableCards", "ProfileCard", "Dropzone","CaseStudyCard"]
-    },
+    // Cards: {
+    //   title: "Cards & Profiles",
+    //   components: ["CaseStudySlider", "CaseStudyBlock", "Card", "CardsContainer", "SelectableCards", "ProfileCard", "Dropzone","CaseStudyCard"]
+    // },
 
     Integration: {
       title: "Integrations",

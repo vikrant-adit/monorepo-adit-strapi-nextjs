@@ -106,7 +106,7 @@ export default function TasksBenefitsGrid(props: TasksBenefitsGridProps) {
                     {item.iconImage?.src ? (
                       <Image
                         src={resolveImageUrl(item.iconImage.src)}
-                        alt={item.iconImage.alt || item.title}
+                        alt={item.iconImage.alt || item.title|| 'Image'}
                         className="h-8 w-8 object-contain"
                         loading="lazy"
                         width={100}

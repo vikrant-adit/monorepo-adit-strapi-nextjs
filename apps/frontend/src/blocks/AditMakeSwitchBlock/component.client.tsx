@@ -59,7 +59,7 @@ export default function AditMakeSwitchBlock(props: AditMakeSwitchBlockProps) {
               <div className={`mb-4 flex h-14 w-14 items-center justify-center rounded-[18px] ${iconBgClass} text-white`}>
                 <Image
                   src={item.icon}
-                  alt={item.iconAlt}
+                  alt={item.iconAlt || 'Image'}
                   width={40}
                   height={40}
                   className="object-contain"

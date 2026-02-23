@@ -102,7 +102,7 @@ export default function WebStoryDetail() {
       {story.image ? (
         <img
           src={story.image}
-          alt={story.title}
+          alt={story.title|| 'Image'}
           className="w-full rounded-2xl shadow"
         />
       ) : (
@@ -113,9 +113,9 @@ export default function WebStoryDetail() {
 
       {/* <h1 className="mt-6 text-3xl font-bold text-[#002D42]">{story.title}</h1> */}
 
-      {story.categories?.length > 0 && (
+      {(story.categories ?? []).length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
-          {story.categories.map((cat) => (
+          {(story.categories ?? []).map((cat) => (
             <span
               key={cat.id}
               className="text-xs font-medium text-[#22A9E1] bg-[#E6F7FB] px-3 py-1 rounded-full"

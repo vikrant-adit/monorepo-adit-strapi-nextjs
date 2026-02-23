@@ -4,6 +4,8 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import "../../styles/Testimonials.css";
 import Image from "next/image";
+import SiteLayout from "@/components/layout/SiteLayout";
+
 interface Section {
   id: number;
   title: { en: string };
@@ -124,6 +126,7 @@ const Testimonials = () => {
   });
 
   return (
+    <SiteLayout>
     <div className="max-w-full flex flex-col gap-10 justify-center">
       {/* ========================= Section 1: Intro 
       ========================= */}
@@ -290,7 +293,7 @@ const Testimonials = () => {
               <div className="relative">
                 <Image
                   src={t.image}
-                  alt={t.name}
+                  alt={t.name || 'Image'}
                   loading="lazy"
                   width={500}
                   height={500}
@@ -336,6 +339,7 @@ const Testimonials = () => {
         )}
       </section>
     </div>
+    </SiteLayout>
   );
 };
 

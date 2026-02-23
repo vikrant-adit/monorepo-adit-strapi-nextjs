@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { resolveImageUrl } from '@/lib/imageResolver';
+import React, { useState } from "react";
+import Image from "next/image";
+import { resolveImageUrl } from "@/lib/imageResolver";
 
 export type SliderItem = {
   src?: any; // media object from Strapi
@@ -22,17 +22,17 @@ export type ImageSliderBlockProps = {
 
 export default function ImageSliderBlock({
   slides = [],
-  backgroundFrom = 'from-slate-800',
-  backgroundTo = 'to-teal-900',
-  titleSize = 'text-xl md:text-2xl',
-  descriptionSize = 'text-base md:text-lg',
+  backgroundFrom = "from-slate-800",
+  backgroundTo = "to-teal-900",
+  titleSize = "text-xl md:text-2xl",
+  descriptionSize = "text-base md:text-lg",
 }: ImageSliderBlockProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const getImageUrl = (media: any): string | undefined => {
     if (!media) return undefined;
 
-    if (typeof media === 'string') return media;
+    if (typeof media === "string") return media;
 
     if (media.url) return media.url;
 
@@ -44,29 +44,21 @@ export default function ImageSliderBlock({
   };
 
   if (!slides.length) {
-    return (
-      <div className="text-center py-10 opacity-60">
-        No slides added
-      </div>
-    );
+    return <div className="text-center py-10 opacity-60">No slides added</div>;
   }
 
   const prevSlide = () => {
-    setCurrentSlide((prev) =>
-      prev === 0 ? slides.length - 1 : prev - 1
-    );
+    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) =>
-      prev === slides.length - 1 ? 0 : prev + 1
-    );
+    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
   };
 
   const slide = slides[currentSlide];
   const imageUrl = getImageUrl(slide?.src);
 
-  console.log('Rendering slide:', slide);
+  console.log("Rendering slide:", slide);
 
   return (
     <div
@@ -75,7 +67,7 @@ export default function ImageSliderBlock({
       {/* Navigation Buttons */}
       <button
         onClick={prevSlide}
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-cyan-400 bg-slate-800/50 backdrop-blur-sm flex items-center justify-center hover:bg-cyan-400/20 transition-all duration-300"
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-cyan-400 text-cyan-400 bg-slate-800/50 backdrop-blur-sm flex items-center justify-center hover:bg-cyan-400/20 transition-all duration-300"
         aria-label="Previous slide"
       >
         ‹
@@ -83,7 +75,7 @@ export default function ImageSliderBlock({
 
       <button
         onClick={nextSlide}
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-cyan-400 bg-slate-800/50 backdrop-blur-sm flex items-center justify-center hover:bg-cyan-400/20 transition-all duration-300"
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-cyan-400 text-cyan-400 bg-slate-800/50 backdrop-blur-sm flex items-center justify-center hover:bg-cyan-400/20 transition-all duration-300"
         aria-label="Next slide"
       >
         ›
@@ -95,7 +87,7 @@ export default function ImageSliderBlock({
           <div className="relative mx-auto mb-6 sm:mb-8 max-w-3xl">
             <Image
               src={resolveImageUrl(imageUrl)}
-              alt={slide?.alt || ''}
+              alt={slide?.alt || "Image"}
               width={800}
               height={800}
               className="w-full h-auto object-contain"
@@ -143,8 +135,8 @@ export default function ImageSliderBlock({
               onClick={() => setCurrentSlide(index)}
               className={`h-2 rounded-full transition-all duration-300 ${
                 index === currentSlide
-                  ? 'bg-cyan-400 w-8'
-                  : 'bg-cyan-800 w-2 hover:bg-cyan-600'
+                  ? "bg-cyan-400 w-8"
+                  : "bg-cyan-800 w-2 hover:bg-cyan-600"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />

@@ -57,6 +57,31 @@ export const AllStepsBlockConfig: Omit<
       type: 'text',
       label: 'Background Color (Tailwind class or hex/rgb)',
     },
+    tagColor: {
+  type: 'text',
+  label: 'Tag Color (Tailwind class or hex)',
+},
+
+titleColor: {
+  type: 'text',
+  label: 'Title Color (Tailwind class or hex)',
+},
+
+captionColor: {
+  type: 'text',
+  label: 'Caption Color (Tailwind class or hex)',
+},
+
+titleFontSize: {
+  type: 'text',
+  label: 'Title Font Size (Tailwind classes)',
+},
+
+captionFontSize: {
+  type: 'text',
+  label: 'Caption Font Size (Tailwind classes)',
+},
+
   },
 
   defaultProps: {
@@ -75,6 +100,7 @@ export const AllStepsBlockConfig: Omit<
       },
     ],
     backgroundColor: 'bg-white',
+    
   },
 
   render: (data) => {

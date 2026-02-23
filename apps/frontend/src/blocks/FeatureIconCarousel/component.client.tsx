@@ -109,7 +109,7 @@ const FeatureIconCarousel: React.FC<FeatureIconCarouselProps> = ({
             {item.iconImage?.src ? (
               <Image
                 src={resolveImageUrl(item.iconImage.src)}
-                alt={item.iconAlt || item.title}
+                alt={item.iconAlt || item.title || 'Image'}
                 width={56}
                 height={56}
                 className="h-10 w-10 sm:h-12 sm:w-12 object-contain"

@@ -4,6 +4,7 @@ import SafeHtml from "../../../components/common/SafeHtml";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 // Detail page for a press release
 // Fetches: https://adit.com/api/v1/press-release/{slug}
@@ -205,6 +206,7 @@ const PressReleaseDetails: React.FC = () => {
   const bodyHtml = useMemo(() => toBodyHtml(data), [data]);
 
   return (
+ <SiteLayout>
     <div className="prd-root">
       <style>{`
         .prd-root { display:flex; justify-content:center; background:#fff; }
@@ -272,7 +274,7 @@ const PressReleaseDetails: React.FC = () => {
               <Image
                 className="prd-hero"
                 src={hero}
-                alt={title}
+                alt={title || 'Image'}
                 width={1020}
                 height={1020}
                 loading="eager"
@@ -288,6 +290,7 @@ const PressReleaseDetails: React.FC = () => {
         )}
       </div>
     </div>
+    </SiteLayout>
   );
 };
 

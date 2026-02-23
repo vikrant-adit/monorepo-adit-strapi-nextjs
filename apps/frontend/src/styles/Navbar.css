@@ -523,4 +523,64 @@
   color: rgb(255, 255, 255);
 }
 
-/*  */
+.mega-menu {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  /* padding: 30px 40px; */
+  background: white;
+  border-radius: 12px;
+  min-width: fit-content;
+  align-items: flex-start;
+}
+
+/* Column layout */
+.mega-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.mega-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+  min-width: fit-content;
+   white-space: nowrap;
+}
+
+.mega-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mega-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.mega-item:hover {
+  background: #f1f5f9;
+}
+
+.mega-icon {
+  width: 28px;
+  height: 28px;
+  background: #e2e8f0;
+  border-radius: 6px;
+}
+
+/* SIMPLE LIST ITEM */
+.mega-simple-item {
+  display: block;
+  padding: 8px 0;
+  color: #1e293b;
+  min-width: 200px;
+   white-space: nowrap;
+}
+
+.mega-simple-item:hover {
+  color: #0070f3;
+}

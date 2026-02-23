@@ -23,7 +23,7 @@ category,
     <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 max-w-md">
       {/* Image */}
       <div className="relative">
-        <Image src={image} alt={title} width={100} height={100} className="w-full h-48 object-cover" loading="lazy" />
+        <Image src={image} alt={title|| 'Image'} width={100} height={100} className="w-full h-48 object-cover" loading="lazy" />
         <span className="absolute top-4 left-4 bg-white text-blue-900 font-semibold text-sm px-3 py-1 rounded-full shadow-md">
           <i className="fas fa-tooth"></i> {category}
         </span>

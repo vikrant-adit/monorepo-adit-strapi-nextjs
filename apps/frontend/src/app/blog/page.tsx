@@ -6,6 +6,7 @@ import { ChevronRight, Loader2 } from "lucide-react";
 import { apiUrl } from "../../lib/config";
 import Image from "next/image";
 import { resolveImageUrl } from '@/lib/imageResolver';
+import SiteLayout from "@/components/layout/SiteLayout";
 
 type NewsArticle = {
   id: number;
@@ -123,6 +124,7 @@ export default function NewsPage() {
   );
 
   return (
+ <SiteLayout>
     <div className="max-w-7xl mx-auto p-4 flex gap-7 flex-row justify-center">
       <div className="max-w-5xl">
         <h1 className="text-4xl font-semibold">The Adit Blog</h1>
@@ -267,5 +269,6 @@ export default function NewsPage() {
         ))}
       </div>
     </div>
+    </SiteLayout>
   );
 }

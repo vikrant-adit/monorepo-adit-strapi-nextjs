@@ -157,7 +157,7 @@ export default function Integration(): JSX.Element {
           >
             <Image
               src={item.logo}
-              alt={item.name}
+              alt={item.name|| 'Image'}
               width={100}
               height={100}
               className="max-h-[30px] md:max-h-[40px] object-contain"

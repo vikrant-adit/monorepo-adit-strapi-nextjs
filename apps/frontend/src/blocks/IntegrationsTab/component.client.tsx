@@ -148,7 +148,3 @@ export default function IntegrationBlock({
   );
 }
 
-// ----------------------
-// Strapi Page Builder config to expose editable fields
-// ----------------------
-

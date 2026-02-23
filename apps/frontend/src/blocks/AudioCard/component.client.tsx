@@ -34,7 +34,7 @@ export default function AudioCard(props: AudioCardProps) {
           {cover?.src ? (
             <Image
               src={resolveImageUrl(cover.src)}
-              alt={cover?.alt || ''}
+              alt={cover?.alt  || 'Image'}
                 width={96}
                 height={96}
               className="h-full w-full object-cover"

@@ -5,6 +5,8 @@ import SafeHtml from "../../../components/common/SafeHtml";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import stories from "@/assets/stories.jpeg";
+import SiteLayout from "@/components/layout/SiteLayout";
+
 interface WebStoryDetailItem {
   id: number | string;
   title: string;
@@ -94,6 +96,7 @@ const slug = params?.slug;
   }
 
   return (
+    <SiteLayout>
     <div className="max-w-3xl mx-auto px-6 py-10">
       {/* Inject AMP CSS for this story */}
       {story.summaryCss && <InjectStoryCSS css={story.summaryCss} />}
@@ -108,7 +111,7 @@ const slug = params?.slug;
       {story.image ? (
         <img
           src={story.image}
-          alt={story.title}
+          alt={story.title || 'Image'}
           className="w-full rounded-2xl shadow"
         />
       ) : (
@@ -137,5 +140,6 @@ const slug = params?.slug;
         <SafeHtml html={story.body} className="mt-6 prose prose-lg max-w-none" />
       )}
     </div>
+    </SiteLayout>
   );
 }

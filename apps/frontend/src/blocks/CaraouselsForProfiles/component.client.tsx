@@ -80,7 +80,7 @@ const src = resolveSrc(it.image);
                 {src ? (
                   <img
                     src={src}
-                    alt={alt}
+                    alt={alt || 'Image'}
                     className="w-22 h-22 rounded-full object-cover border-4 border-white shadow-md bg-white"
                   />
                 ) : (

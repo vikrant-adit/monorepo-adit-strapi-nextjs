@@ -8,42 +8,62 @@ export interface SectionProps {
   id?: string;
   isGlobal?: boolean;
   globalKey?: string;
-  // layout selection
+
   layout?: 'flex' | 'grid';
 
-  // flex options
+  // flex
   flexDirection?: 'row' | 'column';
   align?: 'start' | 'center' | 'end';
   justify?: 'start' | 'center' | 'end' | 'between' | 'around';
+  flexWrap?: 'wrap' | 'nowrap';
 
-  // grid options (base fallback)
+  // grid
   columns?: number;
-  gap?: number; // gap in px (single field for all breakpoints)
-
-  // responsive grid columns
+  gap?: number;
   columnsMobile?: number;
   columnsTablet?: number;
   columnsDesktop?: number;
 
   // appearance
-  padding?: string; // Tailwind classes (single field)
-  backgroundColor?: string; // Tailwind or CSS color
-  borderRadius?: string; // CSS border-radius value
-  backgroundImage?: string; // image URL or strapi media object
-  backgroundSize?: 'cover' | 'contain' | 'auto';
-  backgroundPosition?: string; // e.g. 'center', 'top left', '50% 20%'
-  backgroundOverlay?: string; // color string like 'rgba(0,0,0,0.4)' or '#00000080'
+  padding?: string;
+  paddingMobile?: string;
+  paddingTablet?: string;
+ 
 
-  // allowed children
+  marginTop?: string;
+  marginBottom?: string;
+
+  backgroundColor?: string;
+  borderRadius?: string;
+  backgroundImage?: string;
+  backgroundSize?: 'cover' | 'contain' | 'auto';
+  backgroundPosition?: string;
+  backgroundOverlay?: string;
+
+  // sizing
+  minHeight?: string;
+
+  // container
+  container?: 'full' | 'screen' | '7xl' | '6xl' | '5xl' | 'custom';
+  maxWidth?: string;
+
+  // visibility
+  hideOnMobile?: boolean;
+  hideOnTablet?: boolean;
+  hideOnDesktop?: boolean;
+
+  // positioning
+  position?: 'static' | 'relative' | 'absolute';
+  zIndex?: number;
+  overflow?: 'visible' | 'hidden' | 'auto';
+
   allow?: Array<{ name?: string } | string> | string;
 }
 
 type Breakpoint = 'mobile' | 'tablet' | 'desktop';
 
-// Breakpoint thresholds (tweak to match your design system)
-const MOBILE_MAX = 639; // <= 639px -> mobile
-const TABLET_MAX = 1023; // 640 - 1023 -> tablet
-// >=1024 -> desktop
+const MOBILE_MAX = 639;
+const TABLET_MAX = 1023;
 
 const getBpFromWidth = (w: number): Breakpoint =>
   w <= MOBILE_MAX ? 'mobile' : w <= TABLET_MAX ? 'tablet' : 'desktop';
@@ -55,20 +75,13 @@ const useBreakpoint = (): Breakpoint => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-
     const onResize = () => {
       const next = getBpFromWidth(window.innerWidth);
       setBp((prev) => (prev !== next ? next : prev));
     };
-
     window.addEventListener('resize', onResize);
-
-    // Also trigger once to ensure correct initial value
     onResize();
-
-    return () => {
-      window.removeEventListener('resize', onResize);
-    };
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   return bp;
@@ -85,18 +98,40 @@ const Section: React.FC<SectionProps> = ({
   columnsMobile,
   columnsTablet,
   columnsDesktop,
+  flexWrap = 'nowrap',
+
   padding = 'py-12 px-6',
+  paddingMobile,
+  paddingTablet,
+  
+
+  marginTop = '',
+  marginBottom = '',
+
   backgroundColor = 'transparent',
   backgroundImage = '',
   backgroundSize = 'cover',
   borderRadius = '',
   backgroundPosition = 'center',
   backgroundOverlay = '',
+
+  minHeight = '',
+
+  container = '7xl',
+  maxWidth = '',
+
+  hideOnMobile,
+  hideOnTablet,
+  hideOnDesktop,
+
+  position = 'relative',
+  zIndex,
+  overflow = 'visible',
+
   allow,
 }) => {
   const bp = useBreakpoint();
 
-  // choose columns for current breakpoint (fallback order: responsive -> base `columns`)
   const effectiveColumns = useMemo(() => {
     if (bp === 'mobile' && typeof columnsMobile === 'number') return Math.max(1, columnsMobile);
     if (bp === 'tablet' && typeof columnsTablet === 'number') return Math.max(1, columnsTablet);
@@ -104,11 +139,9 @@ const Section: React.FC<SectionProps> = ({
     return Math.max(1, columns);
   }, [bp, columns, columnsMobile, columnsTablet, columnsDesktop]);
 
-  const effectiveGap = gap;
-
-  // alignment classes for items inside the container
   const alignCls =
     align === 'start' ? 'items-start' : align === 'end' ? 'items-end' : 'items-center';
+
   const justifyCls =
     justify === 'start'
       ? 'justify-start'
@@ -120,7 +153,9 @@ const Section: React.FC<SectionProps> = ({
       ? 'justify-around'
       : 'justify-center';
 
-  // normalize `allow` into a string array expected by DropZone
+  const wrapCls = flexWrap === 'wrap' ? 'flex-wrap' : 'flex-nowrap';
+
+  // allow normalize
   let allowedArray: string[] | undefined;
   if (typeof allow === 'string') {
     allowedArray = allow.split(',').map((s) => s.trim()).filter(Boolean);
@@ -134,102 +169,87 @@ const Section: React.FC<SectionProps> = ({
     allowedArray = arr.length ? arr : undefined;
   }
 
-  // container classes
   const containerBaseCls =
     layout === 'grid'
       ? `grid ${justifyCls} ${alignCls}`
-      : `flex ${flexDirection === 'row' ? 'flex-row' : 'flex-col'} ${alignCls} ${justifyCls}`;
+      : `flex ${flexDirection === 'row' ? 'flex-row' : 'flex-col'} ${wrapCls} ${alignCls} ${justifyCls}`;
 
-  // inline style: set gap + grid-template-columns when using grid
   const containerStyle: React.CSSProperties =
     layout === 'grid'
       ? {
-          gap: `${effectiveGap}px`,
+          gap: `${gap}px`,
           gridTemplateColumns: `repeat(${effectiveColumns}, minmax(0, 1fr))`,
         }
-      : {
-          gap: `${effectiveGap}px`,
-        };
+      : { gap: `${gap}px` };
 
-  // Background handling
-// Background handling
-const isTailwindBgClass =
-  typeof backgroundColor === 'string' &&
-  backgroundColor.trim().startsWith('bg-');
+  // container width classes
+  const containerWidthCls =
+    container === 'full'
+      ? 'w-full'
+      : container === 'screen'
+      ? 'max-w-screen-xl mx-auto'
+      : container === '6xl'
+      ? 'max-w-6xl mx-auto'
+      : container === '5xl'
+      ? 'max-w-5xl mx-auto'
+      : container === 'custom'
+      ? `${maxWidth} mx-auto`
+      : 'max-w-7xl mx-auto';
+
+  // responsive padding
+  const responsivePadding = `
+    ${paddingMobile || padding}
+    ${paddingTablet ? `md:${paddingTablet}` : ''}
+    ${padding ? `lg:${padding}` : ''}
+  `;
+
+  // visibility
+  const visibilityCls = `
+    ${hideOnMobile ? 'hidden sm:block' : ''}
+    ${hideOnTablet ? 'md:hidden lg:block' : ''}
+    ${hideOnDesktop ? 'lg:hidden' : ''}
+  `;
+
+  // wrapper classes
+
 
 const sectionStyle: React.CSSProperties = {};
 
-// If NOT a Tailwind class, treat it as raw CSS background
-if (backgroundColor && !isTailwindBgClass) {
+if (borderRadius) sectionStyle.borderRadius = borderRadius;
+if (zIndex !== undefined) sectionStyle.zIndex = zIndex;
+
+// Detect if backgroundColor is a raw color
+const isRawColor =
+  backgroundColor?.startsWith('#') ||
+  backgroundColor?.startsWith('rgb') ||
+  backgroundColor?.startsWith('linear');
+
+if (isRawColor) {
   sectionStyle.background = backgroundColor;
 }
-
-// Border radius should always apply if provided
-if (borderRadius) {
-  sectionStyle.borderRadius = borderRadius;
-}
-
-  // Resolve background image (accepts string or strapi-style object)
-  const resolvedBackgroundImageUrl = useMemo(() => {
-    if (!backgroundImage) return '';
-    if (typeof backgroundImage === 'string') {
-      const s = backgroundImage.trim();
-      if (s.startsWith('http') || s.startsWith('data:')) return s;
-      return s.startsWith('/') ? `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${s}` : `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}/${s}`;
-    }
-    try {
-      const obj = backgroundImage as any;
-      const candidate =
-        obj.url ||
-        obj.src ||
-        obj.data?.attributes?.url ||
-        obj.attributes?.url ||
-        (typeof obj === 'string' ? obj : undefined);
-      if (!candidate) return '';
-      const s = candidate.trim();
-      if (s.startsWith('http') || s.startsWith('data:')) return s;
-      return s.startsWith('/') ? `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${s}` : `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}/${s}`;
-    } catch {
-      return '';
-    }
-  }, [backgroundImage]);
-
-  if (resolvedBackgroundImageUrl) {
-    sectionStyle.backgroundImage = `url(${resolvedBackgroundImageUrl})`;
-    sectionStyle.backgroundSize = backgroundSize || 'cover';
-    sectionStyle.backgroundPosition = backgroundPosition || 'center';
-    sectionStyle.backgroundRepeat = 'no-repeat';
-  }
-
-  const showOverlay = Boolean(resolvedBackgroundImageUrl && backgroundOverlay);
-
-  // wrapper class: if backgroundColor is tailwind class or gradient, include it; otherwise rely on inline styles
 const wrapperClass = `
-  ${isTailwindBgClass ? backgroundColor : ''}
-  ${padding}
-  relative overflow-hidden
+  ${!isRawColor ? backgroundColor : ''}
+  ${responsivePadding}
+  ${marginTop}
+  ${marginBottom}
+  ${minHeight}
+  ${visibilityCls}
+  ${position}
+  ${overflow}
+  relative
 `.trim();
+
 
   return (
     <section id={id} className={`${wrapperClass} stats-section`} style={sectionStyle}>
-      {showOverlay && (
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: backgroundOverlay,
-            pointerEvents: 'none',
-          }}
+      <div className={containerWidthCls}>
+        <DropZone
+          zone={`${id}-dropzone`}
+          className={`${containerBaseCls} w-full`}
+          style={containerStyle as any}
+          allow={allowedArray}
         />
-      )}
-
-      <DropZone
-        zone={`${id}-dropzone`}
-        className={`${containerBaseCls} w-full`}
-        style={containerStyle as any}
-        allow={allowedArray}
-      />
+      </div>
     </section>
   );
 };

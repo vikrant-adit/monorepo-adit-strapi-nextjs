@@ -6,6 +6,7 @@ import { Search } from "lucide-react";
 import bgImage from "../../assets/casestudy-listing-heroimg.jpg";
 import CaseStudyCard from "@/components/CaseStudies/CaseStudyCard";
 import { apiUrl } from "../../lib/config";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 type Categoreis = {
   id: number;

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 interface VideoItem {
   id: number;
@@ -74,6 +75,7 @@ export default function VideoReel() {
   }
 
   return (
+    <SiteLayout>
     <section className="bg-[#002d42] text-white py-10">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
@@ -95,7 +97,7 @@ export default function VideoReel() {
               <div className="relative rounded-xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300">
                 <img
                   src={video.image?.url}
-                  alt={video.image?.alt_attribute_translated || video.title.en}
+                  alt={video.image?.alt_attribute_translated || video.title.en || 'Image'}
                   className="w-full h-40 object-cover"
                   loading="lazy"
                 />
@@ -129,5 +131,6 @@ export default function VideoReel() {
         )}
       </div>
     </section>
+  </SiteLayout>
   );
 }

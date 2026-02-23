@@ -6,8 +6,14 @@ import { useEditorGlow } from '@/hooks/useEditorGlow';
 export interface ParagraphBlockProps {
   text?: string;
   align?: 'left' | 'center' | 'right';
-  size?: number; // px
-  color?: string; // either 'text-red-500' OR '#123456' / 'rgb(0,0,0)'
+  size?: number;
+  color?: string;
+
+  // NEW padding controls
+  paddingMobile?: string;   // e.g. "px-3"
+  paddingTablet?: string;   // e.g. "sm:px-6"
+  paddingDesktop?: string;  // e.g. "md:px-10"
+
   isGlobal?: boolean;
   globalKey?: string;
 }
@@ -17,6 +23,11 @@ const ParagraphBlock: React.FC<ParagraphBlockProps> = ({
   align = 'left',
   size = 16,
   color = '',
+
+  paddingMobile = 'px-3',
+  paddingTablet = 'sm:px-6',
+  paddingDesktop = 'md:px-10',
+
   isGlobal,
 }) => {
   const { shouldGlow } = useEditorGlow(isGlobal);
@@ -33,11 +44,18 @@ const ParagraphBlock: React.FC<ParagraphBlockProps> = ({
   const isTailwindColor =
     typeof color === 'string' && color.trim().startsWith('text-');
 
+  // responsive font size logic
+  const responsiveSize =
+    typeof size === 'number' && size > 16
+      ? 'text-sm sm:text-base md:text-lg'
+      : 'text-xs sm:text-sm md:text-base';
+
   // build className
-  const responsiveSize = typeof size === 'number' && size > 16 ? 'text-sm sm:text-base md:text-lg' : 'text-xs sm:text-sm md:text-base';
   const className = [
     'my-2',
-    'px-3 sm:px-6',
+    paddingMobile,
+    paddingTablet,
+    paddingDesktop,
     alignClass,
     isTailwindColor ? color : 'text-gray-700',
     responsiveSize,

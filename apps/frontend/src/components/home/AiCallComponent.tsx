@@ -223,7 +223,7 @@ export default function AiCallComponent({
                     <div className="w-[100%]  rounded-lg shadow-2xl overflow-hidden">
                       <img
                         src={c.image}
-                        alt={`${c.title} screenshot`}
+                        alt={`${c.title} screenshot`|| 'Image'}
                         className="w-full h-full object-cover"
                       />
                     </div>

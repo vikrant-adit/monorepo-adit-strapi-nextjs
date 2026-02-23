@@ -30,7 +30,7 @@ function CaseCardComponent({ imageSrc, imageAlt, title, stats, buttonText, butto
       <div className="relative h-56 w-full md:h-64">
         <Image
           src={imageSrc}
-          alt={imageAlt}
+          alt={imageAlt|| 'Image'}
           fill
           className="object-cover"
           unoptimized

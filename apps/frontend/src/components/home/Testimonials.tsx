@@ -73,7 +73,7 @@ const Testimonials: React.FC = () => {
             >
               {/* Logo */}
               <div className="mb-4">
-                <Image src={t.logo} alt={t.alt} className="max-h-[60px]" width={100} height={100} />
+                <Image src={t.logo} alt={t.alt|| 'Image'} className="max-h-[60px]" width={100} height={100} />
               </div>
 
               {/* Text */}

@@ -2,31 +2,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '../../styles/Hero.css';
 import { useEditorGlow } from '@/hooks/useEditorGlow';
-import Link from 'next/link';
+// import Link from 'next/link';
 
 export interface HeroTypedProps {
   heading: string;
-  subtitle: string;
+  // subtitle: string;
   lines: string[];
-  videoSrc?: string;
-  buttonText?: string;
-  buttonUrl?: string;
+  // videoSrc?: string;
+  // buttonText?: string;
+  // buttonUrl?: string;
   typingSpeed?: number;
   delayAfterTyping?: number;
-  editable?: boolean;
+  // editable?: boolean;
   isGlobal?: boolean;
 }
 
 const HeroTyped: React.FC<HeroTypedProps> = ({
   heading,
-  subtitle,
+  // subtitle,
   lines,
-  videoSrc,
-  buttonText = 'Book a demo',
-  buttonUrl = '#',
+  // videoSrc,
+  // buttonText = 'Book a demo',
+  // buttonUrl = '#',
   typingSpeed = 80,
   delayAfterTyping = 1200,
-  editable = false,
+  // editable = false,
   isGlobal,
 }) => {
   const { shouldGlow } = useEditorGlow(isGlobal);
@@ -84,9 +84,9 @@ const HeroTyped: React.FC<HeroTypedProps> = ({
           </span>
         </h2>
 
-        <p>{subtitle}</p>
+        {/* <p>{subtitle}</p> */}
 
-        <div className="video-wrapper">
+        {/* <div className="video-wrapper">
           {videoSrc ? (
             <iframe
               src={videoSrc}
@@ -95,9 +95,9 @@ const HeroTyped: React.FC<HeroTypedProps> = ({
               allowFullScreen
             />
           ) : null}
-        </div>
+        </div> */}
 
-        <div className="mt-6">
+        {/* <div className="mt-6">
           <Link
             href={buttonUrl}
             className="book-btn"
@@ -105,7 +105,7 @@ const HeroTyped: React.FC<HeroTypedProps> = ({
           >
             {buttonText}
           </Link>
-        </div>
+        </div> */}
       </section>
     </div>
   );

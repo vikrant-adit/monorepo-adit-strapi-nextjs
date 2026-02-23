@@ -7,6 +7,7 @@ import { Render } from "@wecre8websites/strapi-page-builder-react";
 import config from "../../blocks/PageBuilderConfig";
 import { resolveGlobalRefs } from "@/lib/globalComponentResolver";
 import { FormMapProvider } from "@/context/FormMapContext";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 /* -------------------------------------------------
  * ENV
@@ -63,12 +64,13 @@ async function getCMSContent(locale: string, slug: string | undefined) {
 
   // ✅ STRAPI_BASE already has /api/
   const url = new URL(`${STRAPI_BASE}react-pages`);
-  url.searchParams.set("populate", "*");
+  // url.searchParams.set("populate", "*");
 
   if (locale) url.searchParams.set("locale", locale);
 
   url.searchParams.set("filters[enabled][$eq]", "true");
   url.searchParams.set("filters[routePath][$eq]", routePath);
+url.searchParams.set("populate", "*");
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -89,13 +91,13 @@ async function getCMSContent(locale: string, slug: string | undefined) {
 
   const json: StrapiRaw = await res.json();
   const rawEntry = json?.data?.[0] ?? null;
-
+console.log("Fetching CMS content from:", json?.data[0].layout);
   if (!rawEntry) {
     return { templateJson: null, content: null, raw: json };
   }
 
   const content = rawEntry.attributes ?? rawEntry;
-
+  const layout = json?.data[0].layout ?? null;
   const templateJson =
     content?.template?.json ??
     content?.template?.data?.attributes?.json ??
@@ -104,7 +106,7 @@ console.log(
   "getCMSContent runtime:",
   typeof window === "undefined" ? "SERVER" : "BROWSER"
 );
-  return { templateJson, content, raw: json };
+  return { templateJson, content, raw: json, layout };
 }
 
 /* -------------------------------------------------
@@ -186,7 +188,7 @@ export default async function Page({
     console.log("❌ getCMSContent error:", err?.message || err);
   }
 
-  const { templateJson, content, raw } = data ?? {};
+  const { templateJson, content, raw, layout } = data ?? {};
 
   // ✅ If page not found or disabled, check redirects
 if (!templateJson || !content) {
@@ -238,6 +240,8 @@ const formsData = content?.form
 
   return (
     <section>
+          <SiteLayout pageLayout={layout}>
+
       <FormMapProvider value={formMap}>
         <Render
           config={config}
@@ -254,6 +258,8 @@ const formsData = content?.form
           }}
         />
       </FormMapProvider>
+          </SiteLayout>
+
     </section>
   );
 }

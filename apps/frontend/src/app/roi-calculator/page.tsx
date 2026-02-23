@@ -3,6 +3,8 @@ import  { useState } from "react";
 import FinalCtaSection from "@/components/common/FinalCtaSection";
 import roiCalImg from "../../assets/RoiCalculator/roi-calculator-heroimg.png";
 import Image from "next/image";
+import SiteLayout from "@/components/layout/SiteLayout";
+
 export default function ROICalculator() {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
@@ -154,8 +156,10 @@ export default function ROICalculator() {
 
   // isComplete now explicitly checks for step === 3
   const isComplete = step === 4;
-  if (step === 0) {
-    return (
+
+  return (
+    <SiteLayout>
+      {step === 0 && (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 8">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
@@ -192,10 +196,9 @@ export default function ROICalculator() {
           buttonLink="/demo"
         />
       </div>
-    );
-  }
-  if (step === 1) {
-    return (
+      )}
+
+      {step === 1 && (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 8">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white rounded-3xl shadow-2xl p-12">
@@ -414,11 +417,9 @@ export default function ROICalculator() {
           buttonLink="/demo"
         />
       </div>
-    );
-  }
+      )}
 
-  if (step === 2) {
-    return (
+      {step === 2 && (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 8">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white rounded-3xl shadow-2xl p-12">
@@ -665,10 +666,9 @@ export default function ROICalculator() {
           buttonLink="/demo"
         />
       </div>
-    );
-  }
-  if (step === 3) {
-    return (
+      )}
+
+      {step === 3 && (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 8">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white rounded-3xl shadow-2xl p-12">
@@ -715,11 +715,9 @@ export default function ROICalculator() {
           </div>
         </div>
       </div>
-    );
-  }
+      )}
 
-  if (isComplete) {
-    return (
+      {isComplete && (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 8">
         <h1 className="text-3xl font-bold text-center mb-10">Take A Look At Your Results!</h1>
         <div className="max-w-6xl mx-auto border-2 rounded-3xl p-12">
@@ -738,9 +736,7 @@ export default function ROICalculator() {
           buttonLink="/demo"
         />
       </div>
-    );
-  }
-
-  // no question UI anymore; return null for unexpected step values
-  return null;
+      )}
+    </SiteLayout>
+  );
 }

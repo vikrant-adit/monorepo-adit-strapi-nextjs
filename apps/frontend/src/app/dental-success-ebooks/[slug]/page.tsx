@@ -8,6 +8,7 @@ import SafeHtml from "../../../components/common/SafeHtml";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "../../../styles/EbookDetails.css";
 import Image from "next/image";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 type Section = {
   id: number;
@@ -123,6 +124,7 @@ export default function EbookDetail() {
   }
 
   return (
+ <SiteLayout>
     <div className="min-h-screen">
       <div className="mx-auto space-y-10">
         {/* Sections */}
@@ -261,5 +263,6 @@ export default function EbookDetail() {
         )}
       </div>
     </div>
+    </SiteLayout>
   );
 }

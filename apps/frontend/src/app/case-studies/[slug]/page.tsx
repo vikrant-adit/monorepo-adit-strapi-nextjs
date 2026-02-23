@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import DOMPurify from "dompurify";
 import SafeHtml from "../../../components/common/SafeHtml";
 import { apiUrl } from "../../../lib/config";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 /* ----------------------- Utility: Localized Text ----------------------- */
 type LocalizedValue = string | { [key: string]: unknown } | null | undefined;
@@ -175,12 +176,14 @@ const CaseStudyDetail = (): JSX.Element => {
   });
 
   return (
+ <SiteLayout>
     <div className="mx-auto max-w-7xl px-6 py-8">
       <SafeHtml
         html={sanitized}
         className="max-w-full prose lg:prose-xl prose-img:rounded-2xl prose-img:shadow-lg"
       />
     </div>
+    </SiteLayout>
   );
 };
 

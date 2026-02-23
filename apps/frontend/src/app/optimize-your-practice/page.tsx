@@ -2,6 +2,8 @@
 'use client';
 import React, { useState } from "react";
 import Counter from "@/components/common/CounterAnimation";
+import SiteLayout from "@/components/layout/SiteLayout";
+
 export default function ScheduleDemo(): JSX.Element {
   const [form, setForm] = useState({
     practiceName: "",
@@ -145,6 +147,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
   return (
+ <SiteLayout>
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white py-12">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
@@ -391,5 +394,6 @@ const handleSubmit = async (e: React.FormEvent) => {
         </div>
       </div>
     </main>
+    </SiteLayout>
   );
 }

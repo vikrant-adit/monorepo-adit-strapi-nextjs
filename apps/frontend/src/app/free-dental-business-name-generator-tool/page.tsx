@@ -4,6 +4,7 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import dentalExampleImage from "../../assets/450-plus-examples-of-dental-office-business-names.png";
 import NewDentalBusiness from "../../assets/so-you-are-opening-a-new-dental-business.png";
 import Image from "next/image";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 export default function NameGenerator() {
   const [keywords, setKeywords] = useState("");
@@ -84,6 +85,7 @@ export default function NameGenerator() {
   };
 
   return (
+ <SiteLayout>
     <div className="min-h-screen">
       {/* Top Section with Gradient Background */}
       <div className="bg-gradient-to-br from-cyan-400 to-blue-500 py-16 px-4">
@@ -303,5 +305,6 @@ export default function NameGenerator() {
         </div>
       </div>
     </div>
+    </SiteLayout>
   );
 }

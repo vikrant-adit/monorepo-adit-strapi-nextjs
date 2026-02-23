@@ -5,6 +5,8 @@ import config from "@/lib/config";
 import FinalCtaSection from "@/components/common/FinalCtaSection";
 import Image from "next/image";
 import aditAiBg from "../../assets/adit-ai/adit-ai-hero-bg-video-ezgif.com-video-to-gif-converter.gif";
+import SiteLayout from "@/components/layout/SiteLayout";
+
 interface ContentItem {
   image: string;
   description: string;
@@ -64,6 +66,7 @@ const AditAi = () => {
     );
 
   return (
+      <SiteLayout>
     <section className="bg-[#f5fbff] font-[Inter]">
       <style>
         {`
@@ -191,7 +194,7 @@ const AditAi = () => {
                   <div key={i} className=" rounded-xl p-5 shadow-md">
                     <Image
                       src={c.image}
-                      alt={c.description}
+                      alt={c.description || 'Image'}
                       width={1200} // <-- Choose a realistic width for your image
                       height={600} // <-- Choose a realistic height for your image
                       className="w-full h-48 object-contain mb-3" // This will stretch to container
@@ -217,6 +220,7 @@ const AditAi = () => {
 
       
     </section>
+    </SiteLayout>
   );
 };
 

@@ -9,6 +9,8 @@ type TOCItem = { id: string; text: string };
 import Image from "next/image";
 import Link from "next/link";
 import { resolveImageUrl } from '@/lib/imageResolver';
+import SiteLayout from "@/components/layout/SiteLayout";
+
 type NewsArticle = {
   id: number;
   title: { en: string };
@@ -90,6 +92,7 @@ const [authorDetails, setAuthorDetails] = useState<Author | null>(null);
   if (!article) return <p className="text-center p-4 text-red-500">Article not found.</p>;
 
   return (
+ <SiteLayout>
     <div className="max-w-6xl mx-auto p-4">
       {/* Article Date */}
       <p className="text-gray-500 mb-2">
@@ -206,5 +209,6 @@ const [authorDetails, setAuthorDetails] = useState<Author | null>(null);
             </Link>
           </div>
     </div>
+    </SiteLayout>
   );
 }

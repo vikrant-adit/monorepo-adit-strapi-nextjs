@@ -42,7 +42,7 @@ const HeaderComponent: FC<HeaderComponentProps> = ({ siteName, logo, menu }) => 
           ? <a href="/" className='self-start flex flex-row items-center justify-start text-xl font-bold gap-2'>
             <div className='h-8 w-8 relative overflow-hidden'>
               <Image
-                alt={logo.alt || siteName} src={`${process.env.NEXT_PUBLIC_IMAGE_URL}${logo.src}`}
+                alt={logo.alt || siteName|| 'Image'} src={`${process.env.NEXT_PUBLIC_IMAGE_URL}${logo.src}`}
                 className='relative h-8 w-auto object-contain self-start object-left'
                 fill={true}
               />

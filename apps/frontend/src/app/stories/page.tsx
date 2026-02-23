@@ -3,6 +3,7 @@
 import  Link  from "next/link";
 import SafeHtml from "../../components/common/SafeHtml";
 import { useEffect, useMemo, useRef, useState } from "react";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 interface WebStoryItem {
   id: string | number;
@@ -201,6 +202,7 @@ export default function Stories() {
   };
 
   return (
+    <SiteLayout>
     <div className="max-w-7xl mx-auto px-6 py-10">
       <h1 className="text-4xl font-bold text-[#002D42] mb-6">Web Stories</h1>
 
@@ -227,7 +229,7 @@ export default function Stories() {
                   {item.image ? (
                     <img
                       src={item.image}
-                      alt={item.title}
+                      alt={item.title || 'Image'}
                       className="rounded-xl w-full h-56 object-cover"
                       loading="lazy"
                     />
@@ -235,7 +237,7 @@ export default function Stories() {
                     <div className="rounded-xl w-full h-56 bg-gray-100 flex items-center justify-center text-gray-400">
                       <img
                      src="https://media.istockphoto.com/id/1392500126/vector/label-with-demo-megaphone-marketing-announcement-online-marketing-concept-vector-stock.jpg?s=612x612&w=0&k=20&c=Uan70WpF-eW464PXXdLhobaJ_EfhSMZu3ETPx1W8yIw="
-                      alt={item.title}
+                      alt={item.title || 'Image'}
                       className="rounded-xl w-full h-56 object-cover"
                       loading="lazy"
                     />
@@ -319,5 +321,6 @@ export default function Stories() {
       {/* ✅ Single Sentinel for infinite scroll */}
       <div ref={sentinelRef} className="h-10" />
     </div>
+    </SiteLayout>
   );
 }

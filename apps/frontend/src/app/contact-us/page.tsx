@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { library, IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import * as solidIcons from "@fortawesome/free-solid-svg-icons";
 import * as brandIcons from "@fortawesome/free-brands-svg-icons";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 // ✅ Add both solid + brand icons to library
 const bIcons = Object.values(brandIcons).filter(
@@ -110,6 +111,7 @@ useEffect(() => {
   // ✅ UI
   // ----------------------
   return (
+      <SiteLayout>
     <main className="bg-white">
       <section className="max-w-6xl mx-auto px-6 py-12 text-center">
         <p className="text-sm text-slate-600">{data.subtitle}</p>
@@ -344,5 +346,6 @@ useEffect(() => {
         </div>
       </section>
     </main>
+    </SiteLayout>
   );
 }

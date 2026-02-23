@@ -127,7 +127,7 @@ export default function ReviewCard({
     padding: Math.max(2, Math.round(Math.min(w, h) * 0.08)),
   };
 
-  return (
+  const cardContent = (
     <article
       className={`review-card rounded-md border p-1 flex flex-col items-center  bg-white ${shouldGlow ? 'editor-global-glow' : ''}`}
       style={{ maxWidth: 420 }}
@@ -139,7 +139,7 @@ export default function ReviewCard({
             {typeof iconSrc === 'string' && iconSrc.startsWith('data:') ? (
               <Image
                 src={`${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${iconSrc}`}
-                alt={iconAlt || title}
+                alt={iconAlt || title|| 'Image'}
                 width={80}
                 height={80}
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
@@ -149,7 +149,7 @@ export default function ReviewCard({
               // Use Next/Image with explicit width/height but let CSS size to container using width:100%/height:100%
               <Image
                 src={iconSrc ? (iconSrc.startsWith('http') ? iconSrc : `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL_FOR_IMAGES}${iconSrc}`) : ''}
-                alt={iconAlt || title}
+                alt={iconAlt || title|| 'Image'}
                 width={w}
                 height={h}
                 style={{ objectFit: 'contain', width: '100%', height: '100%' }}
@@ -225,15 +225,15 @@ export default function ReviewCard({
             </div>
           </div>
         </div>
-
-        {href ? (
-          <div style={{ marginTop: 8 }}>
-            <a href={href} target="_blank" rel="noreferrer" className="text-xs text-blue-600 underline">
-              Read reviews
-            </a>
-          </div>
-        ) : null}
       </div>
     </article>
+  );
+
+  return href ? (
+    <a href={href} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
+      {cardContent}
+    </a>
+  ) : (
+    cardContent
   );
 }

@@ -61,7 +61,7 @@ const ProductSuiteHeroBlock: React.FC<ProductSuiteHeroProps> = ({
           {imageUrl && (
             <Image
               src={resolveImageUrl(imageUrl)}
-              alt={title}
+              alt={title || 'Image'}
               width={800}
               height={800}
               unoptimized

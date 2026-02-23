@@ -27,7 +27,6 @@ export type DoctorTestimonialsProps = {
 const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
   heading = 'What our doctors have to say',
   items = [],
-  background = '#e9f9ff',
   isGlobal
 }) => {
   const { shouldGlow } = useEditorGlow(isGlobal);
@@ -40,233 +39,284 @@ const DoctorTestimonials: React.FC<DoctorTestimonialsProps> = ({
 
   return (
 <div className={shouldGlow ? 'editor-global-glow' : ''}>
-        <section
-        style={{
-          padding: 'clamp(32px, 6vw, 72px) clamp(16px, 4vw, 56px) clamp(48px, 8vw, 96px)',
-          background,
-          fontFamily: 'Inter, system-ui, sans-serif',
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 5vw, 48px)' }} className="md:flex-row md:gap-12">
-          {/* LEFT */}
-          <div style={{ flex: '1 1 auto', minWidth: '100%' }} className="md:min-w-0 md:basis-[48%]">
-            <h2
-              style={{
-                fontSize: 'clamp(24px, 5vw, 30px)',
-                fontWeight: 800,
-                color: '#021c39',
-                marginBottom: 16,
-              }}
-            >
-              {heading}
-            </h2>
-
-            <div style={{ position: 'relative', paddingLeft: 'clamp(20px, 4vw, 32px)' }}>
-              <span
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  fontSize: 'clamp(24px, 6vw, 36px)',
-                  color: '#7dd5f5',
-                }}
-              >
-                "
-              </span>
-
-              <p
-                style={{
-                  fontSize: 'clamp(13px, 2.5vw, 14.5px)',
-                  lineHeight: 1.8,
-                  color: '#233855',
-                }}
-              >
-                {active.quote}
-              </p>
-            </div>
-          </div>
-
-          {/* RIGHT */}
-          <div style={{ flex: '1 1 auto', textAlign: 'center', minWidth: '100%' }} className="md:min-w-0 md:basis-[42%]">
-            <div
-              style={{
-                borderRadius: 28,
-                border: '3px solid #b7ebff',
-                padding: 10,
-                background: '#fff',
-                boxShadow: '0 16px 35px rgba(0,0,0,0.08)',
-              }}
-            >
-              <div
-                style={{
-                  position: 'relative',
-                  overflow: 'hidden',
-                  borderRadius: 22,
-                }}
-              >
-                <Image
-                  src={resolveImageUrl(active.videoThumbnail)}
-                  alt={active.name}
-                  width={400}
-                  height={260}
-                  style={{
-                    width: '100%',
-                    height: 260,
-                    objectFit: 'cover',
-                  }}
-                  unoptimized
-                />
-
-                {/* play */}
-                <button
-                  onClick={() => setOpenVideo(true)}
-                  type="button"
-                  style={{
-                    position: 'absolute',
-                    right: 22,
-                    bottom: 22,
-                    width: 58,
-                    height: 58,
-                    borderRadius: '50%',
-                    border: 'none',
-                    background: '#fff',
-                    boxShadow: '0 10px 25px rgba(0,0,0,0.18)',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <span
-                    style={{
-                      marginLeft: 3,
-                      width: 0,
-                      height: 0,
-                      borderTop: '10px solid transparent',
-                      borderBottom: '10px solid transparent',
-                      borderLeft: '16px solid #ff7a2f',
-                    }}
-                  />
-                </button>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 16 }}>
-              <div style={{ fontSize: 18, fontWeight: 800, color: '#021c39' }}>
-                {active.name}
-              </div>
-              {active.website && (
-                <a
-                  href={`https://${active.website}`}
-                  target="_blank"
-                  style={{ fontSize: 13, color: '#00a0e3' }}
-                >
-                  {active.website}
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* AVATARS */}
-        <div
-          style={{
-            marginTop: 'clamp(32px, 5vw, 56px)',
-            padding: 'clamp(16px, 3vw, 24px) clamp(20px, 4vw, 36px)',
-            borderRadius: 36,
-            background:
-              'linear-gradient(90deg, rgba(224,246,255,0.95), rgba(235,250,255,0.95))',
-            display: 'flex',
-            justifyContent: 'center',
-            gap: 'clamp(32px, 5vw, 64px)',
-            overflowX: 'auto',
-            flexWrap: 'wrap',
-          }}
-        >
-          {items.map((t, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={t.id ?? `${t.name}-${idx}`}
-                onClick={() => setActiveIndex(idx)}
-                type="button"
-                style={{
-                  background: 'transparent',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  border: 'none',
-                  cursor: 'pointer',
-                  opacity: active ? 1 : 0.6,
-                }}
-              >
-                <div
-                  style={{
-                    width: 'clamp(64px, 10vw, 86px)',
-                    height: 'clamp(64px, 10vw, 86px)',
-                    borderRadius: '50%',
-                    overflow: 'hidden',
-                    marginBottom: 8,
-                    border: active ? '4px solid #00b5e9' : '3px solid #d7f4ff',
-                  }}
-                >
-                  <Image
-                    src={resolveImageUrl(t.avatar)}
-                    alt={t.name}
-                    width={86}
-                    height={86}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    unoptimized
-                  />
-                </div>
-                <div style={{ fontSize: 'clamp(10px, 2vw, 12px)', fontWeight: 700 }}>{t.name}</div>
-                <div style={{ fontSize: 'clamp(9px, 1.8vw, 11px)', color: '#00a0e3' }}>{t.title}</div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* FULLSCREEN VIDEO MODAL */}
-     {openVideo && (
-  <div
-    onClick={() => setOpenVideo(false)}
+  <section
     style={{
-      position: 'fixed',
-      inset: 0,
-      background: 'rgba(0,0,0,0.85)',
-      zIndex: 9999,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '20px',
+      padding: 'clamp(48px, 8vw, 96px) clamp(20px, 6vw, 80px)',
+      background: '#eaf6fb',
+      fontFamily: 'Inter, system-ui, sans-serif',
     }}
   >
     <div
-      onClick={(e) => e.stopPropagation()}
       style={{
-        position: 'relative',
-        width: '100%',
-        maxWidth: 900,
-        aspectRatio: '16 / 9',
-        background: '#000',
-        borderRadius: 12,
-        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'row',
+        gap: 'clamp(32px, 6vw, 64px)',
+      }}
+      className="md:flex-row md:items-center"
+    >
+      {/* LEFT SIDE */}
+      <div className="md:w-1/2">
+        <h2
+          style={{
+            fontSize: 'clamp(28px, 5vw, 40px)',
+            fontWeight: 800,
+            color: '#062c4e',
+            marginBottom: 24,
+          }}
+        >
+          {heading}
+        </h2>
+
+        <div style={{ position: 'relative', paddingLeft: 36 }}>
+          {/* BIG QUOTE */}
+          <span
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: -6,
+              fontSize: 'clamp(60px, 8vw, 80px)',
+              lineHeight: 1,
+              color: '#7dd5f5',
+              fontWeight: 700,
+            }}
+          >
+            “
+          </span>
+
+          <p
+            style={{
+              fontSize: 'clamp(15px, 2vw, 17px)',
+              lineHeight: 1.9,
+              color: '#1f3b57',
+              maxWidth: 640,
+            }}
+          >
+            {active.quote}
+          </p>
+        </div>
+      </div>
+
+      {/* RIGHT SIDE */}
+      <div className="md:w-1/2 text-center">
+        <div
+          style={{
+            borderRadius: 28,
+            border: '2px solid #9ddfff',
+            padding: 10,
+            background: '#fff',
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              overflow: 'hidden',
+              borderRadius: 22,
+            }}
+          >
+            <Image
+              src={resolveImageUrl(active.videoThumbnail)}
+              alt={active.name || 'Image'}
+              width={600}
+              height={360}
+              unoptimized
+              style={{
+                width: '100%',
+                height: 'clamp(240px, 28vw, 360px)',
+                objectFit: 'cover',
+              }}
+            />
+
+            {/* PLAY BUTTON */}
+            <button
+              onClick={() => setOpenVideo(true)}
+              type="button"
+              style={{
+                position: 'absolute',
+                right: 28,
+                bottom: 28,
+                width: 70,
+                height: 70,
+                borderRadius: '50%',
+                border: 'none',
+                background: '#ffffff',
+                boxShadow: '0 8px 20px rgba(0,0,0,0.12)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <span
+                style={{
+                  marginLeft: 4,
+                  width: 0,
+                  height: 0,
+                  borderTop: '12px solid transparent',
+                  borderBottom: '12px solid transparent',
+                  borderLeft: '18px solid #ff7a2f',
+                }}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* NAME + WEBSITE */}
+        <div style={{ marginTop: 24 }}>
+          <div
+            style={{
+              fontSize: 'clamp(18px, 2.5vw, 22px)',
+              fontWeight: 800,
+              color: '#062c4e',
+            }}
+          >
+            {active.name}
+          </div>
+
+          {active.website && (
+            <a
+              href={`https://${active.website}`}
+              target="_blank"
+              style={{
+                fontSize: 14,
+                color: '#00a0e3',
+                display: 'inline-block',
+                marginTop: 6,
+              }}
+            >
+              {active.website}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    {/* AVATAR STRIP */}
+    <div
+      style={{
+        marginTop: 'clamp(48px, 6vw, 80px)',
+        padding: 'clamp(24px, 4vw, 40px)',
+        borderRadius: 40,
+        background:
+          'linear-gradient(90deg, rgba(224,246,255,0.95), rgba(239,252,255,0.95))',
+        display: 'flex',
+        justifyContent: 'center',
+        gap: 'clamp(40px, 6vw, 80px)',
+        flexWrap: 'wrap',
       }}
     >
-      <iframe
-        src={active.videoUrl}
-        title={active.name}
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowFullScreen
+      {items.map((t, idx) => {
+        const isActive = idx === activeIndex;
+
+        return (
+          <button
+            key={t.id ?? `${t.name}-${idx}`}
+            onClick={() => setActiveIndex(idx)}
+            type="button"
+            style={{
+              background: 'transparent',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              border: 'none',
+              cursor: 'pointer',
+              transition: 'all .3s ease',
+              opacity: isActive ? 1 : 0.6,
+            }}
+          >
+            <div
+              style={{
+                width: 'clamp(80px, 9vw, 100px)',
+                height: 'clamp(80px, 9vw, 100px)',
+                borderRadius: '50%',
+                overflow: 'hidden',
+                marginBottom: 12,
+                border: isActive
+                  ? '4px solid #00b5e9'
+                  : '3px solid #d7f4ff',
+                transition: 'all .3s ease',
+              }}
+            >
+              <Image
+                src={resolveImageUrl(t.avatar)}
+                alt={t.name || 'Image'}
+                width={100}
+                height={100}
+                unoptimized
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                }}
+              />
+            </div>
+
+            <div
+              style={{
+                fontSize: 13,
+                fontWeight: 700,
+                color: '#062c4e',
+              }}
+            >
+              {t.name}
+            </div>
+
+            <div
+              style={{
+                fontSize: 12,
+                color: '#00a0e3',
+                marginTop: 2,
+              }}
+            >
+              {t.title}
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  </section>
+
+  {/* VIDEO MODAL */}
+  {openVideo && (
+    <div
+      onClick={() => setOpenVideo(false)}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(0,0,0,0.85)',
+        zIndex: 9999,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 20,
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          height: '100%',
-          border: 'none',
+          maxWidth: 1000,
+          aspectRatio: '16 / 9',
+          background: '#000',
+          borderRadius: 16,
+          overflow: 'hidden',
         }}
-      />
+      >
+        <iframe
+          src={active.videoUrl}
+          title={active.name}
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          style={{
+            width: '100%',
+            height: '100%',
+            border: 'none',
+          }}
+        />
+      </div>
     </div>
-  </div>
-)}
+  )}
+</div>
 
-    </div>
   );
 };
 

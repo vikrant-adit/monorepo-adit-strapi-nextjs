@@ -55,7 +55,7 @@ export default function MorningHuddleBlock(props: MorningHuddleBlockProps) {
           <div className="inline-block overflow-hidden rounded-[10px] border border-[#E1E5EB] bg-white shadow-sm">
             <Image
               src={imageSrc}
-              alt={imageAlt}
+              alt={imageAlt || 'Image'}
               width={760}
               height={520}
               className=""

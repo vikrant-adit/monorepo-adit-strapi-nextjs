@@ -238,7 +238,7 @@ const PressReleaseDetails: React.FC = () => {
               {publisher && <span>{publisher}</span>}
             </div>
 
-            {hero && <img className="prd-hero" src={hero} alt={title} loading="eager" />}
+            {hero && <img className="prd-hero" src={hero} alt={title|| 'Image'} loading="eager" />}
 
             {bodyHtml && (
               <div className="prd-body">

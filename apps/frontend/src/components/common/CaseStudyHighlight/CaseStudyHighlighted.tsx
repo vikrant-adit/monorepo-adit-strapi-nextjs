@@ -116,7 +116,7 @@ const { shouldGlow } = useEditorGlow(isGlobal);
           <div className="rounded-2xl overflow-hidden max-w-[500px] w-full">
             <Image
               src={resolveImageUrl(imageUrl)}
-              alt={imageAlt}
+              alt={imageAlt|| 'Image'}
               width={420}
               height={420}
               className="w-full block"

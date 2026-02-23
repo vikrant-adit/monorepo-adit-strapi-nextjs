@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { Star, CheckCircle } from 'lucide-react';
+import SiteLayout from "@/components/layout/SiteLayout";
 
 interface Review {
   id: number;
@@ -48,6 +49,7 @@ const Reviews = () => {
   };
 
   return (
+ <SiteLayout>
     <div className="flex flex-col min-h-screen">
       {/* Header Section */}
       <div className="flex flex-col lg:flex-row">
@@ -182,6 +184,7 @@ const Reviews = () => {
         </div>
       </div>
     </div>
+    </SiteLayout>
   );
 };
 

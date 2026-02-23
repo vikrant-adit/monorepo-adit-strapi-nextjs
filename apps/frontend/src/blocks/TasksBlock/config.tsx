@@ -2,7 +2,7 @@
 'use client';
 import React from 'react';
 import { ComponentConfig } from '@wecre8websites/strapi-page-builder-react';
-import TasksBlock, { TasksBlockProps, TaskItem } from './component.client';
+import TasksBlock, { TasksBlockProps } from './component.client';
 
 export const TasksBlockConfig: Omit<
   ComponentConfig<TasksBlockProps, TasksBlockProps>,

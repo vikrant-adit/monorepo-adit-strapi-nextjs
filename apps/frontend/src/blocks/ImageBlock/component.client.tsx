@@ -43,11 +43,11 @@ const ImageBlock: React.FC<ImageBlockProps> = ({
         <Image
           src={resolveImageUrl(image.src)}
           alt={image.alt || 'Image'}
-          width={width}
-          height={height}
-          className="object-cover"
+          width={1200}
+    height={800}
+    className="w-full h-auto object-cover"
           unoptimized
-          style={{ borderRadius, margin, width, height }}
+          style={{ borderRadius, margin}}
         />
       </div>
     </div>

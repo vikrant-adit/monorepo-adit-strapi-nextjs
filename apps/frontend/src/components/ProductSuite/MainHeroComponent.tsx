@@ -55,7 +55,7 @@ const ProductSuiteHeroComponent: React.FC<ProductSuiteHeroProps> = ({
           {/* Dynamic Image */}
           <Image
             src={imageUrl}
-            alt={title}
+            alt={title|| 'Image'}
             width={800}
             height={800}
             unoptimized

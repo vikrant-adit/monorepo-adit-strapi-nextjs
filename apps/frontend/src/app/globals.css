@@ -403,14 +403,14 @@ section .stat-card {
     font-size: 20px;
   }
 }
-.stats-section .stats-block .stat-item:hover {
+/* .stats-section .stats-block .stat-item:hover {
   background-color: #ddf5ff;
   color: #002e42 !important;
   transform: scale(1.3);
 }
 .stats-section .stat-item:hover {
   color: #002e42 !important;
-}
+} */
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;

@@ -24,25 +24,25 @@ export const HeroTypedConfig: Omit<
       getItemSummary: (it: any) => it?.text || 'Line',
     },
 
-    subtitle: {
-      type: 'text',
-      label: 'Subtitle',
-    },
+    // subtitle: {
+    //   type: 'text',
+    //   label: 'Subtitle',
+    // },
 
-    videoSrc: {
-      type: 'text',
-      label: 'Video Embed URL',
-    },
+    // videoSrc: {
+    //   type: 'text',
+    //   label: 'Video Embed URL',
+    // },
 
-    buttonText: {
-      type: 'text',
-      label: 'Button Text',
-    },
+    // buttonText: {
+    //   type: 'text',
+    //   label: 'Button Text',
+    // },
 
-    buttonUrl: {
-      type: 'text',
-      label: 'Button URL',
-    },
+    // buttonUrl: {
+    //   type: 'text',
+    //   label: 'Button URL',
+    // },
 
     typingSpeed: {
       type: 'number',
@@ -71,12 +71,12 @@ export const HeroTypedConfig: Omit<
       { text: 'faster practice growth' },
       { text: 'better patient care' },
     ],
-    subtitle:
-      'Empowering healthcare practices to streamline operations and focus on patient care.',
-    videoSrc:
-      'https://player.vimeo.com/video/1067218600?badge=0&autopause=0',
-    buttonText: 'Book a demo',
-    buttonUrl: '#',
+    // subtitle:
+    //   'Empowering healthcare practices to streamline operations and focus on patient care.',
+    // videoSrc:
+    //   'https://player.vimeo.com/video/1067218600?badge=0&autopause=0',
+    // buttonText: 'Book a demo',
+    // buttonUrl: '#',
     typingSpeed: 80,
     delayAfterTyping: 1200,
     isGlobal: false,
@@ -111,15 +111,15 @@ export const HeroTypedConfig: Omit<
     return (
       <HeroTyped
         heading={toText(data.heading)}
-        subtitle={toText(data.subtitle)}
+        // subtitle={toText(data.subtitle)}
         lines={toStringArray(data.lines)}
-        videoSrc={toText(data.videoSrc)}
-        buttonText={toText(data.buttonText)}
-        buttonUrl={toText(data.buttonUrl)}
+        // videoSrc={toText(data.videoSrc)}
+        // buttonText={toText(data.buttonText)}
+        // buttonUrl={toText(data.buttonUrl)}
         typingSpeed={Number(data.typingSpeed) || 80}
         delayAfterTyping={Number(data.delayAfterTyping) || 1200}
         isGlobal={Boolean(data.isGlobal)}
-        editable={data.editable}
+        // editable={data.editable}
       />
     );
   },

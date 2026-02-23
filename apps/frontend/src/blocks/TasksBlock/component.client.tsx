@@ -65,96 +65,128 @@ const TasksBlock: React.FC<TasksBlockProps> = ({
 
   if (!safeItems || safeItems.length === 0) return null;
 
-  return (
-    <section className={`${shouldGlow ? 'editor-global-glow' : ''} relative w-full z-[1]`}>
-      <div className="relative flex flex-col items-center w-[95%] sm:w-[90%] mx-auto my-6 sm:my-12 px-3 sm:px-0">
-        <div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-center">{title}</h2>
-          <p className="text-center text-[#666] mt-3 sm:mt-4 text-sm sm:text-base md:text-lg">{subtitle}</p>
+ return (
+  <section
+    className={`${shouldGlow ? 'editor-global-glow' : ''} relative w-full`}
+  >
+    {/* ================= MOBILE VERSION ================= */}
+    <div className="block md:hidden bg-gradient-to-br from-[#062c3d] to-[#0b3f53] text-white px-6 py-12 space-y-16">
+  {safeItems.map((item) => (
+    <div key={item.id}>
+      {item.image && (
+        <div className="mb-6">
+          <Image
+            width={600}
+            height={400}
+            src={resolveImageUrl(item.image)}
+            alt={item.title || 'Image'}
+            className="rounded-xl shadow-xl w-full"
+            unoptimized
+          />
         </div>
+      )}
 
-        <div className="w-full py-6 sm:py-12 md:py-16 px-3 sm:px-8">
-          <div className="flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-8 relative">
-            {/* LEFT - Content */}
-            <div className="flex-1 relative pl-4">
-              <div className="absolute top-0 right-0 w-[4px] h-full bg-[#A4E4FF] rounded-[4px]" />
+      <h2 className="text-2xl font-semibold leading-snug mb-4">
+        {item.title}
+      </h2>
 
-              <div className="flex flex-col gap-50">
-                {safeItems.map((item) => (
-                  <div
-                    key={item.id}
-                    data-id={item.id}
-                    ref={(el) => {
-                      sectionRefs.current[item.id] = el;
-                    }}
-                    className={`transition-all duration-300 ${
-                      safeItems[activeIndex].id === item.id
-                        ? 'opacity-100 translate-x-2'
-                        : 'opacity-60'
-                    }`}
+      <ul className="space-y-3 mb-6">
+        {item.features?.map((f, idx) => (
+          <li key={idx} className="flex items-start gap-3">
+            <span className="w-2 h-2 bg-green-400 rounded-full mt-2"></span>
+            <span className="text-sm leading-relaxed">
+              {typeof f === 'string' ? f : f.value}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {ctaText && (
+        <Link
+          href={ctaLink}
+          className="inline-block bg-[#ff7a00] text-white px-8 py-3 rounded-full font-semibold"
+        >
+          {ctaText}
+        </Link>
+      )}
+    </div>
+  ))}
+</div>
+
+
+    {/* ================= DESKTOP VERSION ================= */}
+    <div className="hidden md:block relative w-[90%] mx-auto py-16">
+      <div className="flex gap-12 relative">
+        {/* LEFT - Timeline Content */}
+        <div className="flex-1 relative pl-6">
+          {/* Vertical Line */}
+          <div className="absolute top-0 right-0 w-[4px] h-full bg-[#A4E4FF] rounded" />
+
+          <div className="flex flex-col gap-20">
+            {safeItems.map((item) => (
+              <div
+                key={item.id}
+                data-id={item.id}
+                ref={(el) => {
+                  sectionRefs.current[item.id] = el;
+                }}
+                className={`transition-all duration-300 ${
+                  safeItems[activeIndex].id === item.id
+                    ? 'opacity-100 translate-x-3'
+                    : 'opacity-60'
+                }`}
+              >
+                <h3 className="text-3xl font-semibold mb-4 text-[#002b5b]">
+                  {item.title}
+                </h3>
+
+                {item.description && (
+                  <p className="mb-6 text-[#444]">{item.description}</p>
+                )}
+
+                <ul className="space-y-3 mb-6">
+                  {item.features?.map((f, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <span className="w-2 h-2 bg-[#00d084] rounded-full mt-2"></span>
+                      <span className="text-[#333]">
+                        {typeof f === 'string' ? f : f.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {ctaText && (
+                  <Link
+                    href={ctaLink}
+                    className="inline-block bg-[#ff7a00] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#e56a00]"
                   >
-                    <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold mb-2 sm:mb-4 text-[#002b5b]">
-                      {item.title}
-                    </h3>
-
-                    {item.description && (
-                      <p className="mb-4 text-[#444]">{item.description}</p>
-                    )}
-
-                    <ul className="pl-5 mb-4 space-y-2">
-                      {item.features && item.features.length > 0 ? (
-                        item.features.map((f, idx) => (
-                          <li
-                            key={idx}
-                            className="relative text-[#333] pl-6"
-                            style={{
-                              backgroundImage:
-                                "url('http://localhost:1337/uploads/blue_orange_check_icon_30fae48a20.svg')",
-                              backgroundRepeat: 'no-repeat',
-                              backgroundSize: '16px 18px',
-                              backgroundPosition: '0 4px',
-                            }}
-                          >
-                            {typeof f === 'string' ? f : f.value}
-                          </li>
-                        ))
-                      ) : null}
-                    </ul>
-
-                    {ctaText && (
-                      <Link
-                        href={ctaLink}
-                        className="inline-block bg-[#ff7a00] text-white px-6 py-2 rounded-full font-semibold hover:bg-[#e56a00]"
-                      >
-                        {ctaText}
-                      </Link>
-                    )}
-                  </div>
-                ))}
+                    {ctaText}
+                  </Link>
+                )}
               </div>
-            </div>
-
-            {/* RIGHT - Image */}
-            <div className="flex-1 sticky top-[100px] h-fit">
-              {safeItems[activeIndex]?.image && (
-                <Image
-                 width={600}
-                  height={600}
-                  key={safeItems[activeIndex].id}
-                  src={resolveImageUrl(safeItems[activeIndex].image)}
-                  alt={safeItems[activeIndex].title}
-                  loading="lazy"
-                  className="max-w-full rounded-lg shadow-lg transition-opacity duration-300"
-                  unoptimized
-                 
-                />
-              )}
-            </div>
+            ))}
           </div>
         </div>
+
+        {/* RIGHT - Sticky Image */}
+        <div className="flex-1 sticky top-[120px] h-fit">
+          {safeItems[activeIndex]?.image && (
+            <Image
+              width={700}
+              height={600}
+              key={safeItems[activeIndex].id}
+              src={resolveImageUrl(safeItems[activeIndex].image)}
+              alt={safeItems[activeIndex].title || 'Image'}
+              className="rounded-xl shadow-xl transition-opacity duration-300"
+              unoptimized
+            />
+          )}
+        </div>
       </div>
-    </section>
-  );
+    </div>
+  </section>
+);
+
 };
 
 export default TasksBlock;

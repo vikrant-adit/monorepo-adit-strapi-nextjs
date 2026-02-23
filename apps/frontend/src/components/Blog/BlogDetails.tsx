@@ -104,7 +104,7 @@ const [authorDetails, setAuthorDetails] = useState<Author | null>(null);
       {article.image?.url && (
         <Image
           src="https://media.istockphoto.com/id/1392500126/vector/label-with-demo-megaphone-marketing-announcement-online-marketing-concept-vector-stock.jpg?s=612x612&w=0&k=20&c=Uan70WpF-eW464PXXdLhobaJ_EfhSMZu3ETPx1W8yIw="
-          alt={article.image.alt_attribute_translated || article.title.en}
+          alt={article.image.alt_attribute_translated || article.title.en|| 'Image'}
           className="rounded-xl mb-6 w-full max-h-[400px] object-cover"
           loading="lazy"
         />

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, JSX } from "react";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 export default function ShowVideo() {
   // Extract slug from URL pathname
@@ -72,6 +73,7 @@ export default function ShowVideo() {
   const thumbnailUrl = video.image?.url;
 
   return (
+    <SiteLayout>
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4">
         <div className="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -133,5 +135,6 @@ export default function ShowVideo() {
         </div>
       </div>
     </div>
+    </SiteLayout>
   );
 }

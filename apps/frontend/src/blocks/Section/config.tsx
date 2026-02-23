@@ -13,14 +13,14 @@ export const SectionConfig: Omit<
   label: "Section",
   fields: {
     isGlobal: {
-  type: 'text',
-  label: 'Set as Global',
-},
+      type: "text",
+      label: "Set as Global",
+    },
 
-globalKey: {
-  type: 'text',
-  label: 'Global Component Key',
-},
+    globalKey: {
+      type: "text",
+      label: "Global Component Key",
+    },
     id: {
       type: "text",
       label: "Section ID (html id)",
@@ -42,6 +42,14 @@ globalKey: {
       options: [
         { label: "Column", value: "column" },
         { label: "Row", value: "row" },
+      ],
+    },
+    flexWrap: {
+      type: "select",
+      label: "Flex — Wrap",
+      options: [
+        { label: "No Wrap", value: "nowrap" },
+        { label: "Wrap", value: "wrap" },
       ],
     },
     align: {
@@ -66,10 +74,7 @@ globalKey: {
     },
 
     // GRID options (base)
-    columns: {
-      type: "number",
-      label: "Grid — Columns",
-    },
+
     gap: {
       type: "number",
       label: "Grid — Gap (px)",
@@ -92,7 +97,16 @@ globalKey: {
     // appearance
     padding: {
       type: "text",
-      label: "Padding (Tailwind classes)",
+      label: "Padding (Desktop, e.g. 'py-12 px-6')",
+    },
+    paddingMobile: {
+      type: "text",
+      label: "Padding (mobile)",
+    },
+
+    paddingTablet: {
+      type: "text",
+      label: "Padding (tablet)",
     },
     backgroundColor: {
       type: "text",
@@ -125,6 +139,83 @@ globalKey: {
       type: "text",
       label: "Background Overlay (color, e.g. rgba(0,0,0,0.4) or #00000080)",
     },
+    // container
+    container: {
+      type: "select",
+      label: "Container Width",
+      options: [
+        { label: "Full Width", value: "full" },
+        { label: "Screen", value: "screen" },
+        { label: "7xl", value: "7xl" },
+        { label: "6xl", value: "6xl" },
+        { label: "5xl", value: "5xl" },
+        { label: "Custom", value: "custom" },
+      ],
+    },
+
+    maxWidth: {
+      type: "text",
+      label: "Custom Max Width (Tailwind class)",
+    },
+
+    // margins
+    marginTop: {
+      type: "text",
+      label: "Margin Top",
+    },
+
+    marginBottom: {
+      type: "text",
+      label: "Margin Bottom",
+    },
+
+    // height
+    minHeight: {
+      type: "text",
+      label: "Min Height",
+    },
+
+    // visibility
+    hideOnMobile: {
+      type: "text",
+      label: "Hide on Mobile(true or false)",
+    },
+
+    hideOnTablet: {
+      type: "text",
+      label: "Hide on Tablet(true or false)",
+    },
+
+    hideOnDesktop: {
+      type: "text",
+      label: "Hide on Desktop(true or false)",
+    },
+
+    // positioning
+    position: {
+      type: "select",
+      label: "Position",
+      options: [
+        { label: "Static", value: "static" },
+        { label: "Relative", value: "relative" },
+        { label: "Absolute", value: "absolute" },
+      ],
+    },
+
+    zIndex: {
+      type: "number",
+      label: "Z-Index",
+    },
+
+    overflow: {
+      type: "select",
+      label: "Overflow",
+      options: [
+        { label: "Visible", value: "visible" },
+        { label: "Hidden", value: "hidden" },
+        { label: "Auto", value: "auto" },
+      ],
+    },
 
     // allowed child components
     allow: {
@@ -148,16 +239,47 @@ globalKey: {
     justify: "center",
     columns: 3,
     gap: 24,
-    // responsive columns defaults (simple)
+
+    // responsive columns
     columnsMobile: 1,
     columnsTablet: 2,
     columnsDesktop: 3,
+
+    flexWrap: "nowrap",
+
+    // padding
     padding: "py-12 px-6",
+    paddingMobile: "",
+    paddingTablet: "",
+    paddingDesktop: "",
+
+    // margins
+    marginTop: "",
+    marginBottom: "",
+
+    // background
     backgroundColor: "transparent",
     backgroundImage: "",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundOverlay: "",
+
+    // sizing
+    minHeight: "",
+
+    // container
+    container: "7xl",
+    maxWidth: "",
+
+    // visibility
+    hideOnMobile: false,
+    hideOnTablet: false,
+    hideOnDesktop: false,
+
+    // positioning
+    position: "relative",
+    zIndex: undefined,
+    overflow: "visible",
 
     allow: [
       { name: "ParagraphBlock" },
@@ -184,13 +306,13 @@ globalKey: {
       { name: "AditSlider" },
       { name: "Feature" },
       { name: "Video" },
-      {name:'VideoBlock'},
-      {name:'FeatureVideo'},
-      {name:"Adit Testimonial Slider"},
-      {name:"Form"},
-      {name:"NewFormBlock"},
-      {name:"AudioCard"},
-      {name:"CaseStudyCard"}
+      { name: "VideoBlock" },
+      { name: "FeatureVideo" },
+      { name: "Adit Testimonial Slider" },
+      { name: "Form" },
+      { name: "NewFormBlock" },
+      { name: "AudioCard" },
+      { name: "CaseStudyCard" },
     ],
   },
 
@@ -209,4 +331,3 @@ globalKey: {
 };
 
 export default SectionConfig;
-

@@ -3,6 +3,7 @@ import Image from "next/image";
 import React, { useEffect,  useRef, useState } from "react";
 import Link from "next/link";
 import { resolveImageUrl } from '@/lib/imageResolver';
+import SiteLayout from "@/components/layout/SiteLayout";
 
 const API_URL = "https://adit.com/api/v1/press-releases";
 
@@ -228,6 +229,7 @@ const PressRelease: React.FC = () => {
   }, [nextUrl, currentPage, lastPage]);
 
   return (
+ <SiteLayout>
     <div className="pr-root">
       <style>{`
         .pr-root {
@@ -351,7 +353,7 @@ const PressRelease: React.FC = () => {
                     <Image
                       className="pr-thumb"
                       src={resolveImageUrl(`/uploads/istockphoto_1392500126_612x612_49e8a39689.jpg`)}
-                      alt={title}
+                      alt={title || 'Image'}
                       width={420}
                       height={420}
                       loading="lazy"
@@ -395,6 +397,7 @@ const PressRelease: React.FC = () => {
         )}
       </div>
     </div>
+    </SiteLayout>
   );
 };
 
