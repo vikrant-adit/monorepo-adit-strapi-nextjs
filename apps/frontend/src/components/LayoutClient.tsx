@@ -12,7 +12,7 @@ import ModalProvider from "@/components/Modals/ModalProvider";
 import { EditorProvider } from "@/lib/EditorContext";
 import UTMInitializer from "@/components/UTMInitializer";
 import LeadSourceConfigInitializer from "@/components/LeadSourceConfigInitializer";
-
+import LoadingScreen from "./Loading";
 type LayoutClientProps = {
   children: React.ReactNode;
   global: any;
@@ -40,7 +40,7 @@ export default function LayoutClient({
             <ScrollToTop />
 
             <ErrorBoundary>
-              <Suspense fallback={<div>Loading...</div>}>
+              <Suspense fallback={<LoadingScreen/>}>
                 <main>
                   <LayoutWrapper>{children}</LayoutWrapper>
                 </main>

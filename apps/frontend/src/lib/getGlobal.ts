@@ -1,6 +1,18 @@
 export async function getGlobal() {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL}global? populate[footer][fields][0]=copyright &populate[footer][fields][1]=logo_description &populate[footer][fields][2]=googlePlayLink &populate[footer][fields][3]=appStoreLink &populate[footer][populate][logo][fields][0]=url &populate[footer][populate][logo][fields][1]=alternativeText &populate[footer][populate][columns][populate][links][fields][0]=label &populate[footer][populate][columns][populate][links][fields][1]=href&populate[header][populate][links][populate][children][populate]=*`,
+    `${process.env.NEXT_PUBLIC_LOCAL_API_BASE_URL}global?
+populate[footer][fields][0]=copyright
+&populate[footer][fields][1]=logo_description
+&populate[footer][fields][2]=googlePlayLink
+&populate[footer][fields][3]=appStoreLink
+&populate[footer][populate][logo][fields][0]=url
+&populate[footer][populate][logo][fields][1]=alternativeText
+&populate[footer][populate][columns][populate][links][fields][0]=label
+&populate[footer][populate][columns][populate][links][fields][1]=href
+&populate[footer][populate][columns][populate][links][populate][children][fields][0]=label
+&populate[footer][populate][columns][populate][links][populate][children][fields][1]=href
+&populate[header][populate][links][populate][children][populate]=*
+`,
     {
       cache: "no-store",
        headers: {

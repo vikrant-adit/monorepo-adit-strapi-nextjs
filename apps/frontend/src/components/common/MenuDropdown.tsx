@@ -27,7 +27,7 @@ export default function MenuDropdown({
     >
       <a href="#" aria-label={ariaLabel || `Open ${label} menu`}>
         {label} <span className={`arrow ${isOpen ? "open" : ""}`} aria-hidden>
-          ^
+          ▾
         </span>
       </a>
 

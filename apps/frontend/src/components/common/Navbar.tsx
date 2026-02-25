@@ -26,7 +26,7 @@ const imageBase = (
 ).replace(/\/$/, "");
 
 export default function Navbar({ headerData, variant }: { headerData: any; variant?: string }) {
-  console.log("Navbar received headerData:", headerData);
+  // console.log("Navbar received headerData:", headerData);
 
   const isClient = typeof window !== "undefined";
 

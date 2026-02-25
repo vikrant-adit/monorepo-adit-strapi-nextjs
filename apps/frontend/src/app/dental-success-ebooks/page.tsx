@@ -4,7 +4,7 @@ import Link  from "next/link";
 import { Search } from "lucide-react";
 import { apiUrl } from "../../lib/config";
 import Image from "next/image";
-
+import SiteLayout from "@/components/layout/SiteLayout";
 type Ebook = {
   id: number;
   title: { en: string };
@@ -92,6 +92,7 @@ const Ebooks = () => {
   }, [nextPageUrl, hasMore, fetchEbooks, loadingMore]);
 
   return (
+    <SiteLayout>
     <div className="max-w-full flex flex-col gap-7 justify-center">
       {/* Header + Search */}
       <div className="mb-6 flex items-center justify-between p-5">
@@ -167,6 +168,7 @@ const Ebooks = () => {
         <p className="text-center text-gray-500 my-4">No more ebooks</p>
       )}
     </div>
+    </SiteLayout>
   );
 };
 
